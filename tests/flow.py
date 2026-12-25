@@ -75,7 +75,7 @@ with sync_playwright() as p:
     for c in cases: print("  ", c)
 
     # ---- every word can produce every question type without throwing ----
-    probs = pg.evaluate("""() => { const bad=[]; const types=['mc_it_en','mc_en_it','listen_mc','cloze_mc','cloze_type','type_it','listen_type','build'];
+    probs = pg.evaluate("""() => { const bad=[]; const types=['mc_it_en','mc_en_it','listen_mc','cloze_mc','cloze_type','type_it','listen_type','build','listen_build'];
       IPP.ALL.forEach(w => types.forEach(t => { try { const q=IPP.makeQ(w,t); if(q.mode==='mc'){ if(q.options.length<4) bad.push([w.id,t,'only '+q.options.length+' options']); const labs=q.options.map(o=>IPP.clean(o.label)); if(new Set(labs).size!==labs.length) bad.push([w.id,t,'duplicate option '+labs.join('/')]); if(q.options.filter(o=>o.ok).length!==1) bad.push([w.id,t,'ok count']); } } catch(e){ bad.push([w.id,t,String(e)]); } }));
       return bad; }""")
     print("question problems:", probs[:20], len(probs))

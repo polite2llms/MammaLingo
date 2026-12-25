@@ -165,7 +165,7 @@ const VERB_WORD = {}; VERBS.forEach(w => VERB_WORD[w.it] = w);
 
 /* ---------- saved progress ---------- */
 const LS_KEY = 'italiano-piano-piano.v1';
-const DEFAULTS = {pics: true, typing: true, autoplay: true, newPer: 6, revPer: 20, rate: 0.9, voice: '', engine: 'device'};
+const DEFAULTS = {pics: true, typing: true, autoplay: true, chime: true, newPer: 6, revPer: 20, rate: 0.9, voice: '', engine: 'device'};
 function fresh() { return {v: 1, items: {}, verbs: {}, gram: {}, resetAt: 0, opts: {}}; }
 let S = fresh();
 try {
@@ -415,6 +415,28 @@ const speech = {
   }
 };
 
+/* ---------- a short chime for a right answer, made on the spot so there is no sound file to load ---------- */
+const CHIMES = [[523.25, 659.25, 783.99], [587.33, 739.99, 880], [659.25, 783.99, 1046.5], [783.99, 1046.5]];
+let audio = null, lastChime = -1;
+/* Plays one of the chimes, never the same twice running. Returns how many milliseconds the voice should wait for it. */
+function chime() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!opt('chime') || !AC) return 0;
+  try {
+    audio = audio || new AC();
+    if (audio.state !== 'running') audio.resume().catch(() => { /* sound not allowed here */ });
+    let k; do k = Math.floor(Math.random() * CHIMES.length); while (k === lastChime);
+    lastChime = k;
+    CHIMES[k].forEach((freq, i) => {
+      const osc = audio.createOscillator(), vol = audio.createGain(), t = audio.currentTime + 0.02 + i * 0.09;
+      osc.type = 'triangle'; osc.frequency.value = freq;
+      vol.gain.setValueAtTime(0.0001, t); vol.gain.exponentialRampToValueAtTime(0.18, t + 0.015); vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+      osc.connect(vol); vol.connect(audio.destination); osc.start(t); osc.stop(t + 0.42);
+    });
+    return CHIMES[k].length * 90 + 250;
+  } catch (e) { return 0; }
+}
+
 /* ---------- questions ---------- */
 function distractors(w, n, extra) {
   const p = primary(w.en), seen = new Set([p]), out = [];
@@ -433,9 +455,61 @@ function tilesOf(w) {
   if (!PROPER.has(t[0])) t[0] = t[0].charAt(0).toLowerCase() + t[0].slice(1);
   return t;
 }
+/* Time phrases that can open or close a sentence equally well. */
+const MOVABLE = new RegExp('^(oggi|domani|stasera|martedi|giovedi|sabato|a volte|di solito|dopo cena|a colazione|questo mese' +
+  '|(il|la) (mattina|pomeriggio|sera|notte|lunedi|venerdi|sabato|domenica|fine settimana)|ogni (giorno|mattina|sabato|domenica)' +
+  "|(in |d')(primavera|estate|autunno|inverno)|ad? (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)" +
+  '|alle (due|tre|quattro|cinque|sei|sette|otto|nove|dieci)|tra (un|dieci|quindici) minut[oi]|da (un mese|due anni|dieci anni))$');
+/* Other good orders that no rule covers, by the word whose example sentence it is. */
+const ALT_ORDER = {
+  'bene.p': ['Grazie, sto bene'], 'forse.x': ['Domani forse piove'], 'spesso.x': ['Spesso andiamo al cinema', 'Andiamo al cinema spesso'],
+  'viaggiare.v': ['Spesso viaggio per lavoro', 'Viaggio per lavoro spesso'], 'studiare.v': ['Studiamo insieme italiano'], 'il-letto.n': ['Vado presto a letto'],
+  'nuovo.a': ['Ho una nuova macchina'], 'lungo.a': ['È un lungo viaggio'], 'piccolo.a': ['Abbiamo un piccolo cane'], 'grande.a': ['Roma è una grande città'],
+  'serio.a': ['È un serio problema'], 'il-paese.n': ['Abito in un paese piccolo'], 'il-lavoro.n': ['Cerco un lavoro nuovo'], 'la-lingua.n': ["L'italiano è una lingua bella"],
+  'il-quaderno.n': ['Scrivo le nuove parole nel quaderno', 'Scrivo nel quaderno le parole nuove']
+};
+function otherOrders(w, tiles) {
+  const src = w.sentence || w.it, n = tiles.length, out = (ALT_ORDER[w.id] || []).map(clean);
+  const please = /^[^,.!?;]+, per favore\W*$/i.test(src);
+  if (/[,.!?;]\s/.test(src) && !please) return out;        // two clauses: a phrase cannot jump from one to the other
+  const fits = (a, b) => { const s = fold(tiles.slice(a, b).join(' ')); return please ? s === 'per favore' : MOVABLE.test(s); };
+  const swap = k => out.push(clean(tiles.slice(k).concat(tiles.slice(0, k)).join(' ')));
+  for (let k = Math.min(3, n - 1); k > 0; k--) if (fits(0, k)) { swap(k); break; }
+  for (let k = Math.min(3, n - 1); k > 0; k--) if (fits(n - k, n)) {
+    if (k === 1 || !/^(è|fino)$/.test(clean(tiles[n - k - 1]))) swap(n - k);   // not "A dicembre Natale è", nor "Alle sei lavoro in ufficio fino"
+    break;
+  }
+  return out;
+}
+/* Words that could slot into someone else's sentence and still be right, so they are never offered as extras. */
+const NO_EXTRA = new Set(['io', 'tu', 'lui', 'lei', 'noi', 'voi', 'loro', 'che', 'cosa', 'quale']);
+function extraTiles(w, tiles, n) {
+  const used = new Set(tiles.map(loose)), out = [];
+  const same = (a, b) => (ALSO[a.id] || []).some(x => loose(x) === loose(b.it));
+  distractors(w, n * 4, o => o.target && !/\s/.test(o.target) && !same(w, o) && !same(o, w)).forEach(o => {
+    const t = PROPER.has(o.target) ? o.target : o.target.charAt(0).toLowerCase() + o.target.slice(1), k = loose(t);
+    if (out.length < n && !used.has(k) && !NO_EXTRA.has(k)) { used.add(k); out.push(t); }
+  });
+  return out;
+}
+/* Words to practise on their own: those already met, topped up from the next units in order. */
+function practiceWords(n, skip) {
+  const free = ALL.filter(w => skip.indexOf(w) < 0);
+  return shuffle(free.filter(w => level(w.id) > 0)).concat(free.filter(w => !level(w.id))).slice(0, n);
+}
+/* The same, for words whose sentences can be built from tiles. */
+function sentenceWords(n) {
+  const seen = new Set(), out = [];
+  const take = list => list.forEach(w => {
+    const src = w.sentence || w.it, k = clean(src);
+    if (out.length < n && !seen.has(k) && !/\.\.\./.test(src) && tilesOf(w)) { seen.add(k); out.push(w); }
+  });
+  take(shuffle(ALL.filter(w => level(w.id) > 0))); take(ALL.filter(w => !level(w.id)));
+  return shuffle(out);
+}
 const TYPES_BY_LEVEL = [
   ['mc_it_en', 'listen_mc'], ['mc_it_en', 'listen_mc'], ['mc_en_it', 'cloze_mc', 'listen_mc'],
-  ['cloze_mc', 'build', 'type_it', 'mc_en_it'], ['type_it', 'listen_type', 'build', 'cloze_type', 'cloze_mc']
+  ['cloze_mc', 'build', 'listen_build', 'type_it', 'mc_en_it'], ['type_it', 'listen_type', 'build', 'listen_build', 'cloze_type', 'cloze_mc']
 ];
 function canDo(w, type) {
   const voice = speech.usable(), typing = opt('typing');
@@ -447,6 +521,7 @@ function canDo(w, type) {
     case 'cloze_mc': return !!w.target;
     case 'cloze_type': return typing && !!w.target && clean(w.target) === clean(w.bare);
     case 'build': return !!tilesOf(w);
+    case 'listen_build': return voice && !!tilesOf(w);
     default: return true;
   }
 }
@@ -501,7 +576,8 @@ function judgeTyped(given, w, expected) {
   return {ok: false, why: 'The answer is ' + I(expected) + '.'};
 }
 
-function makeQ(w, type) {
+/* extras: how many words that do not belong to add to a sentence-building question. */
+function makeQ(w, type, extras) {
   if (!canDo(w, type)) type = 'mc_en_it';
   const q = {word: w, type: type};
   if (type === 'mc_it_en' || type === 'listen_mc') {
@@ -533,14 +609,21 @@ function makeQ(w, type) {
     if (type === 'listen_type') { q.instr = 'Write what you hear'; q.say = w.it; q.audioOnly = true; }
     else { q.instr = 'Write it in Italian'; q.en = w.en; }
     q.check = g => judgeTyped(g, w, w.it);
-  } else if (type === 'build') {
-    q.mode = 'build'; q.instr = 'Put the words in order'; q.en = w.sentence ? w.sEn : w.en;
-    q.solution = tilesOf(w); q.full = w.sentence || w.it;
+  } else if (type === 'build' || type === 'listen_build') {
+    const heard = type === 'listen_build';
+    q.mode = 'build'; q.solution = tilesOf(w); q.full = w.sentence || w.it;
+    q.extras = extras ? extraTiles(w, q.solution, extras) : [];
+    if (heard) { q.instr = 'Build the sentence you hear'; q.say = q.full; q.audioOnly = true; }
+    else { q.instr = 'Put the words in order'; q.en = w.sentence ? w.sEn : w.en; }
     q.check = seq => {
-      if (seq.map(clean).join(' ') === q.solution.map(clean).join(' ')) return {ok: true};
-      if (!seq.length) return {ok: false, why: 'The order is ' + I(q.full)};
+      const given = seq.map(clean).join(' ');
+      if (given === q.solution.map(clean).join(' ')) return {ok: true};
+      if (!heard && otherOrders(w, q.solution).indexOf(given) >= 0) return {ok: true, soft: 'Yes, that order works too. The example here is ' + I(q.full) + dot(q.full)};
+      let why = (heard ? 'You heard ' : 'The sentence is ') + I(q.full) + dot(q.full);
+      if (!seq.length) return {ok: false, why: why};
+      const stray = seq.find(x => q.extras.indexOf(x) >= 0);
+      if (stray) return {ok: false, why: why + I(cap(stray)) + ' does not belong in it.'};
       let k = 0; while (k < seq.length && k < q.solution.length && clean(seq[k]) === clean(q.solution[k])) k++;
-      let why = 'The order is ' + I(q.full) + ' ';
       if (k < q.solution.length) why += 'Yours went a different way at word ' + (k + 1) + ', which should be ' + I(q.solution[k]) + '. ';
       if (q.solution.some(x => clean(x) === 'non') && seq.findIndex(x => clean(x) === 'non') !== q.solution.findIndex(x => clean(x) === 'non')) why += 'Remember that non goes straight before the verb.';
       return {ok: false, why: why};
@@ -592,9 +675,9 @@ function grammarQ(item) {
 }
 
 return {LESS, UNITS, UNIT_BY_ID, WORDS, ALL, VERBS, VERB_GROUPS, VERB_WORD, PRON, GAPS, DAY, HOUR,
-  S: () => S, opt, setOpt, storageOK: () => storageOK, sync, speech,
+  S: () => S, opt, setOpt, storageOK: () => storageOK, sync, speech, chime,
   esc, cap, shuffle, clean, posLabel, adjForms, conj, formParts, verbInfo,
   level, recOf, learn, know, knowSpread, findKnown, forget, gradeRight, gradeWrong, slip, counts, dueWords, isDue,
   verbMark, gramMark, resetAll, exportCode, importCode,
-  makeQ, chooseType, easier, verbQ, drillItems, grammarQ, tip, tilesOf};
+  makeQ, chooseType, easier, verbQ, drillItems, grammarQ, tip, tilesOf, otherOrders, sentenceWords, practiceWords};
 })();

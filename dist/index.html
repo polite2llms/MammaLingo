@@ -77,7 +77,7 @@ h2{font:700 1.2rem/1.25 var(--body);margin:2.2em 0 .6em;text-wrap:balance}
 .slow{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.92rem;cursor:pointer}
 
 /* today */
-.trio{display:grid;gap:0;margin-top:26px}
+.doors{display:grid;gap:0;margin-top:26px}
 .door{display:grid;gap:2px;padding:13px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .door:first-child{border-top:2px solid var(--ink)}
 .door b{font-weight:700;color:var(--link)}
@@ -85,7 +85,7 @@ h2{font:700 1.2rem/1.25 var(--body);margin:2.2em 0 .6em;text-wrap:balance}
 .note{margin-top:30px;border-top:1px solid var(--line)}
 .note h2{margin-top:1em}
 .note p{color:var(--ink-2);max-width:38rem}
-@media (min-width:640px){.trio{grid-template-columns:repeat(3,1fr);gap:0 22px}.door,.door:first-child{border-top:2px solid var(--ink)}}
+@media (min-width:640px){.doors{grid-template-columns:repeat(2,1fr);gap:0 22px}.door,.door:first-child{border-top:2px solid var(--ink)}}
 
 /* index lists: units and lessons */
 .indice{list-style:none;padding:0;margin:14px 0;border-top:2px solid var(--ink)}
@@ -808,7 +808,7 @@ const VERB_WORD = {}; VERBS.forEach(w => VERB_WORD[w.it] = w);
 
 /* ---------- saved progress ---------- */
 const LS_KEY = 'italiano-piano-piano.v1';
-const DEFAULTS = {pics: true, typing: true, autoplay: true, newPer: 6, revPer: 20, rate: 0.9, voice: '', engine: 'device'};
+const DEFAULTS = {pics: true, typing: true, autoplay: true, chime: true, newPer: 6, revPer: 20, rate: 0.9, voice: '', engine: 'device'};
 function fresh() { return {v: 1, items: {}, verbs: {}, gram: {}, resetAt: 0, opts: {}}; }
 let S = fresh();
 try {
@@ -1058,6 +1058,28 @@ const speech = {
   }
 };
 
+/* ---------- a short chime for a right answer, made on the spot so there is no sound file to load ---------- */
+const CHIMES = [[523.25, 659.25, 783.99], [587.33, 739.99, 880], [659.25, 783.99, 1046.5], [783.99, 1046.5]];
+let audio = null, lastChime = -1;
+/* Plays one of the chimes, never the same twice running. Returns how many milliseconds the voice should wait for it. */
+function chime() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!opt('chime') || !AC) return 0;
+  try {
+    audio = audio || new AC();
+    if (audio.state !== 'running') audio.resume().catch(() => { /* sound not allowed here */ });
+    let k; do k = Math.floor(Math.random() * CHIMES.length); while (k === lastChime);
+    lastChime = k;
+    CHIMES[k].forEach((freq, i) => {
+      const osc = audio.createOscillator(), vol = audio.createGain(), t = audio.currentTime + 0.02 + i * 0.09;
+      osc.type = 'triangle'; osc.frequency.value = freq;
+      vol.gain.setValueAtTime(0.0001, t); vol.gain.exponentialRampToValueAtTime(0.18, t + 0.015); vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+      osc.connect(vol); vol.connect(audio.destination); osc.start(t); osc.stop(t + 0.42);
+    });
+    return CHIMES[k].length * 90 + 250;
+  } catch (e) { return 0; }
+}
+
 /* ---------- questions ---------- */
 function distractors(w, n, extra) {
   const p = primary(w.en), seen = new Set([p]), out = [];
@@ -1076,9 +1098,61 @@ function tilesOf(w) {
   if (!PROPER.has(t[0])) t[0] = t[0].charAt(0).toLowerCase() + t[0].slice(1);
   return t;
 }
+/* Time phrases that can open or close a sentence equally well. */
+const MOVABLE = new RegExp('^(oggi|domani|stasera|martedi|giovedi|sabato|a volte|di solito|dopo cena|a colazione|questo mese' +
+  '|(il|la) (mattina|pomeriggio|sera|notte|lunedi|venerdi|sabato|domenica|fine settimana)|ogni (giorno|mattina|sabato|domenica)' +
+  "|(in |d')(primavera|estate|autunno|inverno)|ad? (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)" +
+  '|alle (due|tre|quattro|cinque|sei|sette|otto|nove|dieci)|tra (un|dieci|quindici) minut[oi]|da (un mese|due anni|dieci anni))$');
+/* Other good orders that no rule covers, by the word whose example sentence it is. */
+const ALT_ORDER = {
+  'bene.p': ['Grazie, sto bene'], 'forse.x': ['Domani forse piove'], 'spesso.x': ['Spesso andiamo al cinema', 'Andiamo al cinema spesso'],
+  'viaggiare.v': ['Spesso viaggio per lavoro', 'Viaggio per lavoro spesso'], 'studiare.v': ['Studiamo insieme italiano'], 'il-letto.n': ['Vado presto a letto'],
+  'nuovo.a': ['Ho una nuova macchina'], 'lungo.a': ['È un lungo viaggio'], 'piccolo.a': ['Abbiamo un piccolo cane'], 'grande.a': ['Roma è una grande città'],
+  'serio.a': ['È un serio problema'], 'il-paese.n': ['Abito in un paese piccolo'], 'il-lavoro.n': ['Cerco un lavoro nuovo'], 'la-lingua.n': ["L'italiano è una lingua bella"],
+  'il-quaderno.n': ['Scrivo le nuove parole nel quaderno', 'Scrivo nel quaderno le parole nuove']
+};
+function otherOrders(w, tiles) {
+  const src = w.sentence || w.it, n = tiles.length, out = (ALT_ORDER[w.id] || []).map(clean);
+  const please = /^[^,.!?;]+, per favore\W*$/i.test(src);
+  if (/[,.!?;]\s/.test(src) && !please) return out;        // two clauses: a phrase cannot jump from one to the other
+  const fits = (a, b) => { const s = fold(tiles.slice(a, b).join(' ')); return please ? s === 'per favore' : MOVABLE.test(s); };
+  const swap = k => out.push(clean(tiles.slice(k).concat(tiles.slice(0, k)).join(' ')));
+  for (let k = Math.min(3, n - 1); k > 0; k--) if (fits(0, k)) { swap(k); break; }
+  for (let k = Math.min(3, n - 1); k > 0; k--) if (fits(n - k, n)) {
+    if (k === 1 || !/^(è|fino)$/.test(clean(tiles[n - k - 1]))) swap(n - k);   // not "A dicembre Natale è", nor "Alle sei lavoro in ufficio fino"
+    break;
+  }
+  return out;
+}
+/* Words that could slot into someone else's sentence and still be right, so they are never offered as extras. */
+const NO_EXTRA = new Set(['io', 'tu', 'lui', 'lei', 'noi', 'voi', 'loro', 'che', 'cosa', 'quale']);
+function extraTiles(w, tiles, n) {
+  const used = new Set(tiles.map(loose)), out = [];
+  const same = (a, b) => (ALSO[a.id] || []).some(x => loose(x) === loose(b.it));
+  distractors(w, n * 4, o => o.target && !/\s/.test(o.target) && !same(w, o) && !same(o, w)).forEach(o => {
+    const t = PROPER.has(o.target) ? o.target : o.target.charAt(0).toLowerCase() + o.target.slice(1), k = loose(t);
+    if (out.length < n && !used.has(k) && !NO_EXTRA.has(k)) { used.add(k); out.push(t); }
+  });
+  return out;
+}
+/* Words to practise on their own: those already met, topped up from the next units in order. */
+function practiceWords(n, skip) {
+  const free = ALL.filter(w => skip.indexOf(w) < 0);
+  return shuffle(free.filter(w => level(w.id) > 0)).concat(free.filter(w => !level(w.id))).slice(0, n);
+}
+/* The same, for words whose sentences can be built from tiles. */
+function sentenceWords(n) {
+  const seen = new Set(), out = [];
+  const take = list => list.forEach(w => {
+    const src = w.sentence || w.it, k = clean(src);
+    if (out.length < n && !seen.has(k) && !/\.\.\./.test(src) && tilesOf(w)) { seen.add(k); out.push(w); }
+  });
+  take(shuffle(ALL.filter(w => level(w.id) > 0))); take(ALL.filter(w => !level(w.id)));
+  return shuffle(out);
+}
 const TYPES_BY_LEVEL = [
   ['mc_it_en', 'listen_mc'], ['mc_it_en', 'listen_mc'], ['mc_en_it', 'cloze_mc', 'listen_mc'],
-  ['cloze_mc', 'build', 'type_it', 'mc_en_it'], ['type_it', 'listen_type', 'build', 'cloze_type', 'cloze_mc']
+  ['cloze_mc', 'build', 'listen_build', 'type_it', 'mc_en_it'], ['type_it', 'listen_type', 'build', 'listen_build', 'cloze_type', 'cloze_mc']
 ];
 function canDo(w, type) {
   const voice = speech.usable(), typing = opt('typing');
@@ -1090,6 +1164,7 @@ function canDo(w, type) {
     case 'cloze_mc': return !!w.target;
     case 'cloze_type': return typing && !!w.target && clean(w.target) === clean(w.bare);
     case 'build': return !!tilesOf(w);
+    case 'listen_build': return voice && !!tilesOf(w);
     default: return true;
   }
 }
@@ -1144,7 +1219,8 @@ function judgeTyped(given, w, expected) {
   return {ok: false, why: 'The answer is ' + I(expected) + '.'};
 }
 
-function makeQ(w, type) {
+/* extras: how many words that do not belong to add to a sentence-building question. */
+function makeQ(w, type, extras) {
   if (!canDo(w, type)) type = 'mc_en_it';
   const q = {word: w, type: type};
   if (type === 'mc_it_en' || type === 'listen_mc') {
@@ -1176,14 +1252,21 @@ function makeQ(w, type) {
     if (type === 'listen_type') { q.instr = 'Write what you hear'; q.say = w.it; q.audioOnly = true; }
     else { q.instr = 'Write it in Italian'; q.en = w.en; }
     q.check = g => judgeTyped(g, w, w.it);
-  } else if (type === 'build') {
-    q.mode = 'build'; q.instr = 'Put the words in order'; q.en = w.sentence ? w.sEn : w.en;
-    q.solution = tilesOf(w); q.full = w.sentence || w.it;
+  } else if (type === 'build' || type === 'listen_build') {
+    const heard = type === 'listen_build';
+    q.mode = 'build'; q.solution = tilesOf(w); q.full = w.sentence || w.it;
+    q.extras = extras ? extraTiles(w, q.solution, extras) : [];
+    if (heard) { q.instr = 'Build the sentence you hear'; q.say = q.full; q.audioOnly = true; }
+    else { q.instr = 'Put the words in order'; q.en = w.sentence ? w.sEn : w.en; }
     q.check = seq => {
-      if (seq.map(clean).join(' ') === q.solution.map(clean).join(' ')) return {ok: true};
-      if (!seq.length) return {ok: false, why: 'The order is ' + I(q.full)};
+      const given = seq.map(clean).join(' ');
+      if (given === q.solution.map(clean).join(' ')) return {ok: true};
+      if (!heard && otherOrders(w, q.solution).indexOf(given) >= 0) return {ok: true, soft: 'Yes, that order works too. The example here is ' + I(q.full) + dot(q.full)};
+      let why = (heard ? 'You heard ' : 'The sentence is ') + I(q.full) + dot(q.full);
+      if (!seq.length) return {ok: false, why: why};
+      const stray = seq.find(x => q.extras.indexOf(x) >= 0);
+      if (stray) return {ok: false, why: why + I(cap(stray)) + ' does not belong in it.'};
       let k = 0; while (k < seq.length && k < q.solution.length && clean(seq[k]) === clean(q.solution[k])) k++;
-      let why = 'The order is ' + I(q.full) + ' ';
       if (k < q.solution.length) why += 'Yours went a different way at word ' + (k + 1) + ', which should be ' + I(q.solution[k]) + '. ';
       if (q.solution.some(x => clean(x) === 'non') && seq.findIndex(x => clean(x) === 'non') !== q.solution.findIndex(x => clean(x) === 'non')) why += 'Remember that non goes straight before the verb.';
       return {ok: false, why: why};
@@ -1235,11 +1318,11 @@ function grammarQ(item) {
 }
 
 return {LESS, UNITS, UNIT_BY_ID, WORDS, ALL, VERBS, VERB_GROUPS, VERB_WORD, PRON, GAPS, DAY, HOUR,
-  S: () => S, opt, setOpt, storageOK: () => storageOK, sync, speech,
+  S: () => S, opt, setOpt, storageOK: () => storageOK, sync, speech, chime,
   esc, cap, shuffle, clean, posLabel, adjForms, conj, formParts, verbInfo,
   level, recOf, learn, know, knowSpread, findKnown, forget, gradeRight, gradeWrong, slip, counts, dueWords, isDue,
   verbMark, gramMark, resetAll, exportCode, importCode,
-  makeQ, chooseType, easier, verbQ, drillItems, grammarQ, tip, tilesOf};
+  makeQ, chooseType, easier, verbQ, drillItems, grammarQ, tip, tilesOf, otherOrders, sentenceWords, practiceWords};
 })();
 
 /* MammaLingo: screens and the study runner. */
@@ -1373,8 +1456,11 @@ function viewToday() {
     acts.append(h('button', {class: 'btn wide ' + (c.due ? 'second' : 'primary'), type: 'button', onclick: () => startLearn(nu)},
       h('span', null, 'Learn ' + plural(k, 'new word')), h('small', null, 'Unit ' + nu.n + ' · ' + nu.en)));
   }
+  acts.append(h('button', {class: 'btn second wide', type: 'button', onclick: startGrabBag},
+    h('span', null, 'Grab bag'), h('small', null, 'words, sentences, verbs and grammar, all mixed up')));
   out.push(acts);
-  out.push(h('div', {class: 'trio'},
+  out.push(h('div', {class: 'doors'},
+    h('a', {class: 'door', href: '#sentences'}, h('b', null, 'Sentences'), h('span', null, 'Build them word by word, from English or by ear')),
     h('a', {class: 'door', href: '#verbs'}, h('b', null, 'Verbs'), h('span', null, 'Present-tense patterns and drills')),
     h('a', {class: 'door', href: '#grammar'}, h('b', null, 'Grammar'), h('span', null, 'Seven short explanations, each with practice')),
     h('a', {class: 'door', href: '#words'}, h('b', null, 'All words'), h('span', null, A.ALL.length + ' words in ' + A.UNITS.length + ' units'))));
@@ -1387,6 +1473,20 @@ function viewToday() {
       A.speech.usable() ? h('p', null, 'No sound on an iPhone or iPad? Turn the volume up and set the ring/silent switch to ring.') : null));
   }
   return out;
+}
+
+/* ---------- sentences ---------- */
+function viewSentences() {
+  const voice = A.speech.usable();
+  return [h('a', {class: 'back', href: '#today'}, '← Today'), h('h1', null, 'Sentences'),
+    h('p', {class: 'lede'}, 'Tap the Italian words in the right order. A couple of the words on offer do not belong.'),
+    h('div', {class: 'stack'},
+      h('button', {class: 'btn primary wide', type: 'button', onclick: () => startSentences('build', 'Sentences from English')},
+        h('span', null, 'Build from English'), h('small', null, 'read it in English, put it together in Italian')),
+      voice ? h('button', {class: 'btn wide primary', type: 'button', onclick: () => startSentences('listen_build', 'Sentences by ear')},
+        h('span', null, 'Build what you hear'), h('small', null, 'listen in Italian, then put together what was said')) : null),
+    voice ? null : h('p', {class: 'hint'}, 'Building what you hear needs an Italian voice, and this device does not have one.'),
+    h('p', {class: 'hint'}, 'Ten sentences at a time, from words you have met. Until you have met enough, the rest come from the next units. This does not change your review schedule.')];
 }
 
 /* ---------- words ---------- */
@@ -1590,7 +1690,7 @@ function viewProgress() {
   const pick = (key, label, vals) => { const id = 'opt-' + key, s = h('select', {id: id, onchange: () => A.setOpt(key, Number(s.value))}, vals.map(v => h('option', {value: v, selected: A.opt(key) === v}, v))); return [h('label', {for: id}, label), s]; };
   out.push(h('h2', null, 'Options'),
     h('div', {class: 'prefs'},
-      h('div', {class: 'pref'}, tick('pics', 'Show a picture with the meaning'), tick('autoplay', 'Say Italian words aloud as they appear'), tick('typing', 'Include questions where I type the answer')),
+      h('div', {class: 'pref'}, tick('pics', 'Show a picture with the meaning'), tick('autoplay', 'Say Italian words aloud as they appear'), tick('chime', 'Play a sound when an answer is right'), tick('typing', 'Include questions where I type the answer')),
       h('div', {class: 'pref'}, pick('newPer', 'New words in one sitting', [4, 6, 8, 10]), pick('revPer', 'Most reviews in one sitting', [10, 20, 30, 50])),
       voiceBox));
 
@@ -1696,7 +1796,7 @@ function renderQ(step) {
 
   function finish(res, chosen) {
     if (answered) return; answered = true;
-    const ok = !!res.ok;
+    const ok = !!res.ok, wait = ok ? A.chime() : 0;
     if (!step.retry) { if (ok) session.right++; else { session.wrong++; if (q.word && session.missed.indexOf(q.word) < 0) session.missed.push(q.word); } }
     if (step.onAnswer) step.onAnswer(ok);
     if (!ok && step.again) session.steps.splice(Math.min(session.steps.length, session.i + 3), 0, step.again());
@@ -1713,7 +1813,10 @@ function renderQ(step) {
     after.append(go);
     after.querySelectorAll('.why i').forEach(i => i.setAttribute('lang', 'it'));
     const speakIt = q.word ? (q.type === 'mc_it_en' || q.type === 'listen_mc' ? '' : (q.cloze ? q.word.sentence : q.mode === 'build' ? q.full : q.word.it)) : (q.verb ? q.answer : '');
-    if (speakIt && A.opt('autoplay')) A.speech.say(speakIt, false, true);
+    if (speakIt && A.opt('autoplay')) {
+      if (wait) setTimeout(() => { if (card.isConnected) A.speech.say(speakIt, false, true); }, wait);
+      else A.speech.say(speakIt, false, true);
+    }
     go.focus({preventScroll: true});
     try { go.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } catch (e) { /* older browsers */ }
   }
@@ -1754,10 +1857,10 @@ function renderQ(step) {
       card.querySelectorAll('.tile').forEach(t => t.disabled = true); check.disabled = true;
       const r = q.check(seq); line.classList.add(r.ok ? 'right' : 'wrong'); finish(r);
     };
-    A.shuffle(q.solution.slice()).forEach(word => {
+    A.shuffle(q.solution.concat(q.extras)).forEach(word => {
       const t = h('button', {class: 'tile', type: 'button', onclick: () => {
         if (answered) return;
-        (t.parentNode === bank ? line : bank).append(t); check.disabled = bank.children.length > 0;
+        (t.parentNode === bank ? line : bank).append(t); check.disabled = q.extras.length ? !line.children.length : bank.children.length > 0;
       }}, word);
       bank.append(t);
     });
@@ -1786,13 +1889,13 @@ function renderSummary() {
 }
 
 function wordStep(w, type, ctx) {
-  const step = {t: 'q', w: w, retry: !!ctx.retry, make: () => A.makeQ(w, type)};
+  const step = {t: 'q', w: w, retry: !!ctx.retry, make: () => A.makeQ(w, type, ctx.extras)};
   step.onAnswer = ok => {
     if (ctx.retry || ctx.practice) return;
     if (ctx.review) { if (ok) A.gradeRight(w.id); else A.gradeWrong(w.id); }
     else if (ctx.learn && !ok) A.slip(w.id);
   };
-  step.again = () => wordStep(w, A.easier(w), {retry: true});
+  step.again = () => ctx.extras ? wordStep(w, type, {retry: true, extras: ctx.extras}) : wordStep(w, A.easier(w), {retry: true});
   return step;
 }
 function startLearn(unit) {
@@ -1818,14 +1921,39 @@ function startPractice(words, title) {
   const set = A.shuffle(words.slice()).slice(0, 20);
   run({title: 'Practice · ' + title, kind: 'practice', steps: set.map(w => wordStep(w, A.chooseType(w, 1 + Math.floor(Math.random() * 4)), {practice: true}))});
 }
+function startSentences(type, title) {
+  run({title: title, kind: 'sentences', steps: A.sentenceWords(10).map(w => wordStep(w, type, {practice: true, extras: 2}))});
+}
+function verbStep(p, retry) {
+  return {t: 'q', retry: retry, make: () => A.verbQ(p.inf, p.i, A.opt('typing') && !retry),
+    onAnswer: ok => { if (!retry) A.verbMark(p.inf, p.i, ok); }, again: () => verbStep(p, true)};
+}
+function grammarStep(item) { return {t: 'q', make: () => A.grammarQ(item)}; }
 function startDrill(group, title) {
-  const typed = A.opt('typing');
-  const mk = (p, retry) => { const st = {t: 'q', retry: retry, make: () => A.verbQ(p.inf, p.i, typed && !retry)}; st.onAnswer = ok => { if (!retry) A.verbMark(p.inf, p.i, ok); }; st.again = () => mk(p, true); return st; };
-  run({title: title, kind: 'drill', steps: A.drillItems(group, 12).map(p => mk(p, false))});
+  run({title: title, kind: 'drill', steps: A.drillItems(group, 12).map(p => verbStep(p, false))});
+}
+/* Three rounds of one question from each area, in a new order every round and never the same area twice running. */
+function startGrabBag() {
+  const rounds = 3, sents = A.sentenceWords(rounds), steps = [];
+  const wordType = w => { let t; do t = A.chooseType(w, 1 + Math.floor(Math.random() * 4)); while (/build/.test(t)); return t; };   // sentences have their own turn
+  const sentType = i => (i % 2 && A.speech.usable()) ? 'listen_build' : 'build';
+  const areas = [
+    A.practiceWords(rounds, sents).map(w => wordStep(w, wordType(w), {practice: true})),
+    sents.map((w, i) => wordStep(w, sentType(i), {practice: true, extras: 2})),
+    A.drillItems('all', rounds).map(p => verbStep(p, false)),
+    A.shuffle([].concat(...A.LESS.grammar.concat(A.LESS.verbs).map(l => l.questions || []))).slice(0, rounds).map(grammarStep)
+  ];
+  let last = null;
+  for (let r = 0; r < rounds; r++) {
+    const order = A.shuffle(areas.slice());
+    if (order[0] === last) order.push(order.shift());
+    order.forEach(a => steps.push(a[r])); last = order[order.length - 1];
+  }
+  run({title: 'Grab bag', kind: 'mixed', steps: steps});
 }
 function startGrammar(l) {
   const qs = A.shuffle(l.questions.slice()).slice(0, 10);
-  run({title: l.title, kind: 'grammar', steps: qs.map(item => ({t: 'q', make: () => A.grammarQ(item)})),
+  run({title: l.title, kind: 'grammar', steps: qs.map(grammarStep),
     done: s => A.gramMark(l.id, s.right, s.right + s.wrong)});
 }
 
@@ -1836,6 +1964,7 @@ function route() {
   let view, tab = 'today';
   if (name === 'words') { view = viewWords(); tab = 'words'; }
   else if (name.indexOf('unit-') === 0 && A.UNIT_BY_ID[name.slice(5)]) { view = viewUnit(A.UNIT_BY_ID[name.slice(5)]); tab = 'words'; }
+  else if (name === 'sentences') view = viewSentences();
   else if (name === 'verbs') { view = viewVerbs(); tab = 'verbs'; }
   else if (name.indexOf('verbo-') === 0 && A.LESS.verbs.find(l => l.id === name.slice(6))) { view = viewLesson(A.LESS.verbs.find(l => l.id === name.slice(6)), 'verb'); tab = 'verbs'; }
   else if (name === 'grammar') { view = viewGrammar(); tab = 'grammar'; }
