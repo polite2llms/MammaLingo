@@ -136,7 +136,7 @@ with sync_playwright() as p:
     # ---- progress, backup round trip, reset ----
     pg.goto(URL + "#progress"); pg.wait_for_timeout(200); pg.screenshot(path=SH + "p-progress.png", full_page=True)
     code = pg.evaluate("IPP.exportCode()"); met = pg.evaluate("IPP.counts(IPP.ALL).met")
-    pg.click("button:has-text('Erase all progress')"); pg.click("button:has-text('Erase everything')"); pg.wait_for_timeout(100)
+    pg.click("button:has-text('Erase all Italian progress')"); pg.click("button:has-text('Erase everything')"); pg.wait_for_timeout(100)
     print("after reset met:", pg.evaluate("IPP.counts(IPP.ALL).met"))
     pg.evaluate("() => { IPP.S().resetAt = 0; }")
     pg.fill("#backup", code); pg.click("button:has-text('Restore from the box')"); pg.wait_for_timeout(100)

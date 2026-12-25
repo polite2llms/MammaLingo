@@ -1,0 +1,139 @@
+## pozdravi|Greetings and courtesies|Pozdravi
+p|bok|hi; bye|👋|{Bok}, Marko! Kako si?|Hi, Marko! How are you?|Informal, for friends and family. It works for both hello and goodbye.
+p|dobro jutro|good morning|🌅|{Dobro jutro}, Ana!|Good morning, Ana!|Until about ten or eleven o'clock.
+p|dobar dan|good day; hello (polite)|🌅|{Dobar dan}, gospođo Horvat.|Good day, Mrs Horvat.|The safe, polite greeting for most of the day.
+p|dobra večer|good evening|🌆|{Dobra večer}, stol za dvoje, molim.|Good evening, a table for two, please.|
+p|laku noć|good night|🌙|{Laku noć}, vidimo se sutra!|Good night, see you tomorrow!|Only when someone is off to bed.
+p|doviđenja|goodbye||Hvala i {doviđenja}!|Thank you and goodbye!|
+p|zdravo|hello||{Zdravo}, mogu li ući?|Hello, may I come in?|Understood everywhere, though bok is heard more often in much of Croatia.
+p|vidimo se uskoro|see you soon||Bok, {vidimo se uskoro}!|Bye, see you soon!|
+p|vidimo se sutra|see you tomorrow||Ugodna večer, {vidimo se sutra}!|Have a good evening, see you tomorrow!|
+p|hvala|thank you|🙏|{Hvala} na pomoći.|Thank you for the help.|
+p|nema na čemu|you're welcome||– Hvala! – {Nema na čemu}.|– Thank you! – You're welcome.|Molim is just as common as a reply to hvala.
+p|molim|please||Kavu, {molim}.|A coffee, please.|Also "you're welcome", and as a question, "pardon?".
+p|oprostite|excuse me (formal)||{Oprostite}, gdje je kolodvor?|Excuse me, where is the station?|Oprostite for strangers, oprosti for friends.
+p|oprosti|sorry; excuse me (informal)||{Oprosti}, kasnim.|Sorry, I'm late.|
+p|žao mi je|I'm sorry|😔|{Žao mi je}, ne mogu doći.|I'm sorry, I can't come.|
+p|da|yes|✅|{Da}, hvala.|Yes, thank you.|
+p|ne|no|❌|{Ne}, hvala.|No, thank you.|
+p|u redu|all right; OK|👍|{U redu}, vidimo se u osam.|All right, see you at eight.|
+p|kako si?|how are you? (informal)||Bok Ana, {kako si?}|Hi Ana, how are you?|Polite, or to several people: Kako ste?
+p|dobro|well; fine||{Dobro} sam, hvala.|I'm fine, thank you.|
+p|drago mi je|pleased to meet you|🤝|{Drago mi je}, ja sam Luka.|Pleased to meet you, I'm Luka.|
+p|dobrodošli|welcome||{Dobrodošli} u Hrvatsku!|Welcome to Croatia!|To one man you know well: dobrodošao. To one woman: dobrodošla.
+nm|gospodin|gentleman; Mr|🎩|{Gospodin} čeka vlak.|The gentleman is waiting for the train.|
+nf|gospođa|lady; Mrs|👩‍💼|{Gospođa} Kovač živi ovdje.|Mrs Kovač lives here.|
+p|čestitam|congratulations|🎊|{Čestitam} na novom poslu!|Congratulations on the new job!|
+p|dobar tek|enjoy your meal||Večera je gotova. {Dobar tek}!|Dinner is ready. Enjoy your meal!|
+p|živjeli|cheers|🥂|Dignimo čaše. {Živjeli}!|Let's raise our glasses. Cheers!|When someone sneezes, say nazdravlje instead.
+
+## male-rijeci|Little words: I, you, this, and|Male riječi
+x|ja|I||{Ja} sam Amerikanka.|I am American.|Usually left out, because the verb ending already says who. A man says Amerikanac.
+x|ti|you (one person, informal)||A {ti}, odakle si?|And you, where are you from?|
+x|on|he||{On} je moj brat.|He is my brother.|
+x|ona|she||{Ona} je moja sestra.|She is my sister.|
+x|mi|we||{Mi} smo prijatelji.|We are friends.|
+x|vi|you (several people, or polite)||Jeste li {vi} iz Zagreba?|Are you from Zagreb?|For more than one person, and politely for one.
+x|oni|they||{Oni} su Hrvati.|They are Croatian.|For a group of women only, it is one.
+x|i|and||Kruh {i} sir.|Bread and cheese.|
+x|ili|or||Čaj {ili} kava?|Tea or coffee?|
+x|ali|but||Umoran sam, {ali} sretan.|I'm tired, but happy.|
+x|ne|not||{Ne} govorim hrvatski.|I don't speak Croatian.|It goes straight before the verb.
+x|također|also; too||Marko je {također} umoran.|Marko is tired too.|In speech, i in front of the word does the same job: I Marko je umoran.
+x|ovo|this||{Ovo} je moja knjiga.|This is my book.|In front of a noun it agrees: ovaj grad, ova knjiga, ovo selo.
+x|to|that||{To} je moj otac.|That is my father.|
+x|ovdje|here||Živim {ovdje}.|I live here.|
+x|tamo|there||Kolodvor/je/{tamo}.|The station is there.|
+x|ima|there is; there are||Ovdje/{ima}/dobar kafić.|There is a good café here.|
+x|nema|there isn't; there aren't||Danas/{nema}/kruha.|There is no bread today.|What is missing goes in the genitive: kruh, but nema kruha.
+x|evo|here is; here are||{Evo} računa.|Here is the bill.|Followed by the genitive: račun, but evo računa.
+x|moj|my||{Moj} pas je mali.|My dog is small.|It agrees with the thing owned: moj pas, moja kuća, moje ime.
+x|tvoj|your (informal)||Gdje je {tvoj} auto?|Where is your car?|
+x|njegov|his||{Njegovo} ime je Ivan.|His name is Ivan.|Her is njezin: njezino ime.
+x|naš|our||{Naša} kuća je blizu.|Our house is nearby.|
+x|vrlo|very||{Vrlo} sam umorna.|I am very tired.|In speech you will hear jako just as often.
+
+## glavni-glagoli|Essential verbs|Najvažniji glagoli
+v|biti|to be||Ja {sam} iz New Yorka.|I am from New York.|Irregular: sam, si, je, smo, ste, su. These short forms can never start a sentence.
+v|imati|to have||{Imam} dvoje djece.|I have two children.|Also used for age: Imam trideset godina.
+v|raditi|to do; to work||Što/{radiš}/danas?|What are you doing today?|One verb for both: Radim u banci, I work in a bank.
+v|ići|to go||{Idem} kući.|I'm going home.|
+v|dolaziti|to come||Kada {dolaziš} u Zagreb?|When are you coming to Zagreb?|
+v|davati|to give||{Dajem} ti svoj broj.|I'm giving you my number.|
+v|kazati|to say; to tell||Što {kaže} Marija?|What does Marija say?|
+v|moći|can; to be able to||{Mogu} li ući?|May I come in?|Followed by a verb in its dictionary form.
+v|htjeti|to want||{Hoćeš} li kavu?|Do you want a coffee?|To order politely, a man says htio bih and a woman htjela bih.
+v|morati|must; to have to||{Moram} ići.|I have to go.|
+v|znati|to know (a fact, how to)||Ne {znam} gdje je.|I don't know where it is.|
+v|poznavati|to know (a person, a place)||Dobro/{poznajem}/Zagreb.|I know Zagreb well.|
+v|sviđati se|to like (to be pleasing)||{Sviđa} mi se ova pjesma.|I like this song.|It works backwards from English: "this song is pleasing to me".
+v|izlaziti|to go out||Večeras/{izlazim}/s prijateljima.|Tonight I'm going out with friends.|
+v|piti|to drink|🥤|{Pijem} čašu vode.|I drink a glass of water.|
+v|razumjeti|to understand||Ne {razumijem}.|I don't understand.|
+v|govoriti|to speak; to talk|🗣️|{Govorite} li engleski?|Do you speak English?|
+v|zvati se|to be called||{Zovem} se Ana.|My name is Ana.|Literally "I call myself Ana".
+v|živjeti|to live|🏡|{Živim} u Splitu.|I live in Split.|
+
+## obitelj|People and family|Ljudi i obitelj
+nf|obitelj|family|👪|Moja {obitelj} je velika.|My family is big.|Feminine, although it ends in a consonant.
+nf|majka|mother|👩‍👧|Moja {majka} radi u banci.|My mother works in a bank.|
+nm|otac|father|👨‍👧|Moj {otac} dobro kuha.|My father cooks well.|The a drops out in other forms: oca, ocu.
+nf|mama|mum||{Mama} je kod kuće.|Mum is at home.|
+nm|tata|dad||{Tata} čita novine.|Dad is reading the newspaper.|Masculine, although it ends in -a.
+nmp|roditelji|parents||Moji {roditelji} žive u Hrvatskoj.|My parents live in Croatia.|
+nm|sin|son|👦|Anin {sin} ima šest godina.|Ana's son is six years old.|
+nf|kći|daughter|👧|Moja {kći} studira u Rijeci.|My daughter studies in Rijeka.|Irregular. You will also hear kćer and kćerka.
+nm|brat|brother||Imam {brata} i sestru.|I have a brother and a sister.|As an object, a masculine person or animal takes -a: brat, but imam brata.
+nf|sestra|sister||Moja {sestra} se zove Elena.|My sister is called Elena.|
+nm|muž|husband|🤵|Moj {muž} je Amerikanac.|My husband is American.|
+nf|supruga|wife|👰|Njegova {supruga} govori tri jezika.|His wife speaks three languages.|In everyday speech, žena is just as common.
+nm|djed|grandfather|👴|{Djed} priča priču.|Grandfather is telling a story.|
+nf|baka|grandmother|👵|{Baka} peče kolač.|Grandmother is baking a cake.|
+nm|ujak|uncle (mother's brother)||Moj {ujak} živi u Zadru.|My uncle lives in Zadar.|Only your mother's brother. Your father's brother is stric.
+nf|teta|aunt||Moja {teta}/dolazi/sutra.|My aunt arrives tomorrow.|
+nm|bratić|cousin (male)||Moj {bratić} ima dvadeset godina.|My cousin is twenty.|A female cousin is sestrična.
+nm|unuk|grandson||{Unuk} se igra u vrtu.|The grandson is playing in the garden.|Granddaughter: unuka. A nephew is nećak.
+nn|dijete|child|🧒|{Dijete} spava.|The child is sleeping.|Irregular plural: djeca.
+nm|dječak|boy||{Dječak} igra nogomet.|The boy plays football.|
+nf|djevojka|girl; girlfriend||{Djevojka} čita knjigu.|The girl is reading a book.|A little girl is djevojčica.
+nm|muškarac|man|👨|Taj {muškarac} radi ovdje.|That man works here.|
+nf|žena|woman|👩|Ta {žena} čeka autobus.|That woman is waiting for the bus.|Also the everyday word for wife.
+nm|prijatelj|friend|🧑‍🤝‍🧑|Marko je moj {prijatelj}.|Marko is my friend.|A female friend is prijateljica.
+nf|osoba|person|🧍|On je draga {osoba}.|He is a kind person.|Always feminine, even when it means a man.
+nmp|ljudi|people|👥|{Ljudi}/su/ovdje/ljubazni.|The people here are friendly.|The irregular plural of čovjek, person.
+nn|ime|name||Moje {ime} je Sara.|My name is Sara.|
+nn|prezime|surname||Koje je tvoje {prezime}?|What is your surname?|
+nm|susjed|neighbour||Naš {susjed} je vrlo ljubazan.|Our neighbour is very kind.|
+
+## brojevi|Numbers|Brojevi
+nm|broj|number|🔢|Koji je tvoj {broj} telefona?|What is your phone number?|
+num|nula|zero|0|Danas/je/{nula} stupnjeva.|It's zero degrees today.|
+num|jedan|one|1|{Jedan}, dva, tri, sad!|One, two, three, go!|It agrees with the noun: jedan grad, jedna kuća, jedno selo.
+num|dva|two|2|Imam {dva} brata.|I have two brothers.|With feminine nouns it is dvije: dvije sestre.
+num|tri|three|3|Imam {tri} mačke.|I have three cats.|After 2, 3 and 4 the noun takes a special form. From 5 up it is the genitive plural.
+num|četiri|four|4|Stol ima {četiri} noge.|The table has four legs.|
+num|pet|five|5|Sada/je/{pet} sati.|It's five o'clock now.|
+num|šest|six|6|Dijete ima {šest} godina.|The child is six years old.|
+num|sedam|seven|7|Tjedan ima {sedam} dana.|A week has seven days.|
+num|osam|eight|8|Muzej/se/otvara/u {osam}.|The museum opens at eight.|
+num|devet|nine|9|Vlak/polazi/u {devet}.|The train leaves at nine.|
+num|deset|ten|10|Imam {deset} eura.|I have ten euros.|
+num|jedanaest|eleven|11|Nogometna momčad ima {jedanaest} igrača.|A football team has eleven players.|
+num|dvanaest|twelve|12|Godina ima {dvanaest} mjeseci.|A year has twelve months.|
+num|trinaest|thirteen|13|Moja kći ima {trinaest} godina.|My daughter is thirteen.|
+num|četrnaest|fourteen|14|U razredu/ima/{četrnaest} učenika.|There are fourteen pupils in the class.|
+num|petnaest|fifteen|15|Vlak/stiže/za {petnaest} minuta.|The train arrives in fifteen minutes.|
+num|šesnaest|sixteen|16|Moj sin ima {šesnaest} godina.|My son is sixteen.|
+num|sedamnaest|seventeen|17|Živim na broju {sedamnaest}.|I live at number seventeen.|
+num|osamnaest|eighteen|18|Moja unuka ima {osamnaest} godina.|My granddaughter is eighteen.|
+num|devetnaest|nineteen|19|Autobus {devetnaest} vozi u centar.|The number nineteen bus goes to the centre.|
+num|dvadeset|twenty|20|Karta košta {dvadeset} eura.|The ticket costs twenty euros.|
+num|trideset|thirty|30|Travanj ima {trideset} dana.|April has thirty days.|
+num|četrdeset|forty|40|Radim {četrdeset} sati tjedno.|I work forty hours a week.|
+num|pedeset|fifty|50|Grad je udaljen {pedeset} kilometara.|The city is fifty kilometres away.|
+num|šezdeset|sixty|60|Sat ima {šezdeset} minuta.|An hour has sixty minutes.|
+num|sedamdeset|seventy|70|Soba košta {sedamdeset} eura po noći.|The room costs seventy euros a night.|
+num|osamdeset|eighty|80|Kazalište ima {osamdeset} mjesta.|The theatre has eighty seats.|
+num|devedeset|ninety|90|Film traje {devedeset} minuta.|The film lasts ninety minutes.|
+num|sto|one hundred|100|Škola ima {sto} učenika.|The school has a hundred pupils.|
+num|tisuću|one thousand|1000|Selo ima {tisuću} stanovnika.|The village has a thousand inhabitants.|The noun is tisuća. When counting you say tisuću.

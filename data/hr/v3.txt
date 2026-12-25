@@ -1,0 +1,141 @@
+## voce-i-stol|Fruit, vegetables and the table|Voće, povrće i stol
+nn|voće|fruit|🧺|Jedem puno {voća}.|I eat a lot of fruit.|
+nn|povrće|vegetables|🥦|Svježe {povrće} je na tržnici.|The fresh vegetables are at the market.|
+nf|jabuka|apple|🍎|{Jabuka} na dan.|An apple a day.|
+nf|naranča|orange|🍊|Sok od {naranče}, molim.|An orange juice, please.|
+nf|banana|banana|🍌|{Banana} je zrela.|The banana is ripe.|
+nf|jagoda|strawberry|🍓|Sladoled od {jagode}, molim.|A strawberry ice cream, please.|
+nn|grožđe|grapes|🍇|{Grožđe} je slatko.|The grapes are sweet.|Singular in Croatian: grožđe je.
+nm|limun|lemon|🍋|Čaj s {limunom}, molim.|Tea with lemon, please.|
+nf|breskva|peach|🍑|Ljeti/jedem/{breskve}.|In summer I eat peaches.|
+nf|kruška|pear|🍐|Ova {kruška} je slatka.|This pear is sweet.|
+nf|rajčica|tomato|🍅|Salatu od {rajčica}, molim.|A tomato salad, please.|Many people say paradajz or pomidor.
+nm|krumpir|potato|🥔|Pečeni {krumpir}, molim.|Roast potatoes, please.|Usually singular in Croatian, even for a whole plateful.
+nf|mrkva|carrot|🥕|Zec jede {mrkvu}.|The rabbit is eating a carrot.|
+nm|luk|onion|🧅|Režem {luk}.|I'm chopping an onion.|
+nm|češnjak|garlic|🧄|Špageti s {češnjakom} i uljem.|Spaghetti with garlic and oil.|
+nf|gljiva|mushroom|🍄|Juha od {gljiva} je ukusna.|The mushroom soup is delicious.|
+nf|salata|salad; lettuce|🥗|Miješanu {salatu}, molim.|A mixed salad, please.|
+nm|tanjur|plate; dish|🍽️|{Tanjur} je vruć.|The plate is hot.|
+nf|čaša|glass|🥃|{Čaša} je na stolu.|The glass is on the table.|
+nf|šalica|cup|☕|{Šalicu} čaja, molim.|A cup of tea, please.|
+nf|vilica|fork|🍴|Možete li mi donijeti {vilicu}, molim?|Could you bring me a fork, please?|
+nm|nož|knife|🔪|{Nož} je desno od tanjura.|The knife is to the right of the plate.|
+nf|žlica|spoon|🥄|{Žlica} za juhu.|A spoon for the soup.|
+nf|boca|bottle|🍾|{Bocu} negazirane vode, molim.|A bottle of still water, please.|
+nm|doručak|breakfast|🥐|{Doručak} je u sedam.|Breakfast is at seven.|
+nm|ručak|lunch||{Ručak} je gotov.|Lunch is ready.|
+nf|večera|dinner||Što ima za {večeru}?|What's for dinner?|
+nm|restoran|restaurant||Večeras/idemo/u {restoran}.|Tonight we're going to the restaurant.|
+nm|račun|bill|🧾|{Račun}, molim.|The bill, please.|
+nm|konobar|waiter||{Konobar} donosi jelovnik.|The waiter brings the menu.|Feminine: konobarica.
+
+## grad|Around town|U gradu
+nm|grad|city; town|🏙️|Dubrovnik je prekrasan {grad}.|Dubrovnik is a very beautiful city.|
+nn|selo|village|🏘️|Živim u malom {selu}.|I live in a small village.|
+nf|cesta|road|🛣️|Ova {cesta} vodi do mora.|This road goes to the sea.|
+nf|ulica|street||Ova {ulica} je mirna.|This street is quiet.|
+nm|trg|square||Vidimo se na {trgu}.|Let's meet in the square.|
+nf|trgovina|shop|🏪|{Trgovina}/se/otvara/u devet.|The shop opens at nine.|Dućan is a common everyday word.
+nm|supermarket|supermarket|🛒|Idem u {supermarket}.|I'm going to the supermarket.|
+nf|tržnica|market||Kupujem voće na {tržnici}.|I buy fruit at the market.|
+nf|banka|bank|🏦|{Banka} je zatvorena.|The bank is closed.|
+nf|pošta|post office; mail|📮|Idem na {poštu}.|I'm going to the post office.|
+nf|ljekarna|pharmacy|💊|Ima li ovdje {ljekarna}?|Is there a pharmacy here?|
+nf|bolnica|hospital|🏥|{Bolnica} je daleko.|The hospital is far away.|
+nf|crkva|church|⛪|{Crkva} je vrlo stara.|The church is very old.|
+nm|muzej|museum|🏛️|{Muzej}/je/danas/otvoren.|The museum is open today.|
+nn|kazalište|theatre|🎭|Večeras/idemo/u {kazalište}.|Tonight we're going to the theatre.|
+nn|kino|cinema|🎦|Idemo li u {kino}?|Shall we go to the cinema?|
+nm|park|park|🏞️|Hodam po {parku}.|I walk in the park.|
+nm|kafić|café; bar||Vidimo se u {kafiću}.|See you at the café.|Meeting for coffee, and staying a while, is a national habit.
+nm|hotel|hotel|🏨|{Hotel} je blizu kolodvora.|The hotel is near the station.|
+nm|most|bridge|🌉|{Most} je vrlo star.|The bridge is very old.|
+nm|centar|centre; downtown||Živim u {centru}.|I live in the centre.|The a drops out in other forms: u centru.
+nf|zgrada|building|🏢|Živim u onoj {zgradi}.|I live in that building.|
+nf|knjižnica|library|📚|Učim u {knjižnici}.|I study in the library.|A bookshop is knjižara.
+nf|fontana|fountain|⛲|{Fontana} je na trgu.|The fountain is in the square.|
+nf|policija|police|🚓|Zovem {policiju}.|I'm calling the police.|
+
+## glagoli-2|Everyday verbs, part two|Svakodnevni glagoli 2
+v|čitati|to read|📖|{Čitam} novine/svako jutro.|I read the newspaper every morning.|
+v|pisati|to write|✍️|{Pišem} mail Mariji.|I'm writing an email to Marija.|
+v|vidjeti|to see|👀|Ništa/ne {vidim}.|I can't see anything.|
+v|uzimati|to take||{Uzimam} kišobran.|I'm taking an umbrella.|
+v|stavljati|to put||{Stavljam} ključeve na stol.|I put the keys on the table.|
+v|stanovati|to live (at an address)||{Stanujem} u maloj ulici.|I live on a small street.|
+v|zatvarati|to close||Trgovina/se/{zatvara}/u osam.|The shop closes at eight.|With se when nobody is named: the shop "closes itself".
+v|pitati|to ask||Zašto me to {pitaš}?|Why are you asking me that?|
+v|odgovarati|to answer||Zašto ne {odgovaraš}?|Why don't you answer?|
+v|prodavati|to sell||{Prodaju} voće i povrće.|They sell fruit and vegetables.|
+v|gubiti|to lose||Uvijek/{gubim}/ključeve.|I always lose my keys.|
+v|trčati|to run|🏃|Ujutro/{trčim}/u parku.|I run in the park in the morning.|
+v|smijati se|to laugh|😂|Djeca se {smiju}.|The children are laughing.|
+v|vjerovati|to believe||Ne {vjerujem} ti.|I don't believe you.|
+v|dobivati|to receive|📬|{Dobivam} puno mailova.|I get a lot of emails.|
+v|silaziti|to go down; to get off||{Silazim} na sljedećoj stanici.|I'm getting off at the next stop.|
+v|otvarati|to open||{Otvaram} prozor.|I'm opening the window.|
+v|spavati|to sleep|😴|Mačka/{spava}/cijeli dan.|The cat sleeps all day.|
+v|polaziti|to leave; to depart|🛫|Vlak/{polazi}/u sedam.|The train leaves at seven.|
+v|čuti|to hear|👂|Ne {čujem} te dobro.|I can't hear you well.|
+v|častiti|to treat (to pay for someone)||Danas ja {častim}!|It's on me today!|
+v|pratiti|to follow||{Pratim} vijesti/svaki dan.|I follow the news every day.|
+v|trebati|to need||{Trebam} kemijsku olovku.|I need a pen.|
+v|završavati|to finish|🏁|{Završavam} s poslom/u pet.|I finish work at five.|
+v|birati|to choose||Uvijek/{biram}/isto jelo.|I always choose the same dish.|
+v|čistiti|to clean|🧹|{Čistim} kuću/subotom.|I clean the house on Saturdays.|
+v|slati|to send; to post|📦|{Šaljem} razglednicu.|I'm sending a postcard.|
+
+## putovanje|Travel|Na putu
+nn|putovanje|journey; trip|🌍|Volim duga {putovanja}.|I like long journeys.|
+nm|odmor|holiday; rest|⛱️|Na {odmoru} smo.|We're on holiday.|Also a rest or a break.
+nm|vlak|train|🚆|{Vlak} za Split kasni.|The train to Split is late.|
+nm|autobus|bus|🚌|Idem {autobusom} broj deset.|I take the number ten bus.|
+nm|auto|car|🚗|Idemo {autom}.|We're going by car.|
+nm|avion|plane|✈️|{Avion}/polijeće/u šest.|The plane takes off at six.|The more formal word is zrakoplov.
+nm|bicikl|bicycle|🚲|Na posao/idem/{biciklom}.|I go to work by bike.|
+nm|brod|ship; boat|🚢|{Brod} stiže u luku.|The ship is coming into port.|
+nm|taksi|taxi|🚕|Zovem {taksi}.|I'm calling a taxi.|
+nm|tramvaj|tram|🚊|Po gradu/idem/{tramvajem}.|I get around the city by tram.|Zagreb's blue trams are the easiest way to get around.
+nm|kolodvor|station|🚉|Gdje je {kolodvor}?|Where is the station?|
+nf|zračna luka|airport|🛫|Idemo taksijem u {zračnu luku}.|We're going to the airport by taxi.|In everyday speech: aerodrom.
+nf|stanica|stop (bus, tram)|🚏|{Stanica}/je/tamo.|The stop is over there.|
+nf|karta|ticket|🎫|{Kartu} za Split, molim.|A ticket to Split, please.|Also a map or a playing card.
+nf|putovnica|passport|🛂|Evo moje {putovnice}.|Here is my passport.|
+nm|kovčeg|suitcase|🧳|{Kovčeg} je težak.|The suitcase is heavy.|
+nm|ruksak|backpack|🎒|Nosim mali {ruksak}.|I'm carrying a small backpack.|
+nm|plan grada|city map|🗺️|Imate li {plan grada}?|Do you have a map of the city?|
+nm|peron|platform; track|🛤️|Vlak polazi s {perona} tri.|The train leaves from platform three.|
+nm|polazak|departure||{Polazak} je u devet.|Departure is at nine.|
+nm|dolazak|arrival||{Dolazak} je u deset.|Arrival is at ten.|
+nm|vozni red|timetable; schedule||Gdje je {vozni red}?|Where is the timetable?|
+nn|kašnjenje|delay||Vlak ima deset minuta {kašnjenja}.|The train is ten minutes late.|
+nf|rezervacija|reservation; booking||Imam {rezervaciju} za dvije noći.|I have a booking for two nights.|
+nf|dvokrevetna soba|double room|🛎️|Htjela bih {dvokrevetnu sobu}.|I would like a double room.|A man says: Htio bih. A single room is jednokrevetna soba.
+nm|izlaz|exit||Gdje je {izlaz}?|Where is the exit?|
+
+## gdje|Where things are|Gdje je?
+x|desno|on the right; to the right|➡️|Banka/je/{desno}.|The bank is on the right.|
+x|lijevo|on the left; to the left|⬅️|Kupaonica/je/{lijevo}.|The bathroom is on the left.|
+x|ravno|straight ahead|⬆️|Samo {ravno}, pa desno.|Straight ahead, then right.|
+x|blizu|near; nearby||Hotel je {blizu} trga.|The hotel is near the square.|Followed by the genitive: trg, but blizu trga.
+x|daleko|far||Je li more {daleko}?|Is the sea far away?|
+x|iznad|above|🔝|Lampa je {iznad} stola.|The lamp is above the table.|
+x|ispod|under; below|⬇️|Mačka je {ispod} kreveta.|The cat is under the bed.|
+x|ispred|in front of||Čekam te {ispred} kina.|I'll wait for you in front of the cinema.|
+x|iza|behind||Vrt je {iza} kuće.|The garden is behind the house.|
+x|unutra|inside||Hladno je, idemo {unutra}.|It's cold, let's go inside.|
+x|vani|outside||Djeca/se/igraju/{vani}.|The children are playing outside.|
+x|pokraj|next to||Ljekarna je {pokraj} banke.|The pharmacy is next to the bank.|
+x|nasuprot|opposite||Živim {nasuprot} parku.|I live opposite the park.|
+nm|ugao|corner (of a street)||Kafić je na {uglu}.|The café is on the corner.|
+nm|sjever|north|🧭|Varaždin je na {sjeveru} Hrvatske.|Varaždin is in the north of Croatia.|
+nm|jug|south||Dubrovnik je na {jugu} Hrvatske.|Dubrovnik is in the south of Croatia.|
+nm|istok|east||Sunce izlazi na {istoku}.|The sun rises in the east.|
+nm|zapad|west||Sunce zalazi na {zapadu}.|The sun sets in the west.|
+v|skretati|to turn||{Skrećem} desno nakon mosta.|I turn right after the bridge.|
+v|prelaziti|to cross||{Prelazimo} cestu.|We're crossing the road.|
+v|nastavljati|to continue; to carry on||{Nastavljamo} ravno.|We carry on straight ahead.|
+nf|adresa|address||Koja je tvoja {adresa}?|What is your address?|
+nm|kilometar|kilometre||More je {kilometar} odavde.|The sea is one kilometre from here.|
+nm|smjer|direction||Je li ovo pravi {smjer}?|Is this the right direction?|

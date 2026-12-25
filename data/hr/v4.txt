@@ -1,0 +1,138 @@
+## boje|Colours and clothes|Boje i odjeća
+nf|boja|colour|🎨|Koja je tvoja omiljena {boja}?|What is your favourite colour?|
+a|crven|red|🔴|Ova jabuka je {crvena}.|This apple is red.|
+a|plav|blue|🔵|Imam {plavi} auto.|I have a blue car.|Of hair, it means blond: plava kosa.
+a|svijetloplav|light blue||Nebo je {svijetloplavo}.|The sky is light blue.|
+a|zelen|green|🟢|Volim {zeleni} čaj.|I like green tea.|
+a|žut|yellow|🟡|Limun je {žut}.|The lemon is yellow.|
+a|bijel|white|⚪|Moja košulja je {bijela}.|My shirt is white.|
+a|crn|black|⚫|{Crnu} kavu, molim.|A black coffee, please.|
+a|siv|grey||Nebo/je/danas/{sivo}.|The sky is grey today.|
+a|smeđ|brown|🟤|Cipele su {smeđe}.|The shoes are brown.|
+ai|roza|pink|🌸|Imam {roza} majicu.|I have a pink T-shirt.|Never changes.
+a|ljubičast|purple|🟣|Ovaj cvijet je {ljubičast}.|This flower is purple.|
+a|narančast|orange (colour)|🟠|Moja torba je {narančasta}.|My bag is orange.|
+nf|odjeća|clothes|👚|Stavljam {odjeću} u kovčeg.|I'm putting the clothes in the suitcase.|Singular in Croatian: odjeća je.
+nf|košulja|shirt|👔|Nosim plavu {košulju}.|I'm wearing a blue shirt.|
+nf|majica|T-shirt|👕|Ova {majica} je od pamuka.|This T-shirt is made of cotton.|
+nfp|hlače|trousers|👖|Ove {hlače} su preduge.|These trousers are too long.|
+nf|suknja|skirt||Njezina {suknja} je duga.|Her skirt is long.|
+nf|haljina|dress|👗|Kakva lijepa {haljina}!|What a lovely dress!|
+nf|jakna|jacket|🧥|Uzimam {jaknu}, hladno je.|I'll take my jacket, it's cold.|
+nm|kaput|coat|🧥|Zimi/nosim/{kaput}.|In winter I wear a coat.|
+nfp|cipele|shoes|👞|Kupujem nove {cipele}.|I'm buying new shoes.|
+nm|šešir|hat|👒|Nosim {šešir} zbog sunca.|I wear a hat because of the sun.|A woolly hat or a cap is kapa.
+nf|torba|bag; handbag|👜|Moja {torba} je crna.|My bag is black.|
+nfp|naočale|glasses|👓|Gdje su moje {naočale}?|Where are my glasses?|
+nm|kišobran|umbrella|☂️|Pada kiša! Imaš li {kišobran}?|It's raining! Do you have an umbrella?|
+nm|šal|scarf|🧣|Ovaj {šal} je od vune.|This scarf is made of wool.|
+nfp|rukavice|gloves|🧤|Hladno je, stavljam {rukavice}.|It's cold, I'm putting on gloves.|
+
+## mjeseci|Months, seasons and weather|Mjeseci, godišnja doba i vrijeme
+nm|siječanj|January||U {siječnju}/je/hladno.|It's cold in January.|Croatian has its own month names. In speech many people just number them: prvi mjesec, the first month.
+nf|veljača|February||{Veljača} je najkraći mjesec.|February is the shortest month.|The only feminine month.
+nm|ožujak|March||Proljeće/počinje/u {ožujku}.|Spring begins in March.|
+nm|travanj|April||U {travnju}/često/pada kiša.|It often rains in April.|
+nm|svibanj|May||U {svibnju}/ima/puno cvijeća.|There are lots of flowers in May.|
+nm|lipanj|June||Škola/završava/u {lipnju}.|School finishes in June.|
+nm|srpanj|July||U {srpnju}/idemo/na more.|In July we go to the seaside.|
+nm|kolovoz|August||U {kolovozu}/ima/puno turista.|There are lots of tourists in August.|
+nm|rujan|September||Škola/počinje/u {rujnu}.|School starts in September.|
+nm|listopad|October||Moj rođendan/je/u {listopadu}.|My birthday is in October.|Literally "leaf fall".
+nm|studeni|November||U {studenom}/pada/puno kiše.|It rains a lot in November.|It behaves like an adjective: u studenom.
+nm|prosinac|December||Božić/je/u {prosincu}.|Christmas is in December.|
+nn|godišnje doba|season||Koje je tvoje omiljeno {godišnje doba}?|What is your favourite season?|
+nn|proljeće|spring|🌱|U {proljeće}/su/vrtovi/lijepi.|In spring the gardens are beautiful.|
+nn|ljeto|summer|🌞|{Ljeto} je vrlo vruće.|The summer is very hot.|"In summer" is ljeti.
+nf|jesen|autumn; fall|🍂|U {jesen}/lišće/pada.|In autumn the leaves fall.|Feminine, although it ends in a consonant.
+nf|zima|winter|⛄|Ove godine/je/{zima}/blaga.|This year the winter is mild.|"In winter" is zimi.
+nn|vrijeme|weather; time|🌤️|Kakvo je danas {vrijeme}?|What's the weather like today?|One word for both weather and time.
+nn|sunce|sun|☀️|Danas/sja/{sunce}.|The sun is shining today.|
+nf|kiša|rain|🌧️|Ne volim {kišu}.|I don't like the rain.|
+nm|snijeg|snow|❄️|Djeca/se/igraju/u {snijegu}.|The children are playing in the snow.|
+nm|vjetar|wind|💨|Danas/puše/jak {vjetar}.|A strong wind is blowing today.|Two local winds have names of their own: bura and jugo.
+nm|oblak|cloud|☁️|Na nebu/nema/{oblaka}.|There are no clouds in the sky.|
+nf|oluja|storm|⛈️|Večeras/stiže/{oluja}.|A thunderstorm is coming tonight.|
+v|padati|to fall (also of rain and snow)||Danas/{pada}/snijeg.|It's snowing today.|Rain and snow "fall" in Croatian: pada kiša, pada snijeg.
+nm|rođendan|birthday|🎂|Danas/je/moj {rođendan}.|Today is my birthday.|
+nf|zabava|party|🎉|U subotu/je/{zabava}/kod mene.|On Saturday there's a party at my place.|
+
+## tijelo|Body and health|Tijelo i zdravlje
+nn|tijelo|body||Sport je dobar za {tijelo}.|Sport is good for the body.|
+nf|glava|head||Boli/me/{glava}.|I have a headache.|Literally "the head hurts me".
+nf|kosa|hair|💇|Ona ima dugu {kosu}.|She has long hair.|Singular in Croatian: kosa je.
+nn|lice|face|😀|Perem {lice}.|I wash my face.|
+nn|oko|eye|👁️|On ima plave {oči}.|He has blue eyes.|The plural is irregular, and it turns feminine: oči.
+nn|uho|ear|👂|Boli/me/{uho}.|My ear hurts.|The plural is irregular, and it turns feminine: uši.
+nm|nos|nose|👃|Hladan/mi je/{nos}.|My nose is cold.|
+nnp|usta|mouth|👄|Dijete otvara {usta}.|The child opens his mouth.|Always plural in Croatian.
+nm|zub|tooth|🦷|Perem {zube}.|I brush my teeth.|
+nf|ruka|hand; arm|✋|Perem {ruke}.|I wash my hands.|One word for both hand and arm.
+nn|rame|shoulder||Boli/me/{rame}.|My shoulder hurts.|
+nf|noga|leg|🦵|Umorne/su mi/{noge}.|My legs are tired.|One word for the whole leg, foot included.
+nn|stopalo|foot|🦶|Boli/me/lijevo {stopalo}.|My left foot hurts.|
+nm|prst|finger; toe|☝️|Imam prsten na {prstu}.|I have a ring on my finger.|Also a toe.
+nnp|leđa|back||Bole/me/{leđa}.|I have backache.|Always plural in Croatian, so the verb is bole.
+nm|želudac|stomach||Boli/me/{želudac}.|I have a stomach ache.|
+nn|srce|heart|❤️|{Srce} mi brzo kuca.|My heart is beating fast.|
+nn|grlo|throat||Boli/me/{grlo}.|I have a sore throat.|
+nm|liječnik|doctor|🩺|Moram ići {liječniku}.|I have to go to the doctor.|Feminine: liječnica. In speech, also doktor and doktorica.
+nm|lijek|medicine|💊|Uzimam {lijek}/nakon večere.|I take the medicine after dinner.|
+nf|bol|pain|🤕|Imam jaku {bol} u leđima.|I have a bad pain in my back.|
+nf|temperatura|fever; temperature|🤒|Imam {temperaturu}.|I have a temperature.|
+nf|prehlada|cold (illness)|🤧|Imam jaku {prehladu}.|I have a bad cold.|
+nn|zdravlje|health||{Zdravlje} je važno.|Health is important.|
+a|bolestan|ill; sick|🤢|Moj sin je {bolestan}.|My son is ill.|The t drops out: bolestan, but bolesna.
+
+## osjecaji|Feelings and character|Osjećaji i karakter
+a|sretan|happy; lucky|😊|{Sretna} sam što te vidim.|I'm happy to see you.|Also lucky.
+a|tužan|sad|😢|Zašto si {tužan}?|Why are you sad?|
+a|zadovoljan|satisfied; pleased|🙂|{Zadovoljna} sam svojim poslom.|I'm pleased with my job.|
+a|umoran|tired|😩|Večeras/sam/vrlo {umoran}.|I'm very tired tonight.|
+a|ljut|angry|😠|Nisam {ljuta} na tebe.|I'm not angry with you.|
+a|zabrinut|worried|😟|{Zabrinuta} sam zbog ispita.|I'm worried about the exam.|
+a|miran|calm; quiet|😌|Ovo je {mirno} selo.|This is a quiet village.|
+a|nervozan|nervous; on edge|😬|Šef/je/danas/{nervozan}.|The boss is on edge today.|
+a|ljubazan|kind||Vrlo ste {ljubazni}.|You are very kind.|
+a|simpatičan|nice; likeable||Tvoj prijatelj je vrlo {simpatičan}.|Your friend is very nice.|
+a|marljiv|hard-working||Ana je vrlo {marljiva}.|Ana is very hard-working.|
+a|pametan|clever; intelligent|🧠|Ona je {pametna} djevojka.|She's an intelligent girl.|
+a|zabavan|fun; funny|😄|Film je vrlo {zabavan}.|The film is very funny.|
+a|dosadan|boring|🥱|Ova lekcija je {dosadna}.|This lesson is boring.|
+a|sramežljiv|shy|😳|Moj sin je malo {sramežljiv}.|My son is a bit shy.|
+a|ozbiljan|serious|😐|To je {ozbiljan} problem.|It's a serious problem.|
+a|bogat|rich|🤑|Nisam {bogat}, ali sam sretan.|I'm not rich, but I'm happy.|
+a|siromašan|poor||To je {siromašna} zemlja.|It's a poor country.|
+a|oženjen|married (of a man)|💍|{Oženjen} sam deset godina.|I've been married for ten years.|Only for a man. A married woman is udana.
+a|siguran|sure; safe||Jesi li {siguran}?|Are you sure?|
+a|hrabar|brave||Ti si vrlo {hrabra}!|You are very brave!|
+a|spreman|ready||Jesi li {spremna}?|Are you ready?|For food that is ready, use gotov: Ručak je gotov.
+a|slobodan|free (not busy)||Jesi li večeras {slobodan}?|Are you free tonight?|
+a|zauzet|busy; taken||Je li ovo mjesto {zauzeto}?|Is this seat taken?|
+
+## koliko-cesto|How much and how often|Koliko i koliko često
+x|malo|a little||Govorim {malo} hrvatski.|I speak a little Croatian.|
+x|puno|a lot; many||Imam {puno} posla.|I have a lot of work.|Followed by the genitive: posao, but puno posla.
+x|previše|too much||Ovo vino {previše} košta.|This wine costs too much.|
+x|dovoljno|enough||Imamo {dovoljno} vremena.|We have enough time.|
+x|više|more|➕|Ona radi {više} od mene.|She works more than me.|
+x|manje|less|➖|Petkom/radim/{manje}.|I work less on Fridays.|
+x|sve|everything; all||Je li {sve} u redu?|Is everything all right?|
+x|ništa|nothing||{Ništa}/ne razumijem.|I don't understand anything.|Croatian needs both negatives: ništa and ne.
+x|nešto|something||Želiš li {nešto} popiti?|Do you want something to drink?|
+x|netko|someone||{Netko} je na vratima.|There's someone at the door.|
+x|nitko|nobody||{Nitko} nije kod kuće.|There's nobody at home.|
+x|svaki|every; each||{Svaki} dan/idem/na posao.|I go to work every day.|
+x|uvijek|always||Ti {uvijek} kasniš!|You're always late!|
+x|nikad|never; ever||Navečer/{nikad}/ne pijem kavu.|I never drink coffee in the evening.|Always together with ne: nikad ne pijem.
+x|često|often||{Često}/idemo/u kino.|We often go to the cinema.|
+x|ponekad|sometimes||{Ponekad}/radim/od kuće.|Sometimes I work from home.|
+x|obično|usually||{Obično}/ustajem/u sedam.|I usually get up at seven.|
+x|već|already||Je li {već} osam sati?|Is it eight o'clock already?|
+x|još|still; again; yet||Živiš li {još} u Zadru?|Do you still live in Zadar?|
+x|odmah|right away||{Odmah} dolazim!|I'm coming right away!|
+x|možda|maybe; perhaps||{Možda} će sutra padati kiša.|Maybe it'll rain tomorrow.|
+x|zajedno|together||Večeramo li večeras {zajedno}?|Shall we eat together tonight?|
+x|samo|only; just||Imam {samo} deset eura.|I only have ten euros.|
+x|skoro|almost||{Skoro} sam gotova.|I'm almost ready.|
+x|tako|so; like this||Zašto si {tako} umoran?|Why are you so tired?|

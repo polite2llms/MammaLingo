@@ -1,0 +1,164 @@
+## priroda|Nature and animals|Priroda i životinje
+nn|more|sea|🌊|Ljeti/idemo/na {more}.|In summer we go to the seaside.|
+nf|plaža|beach|🏖️|{Plaža} je puna ljudi.|The beach is full of people.|
+nf|planina|mountain|⛰️|Zimu/provodimo/u {planinama}.|We spend the winter in the mountains.|
+nn|jezero|lake||Plitvička {jezera} su prekrasna.|The Plitvice Lakes are very beautiful.|
+nf|rijeka|river||{Rijeka} teče kroz grad.|The river runs through the city.|Also the name of a city on the coast.
+nm|otok|island|🏝️|Hvar je {otok}.|Hvar is an island.|
+nf|šuma|wood; forest|🌲|Hodamo kroz {šumu}.|We're walking in the woods.|
+nn|stablo|tree|🌳|Mačka je na {stablu}.|The cat is up the tree.|
+nm|cvijet|flower|🌻|Kupujem {cvijet} za mamu.|I'm buying a flower for Mum.|Flowers as a group: cvijeće.
+nf|trava|grass|🌿|Djeca/se/igraju/na {travi}.|The children are playing on the grass.|
+nn|polje|field|🌾|Krave su u {polju}.|The cows are in the field.|
+nn|nebo|sky||{Nebo} je vedro.|The sky is clear.|
+nf|zvijezda|star|⭐|Gledam {zvijezde}.|I'm looking at the stars.|
+nf|vatra|fire|🔥|{Vatra} je topla.|The fire is warm.|
+nf|zemlja|earth; land; country|🌎|{Zemlja}/je/ovdje/dobra.|The soil here is good.|
+nf|životinja|animal|🐾|Koja je tvoja omiljena {životinja}?|What is your favourite animal?|
+nm|pas|dog|🐕|{Pas}/spava/na kauču.|The dog is sleeping on the sofa.|The a drops out in other forms: psa, psi.
+nf|mačka|cat|🐈|{Mačka} pije mlijeko.|The cat is drinking milk.|
+nm|konj|horse|🐎|{Konj} brzo trči.|The horse runs fast.|
+nf|krava|cow|🐄|{Krava} jede travu.|The cow is eating grass.|
+nf|svinja|pig|🐖|{Svinja} jede kukuruz.|The pig is eating corn.|The meat, pork, is svinjetina.
+nf|ovca|sheep|🐑|{Ovca} je bijela.|The sheep is white.|
+nf|kokoš|hen|🐔|{Kokoš} nese jaja.|The hen lays eggs.|Feminine, although it ends in a consonant.
+nf|ptica|bird|🐦|{Ptica}/pjeva/u vrtu.|A bird is singing in the garden.|
+nm|miš|mouse|🐁|Mačka gleda {miša}.|The cat is watching the mouse.|
+nm|zec|rabbit|🐇|{Zec} jede salatu.|The rabbit is eating the lettuce.|
+nm|lav|lion|🦁|{Lav}/spava/cijeli dan.|The lion sleeps all day.|
+nm|medvjed|bear|🐻|{Medvjed} živi u šumi.|The bear lives in the forest.|
+nm|leptir|butterfly|🦋|{Leptir} je na cvijetu.|The butterfly is on the flower.|
+nm|komarac|mosquito|🦟|{Komarac} je u sobi!|There's a mosquito in the room!|
+
+## posao|Work and school|Posao i škola
+nm|posao|work; job|💼|Tražim novi {posao}.|I'm looking for a new job.|Other forms are irregular: posla, na poslu.
+nm|ured|office||Radim u {uredu} do šest.|I work at the office until six.|
+nf|škola|school|🏫|Djeca su u {školi}.|The children are at school.|
+nn|sveučilište|university|🎓|Moja kći studira na {sveučilištu}.|My daughter is at university.|
+nf|lekcija|lesson (in a book)||{Lekcija} je kratka.|The lesson is short.|In a textbook. A lesson you attend is sat.
+nm|učitelj|teacher|🧑‍🏫|{Učitelj} govori polako.|The teacher speaks slowly.|Feminine: učiteljica.
+nm|student|student (at university)|🧑‍🎓|{Student} postavlja pitanje.|The student asks a question.|Only at university. A school pupil is učenik. Feminine: studentica.
+nf|knjiga|book|📘|Čitam {knjigu} na hrvatskom.|I'm reading a book in Croatian.|
+nf|bilježnica|notebook; exercise book|📓|Pišem nove riječi u {bilježnicu}.|I write the new words in my notebook.|
+nf|kemijska olovka|pen|🖊️|Imaš li {kemijsku olovku}?|Do you have a pen?|Usually shortened to kemijska.
+nf|olovka|pencil|✏️|Pišem {olovkom}.|I write in pencil.|
+nm|papir|paper|📄|Možeš li mi dati {papir}?|Can you give me some paper?|
+nn|pitanje|question|❓|Imam {pitanje}.|I have a question.|
+nm|odgovor|answer||{Odgovor} je točan.|The answer is right.|
+nm|ispit|exam|📝|Sutra/imam/{ispit}.|I have an exam tomorrow.|
+nf|zadaća|homework||Pišem {zadaću}/nakon večere.|I do my homework after dinner.|
+nf|riječ|word||Ne znam ovu {riječ}.|I don't know this word.|Feminine, although it ends in a consonant.
+nf|rečenica|sentence||Pišem {rečenicu} na hrvatskom.|I'm writing a sentence in Croatian.|
+nm|jezik|language; tongue||Hrvatski je lijep {jezik}.|Croatian is a beautiful language.|
+nm|hrvatski|Croatian (language)||Učim {hrvatski}/već mjesec dana.|I've been learning Croatian for a month.|Languages take no capital letter.
+nm|engleski|English (language)||Govoriš li {engleski}?|Do you speak English?|
+nm|kolega|colleague||Ručam s {kolegom}.|I'm having lunch with a colleague.|Masculine, although it ends in -a. A woman is kolegica.
+nm|šef|boss||{Šef} je na sastanku.|The boss is in a meeting.|
+nm|sastanak|meeting||Imam {sastanak}/u tri.|I have a meeting at three.|
+nf|pogreška|mistake||Na računu/je/{pogreška}.|There's a mistake in the bill.|
+nm|primjer|example||Možeš li mi dati {primjer}?|Can you give me an example?|
+nf|ideja|idea|💡|Kakva dobra {ideja}!|What a good idea!|
+nm|problem|problem||Nema {problema}.|No problem.|
+
+## kupovina|Shopping and money|Kupovina i novac
+nm|novac|money|💶|Nemam {novca} kod sebe.|I don't have any money on me.|Singular in Croatian. The a drops out: nemam novca.
+nm|euro|euro|💶|Košta pet {eura}.|It costs five euros.|
+nf|cijena|price|🏷️|Koja je {cijena}?|What is the price?|
+nm|popust|discount||Imate li {popust}?|Do you have a discount?|
+nf|kreditna kartica|credit card|💳|Mogu li platiti {kreditnom karticom}?|Can I pay by credit card?|
+nf|gotovina|cash|💵|Plaćam {gotovinom}.|I'm paying in cash.|
+nm|ostatak|change (money back)||Zadržite {ostatak}.|Keep the change.|Also the rest or remainder of anything.
+nf|potvrda|receipt; confirmation|🧾|Trebate li {potvrdu}?|Do you need a receipt?|The slip from the till is račun, the same word as the bill.
+nm|novčanik|wallet|👛|Ne mogu naći {novčanik}.|I can't find my wallet.|
+nf|veličina|size||Koju {veličinu} nosite?|What size do you take?|
+nm|poklon|present; gift|🎁|Tražim {poklon} za suprugu.|I'm looking for a present for my wife.|
+nf|blagajna|checkout; till||Plaća se na {blagajni}.|You pay at the checkout.|
+nm|kupac|customer||{Kupac} je uvijek u pravu.|The customer is always right.|
+nm|kilogram|kilo|⚖️|{Kilogram} rajčica, molim.|A kilo of tomatoes, please.|In speech, usually kila.
+nf|polovica|half||Želim samo {polovicu}.|I only want half.|
+nm|komad|piece||{Komad} torte, molim.|A piece of cake, please.|
+a|besplatan|free (no charge)|🆓|Ulaz je {besplatan}.|Entry is free.|
+v|trošiti|to spend (money)|💸|{Trošim} previše na knjige.|I spend too much on books.|
+v|koštati|to cost||Koliko {košta} ovo?|How much does this cost?|Stajati means the same: Koliko stoji?
+nf|vrećica|bag (for shopping)|🛍️|Želite li {vrećicu}?|Would you like a bag?|
+
+## svaki-dan|Daily routine and more verbs|Svaki dan
+v|buditi se|to wake up|⏰|{Budim}/se/u šest.|I wake up at six.|Se is the short word that comes second in the sentence: U šest se budim.
+v|ustajati|to get up||Subotom/{ustajem}/kasno.|On Saturdays I get up late.|
+v|tuširati se|to have a shower||Ujutro/se/{tuširam}.|I shower in the morning.|
+v|oblačiti se|to get dressed||Djeca se sama {oblače}.|The children get dressed by themselves.|
+v|odmarati se|to rest||Nedjeljom/se/{odmaram}.|On Sundays I rest.|
+v|zabavljati se|to have fun; to enjoy oneself|🥳|Dobro se {zabavljamo}.|We're having a good time.|
+v|osjećati se|to feel (well, ill)||Ne {osjećam} se dobro.|I don't feel well.|
+v|susretati|to meet||U gradu/{susrećem}/prijatelje.|I meet friends in town.|
+v|sjećati se|to remember||Ne {sjećam} se njegovog imena.|I don't remember his name.|
+v|zaboravljati|to forget||Uvijek/{zaboravljam}/kišobran.|I always forget my umbrella.|
+v|putovati|to travel|🧳|Često/{putujem}/poslom.|I often travel for work.|
+v|posjećivati|to visit||Nedjeljom/{posjećujemo}/baku.|On Sundays we visit grandmother.|
+v|rezervirati|to book; to reserve||{Rezerviram} stol za osam sati.|I'm booking a table for eight o'clock.|
+v|mijenjati|to change|🔄|{Mijenjam} broj telefona.|I'm changing my phone number.|
+v|voziti|to drive|🚘|Ne {vozim}/noću.|I don't drive at night.|
+v|plivati|to swim|🏊|Ponedjeljkom/{plivam}/u bazenu.|I swim at the pool on Mondays.|
+v|koristiti|to use||{Koristim} mobitel za fotografije.|I use my phone for photos.|
+v|isprobavati|to try; to try on||{Isprobavam} ovu jaknu.|I'm trying on this jacket.|
+v|objašnjavati|to explain||Učitelj {objašnjava} gramatiku.|The teacher is explaining the grammar.|
+v|ostavljati|to leave (something)||{Ostavljam} kovčeg u hotelu.|I'm leaving my suitcase at the hotel.|
+v|ostajati|to stay; to remain||Večeras/{ostajem}/kod kuće.|I'm staying in tonight.|
+v|provoditi|to spend (time)||{Provodimo}/praznike/na moru.|We spend our holidays at the seaside.|
+
+## slobodno-vrijeme|Free time and technology|Slobodno vrijeme i tehnologija
+nm|sport|sport|🏅|Bavim/se/{sportom}/tri puta tjedno.|I do sport three times a week.|
+nm|nogomet|football; soccer|⚽|Subotom/igram/{nogomet}.|I play football on Saturdays.|
+nf|utakmica|match; game|🏟️|Večeras/gledam/{utakmicu}.|I'm watching the match tonight.|
+nf|momčad|team||Moja {momčad} uvijek pobjeđuje.|My team always wins.|Feminine, although it ends in a consonant.
+nf|lopta|ball|🏐|Pas se igra {loptom}.|The dog plays with the ball.|
+nf|glazba|music|🎵|Slušam klasičnu {glazbu}.|I listen to classical music.|
+nf|pjesma|song|🎶|Znaš li ovu {pjesmu}?|Do you know this song?|Also a poem.
+nm|film|film; movie|🎬|Gledamo li večeras {film}?|Shall we watch a film tonight?|
+nm|koncert|concert||U subotu/idemo/na {koncert}.|We're going to a concert on Saturday.|
+nf|gitara|guitar|🎸|Sviram {gitaru}.|I play the guitar.|
+nm|klavir|piano|🎹|Moja kći svira {klavir}.|My daughter plays the piano.|
+v|svirati|to play (an instrument)|🎻|{Sviram} klavir/svaki dan.|I play the piano every day.|
+nf|šetnja|walk; stroll|🚶|Idemo li u {šetnju}?|Shall we go for a walk?|
+nf|teretana|gym|🏋️|Idem u {teretanu}/dvaput tjedno.|I go to the gym twice a week.|
+nf|igra|game|🧩|Ovo je {igra} za djecu.|This is a game for children.|
+nm|telefon|telephone|☎️|{Telefon} zvoni.|The phone is ringing.|
+nm|mobitel|mobile phone|📱|Koji je tvoj broj {mobitela}?|What is your mobile number?|
+nn|računalo|computer|💻|Radim za {računalom}/cijeli dan.|I work at the computer all day.|In speech, also kompjuter.
+nf|televizija|television|📺|Ne gledam često {televiziju}.|I don't often watch television.|
+nm|radio|radio|📻|Slušam {radio}/u autu.|I listen to the radio in the car.|Masculine, although it ends in -o.
+nf|fotografija|photo|📷|Gledam stare {fotografije}.|I'm looking at old photos.|
+nfp|novine|newspaper|📰|Kupujem {novine} na kiosku.|I buy the newspaper at the newsstand.|Always plural in Croatian: novine su.
+nn|pismo|letter|✉️|Pišem {pismo} baki.|I'm writing a letter to my grandmother.|
+nf|poruka|message|💬|Šaljem ti {poruku}.|I'll send you a message.|
+nf|priča|story|📜|Volim ovu {priču}.|I love this story.|
+
+## fraze|Useful phrases|Korisne fraze
+p|Kako se zoveš?|What's your name?||||Polite: Kako se zovete?
+p|Zovem se...|My name is...||||
+p|Odakle si?|Where are you from?||||
+p|Koliko imaš godina?|How old are you?||||Croatian asks "how many years do you have?" and answers the same way: Imam trideset godina.
+p|Ne razumijem|I don't understand||||
+p|Ne znam|I don't know||||
+p|Govorite li engleski?|Do you speak English? (formal)||||
+p|Možete li ponoviti, molim?|Can you repeat that, please?||||
+p|Sporije, molim|More slowly, please|🐌|||
+p|Kako se kaže...?|How do you say...?||||
+p|Što to znači?|What does it mean?||||
+p|Koliko košta?|How much does it cost?||||
+p|Gdje je WC?|Where is the toilet?|🚻|||Say the letters: ve-ce.
+p|Htio bih...|I would like...||||A woman says: Htjela bih... The polite way to order or ask for anything.
+p|Račun, molim|The bill, please||||
+p|Koliko je sati?|What time is it?|🕐|||
+p|Trebam pomoć|I need help|🆘|||
+p|Izgubio sam se|I'm lost||||A woman says: Izgubila sam se.
+p|Dogovoreno|Agreed; OK|👌|||
+p|Naravno|Of course; certainly||||
+p|Nije važno|It doesn't matter||||
+p|Ugodan dan|Have a nice day||||
+p|Sretan put|Have a good trip||||
+p|Sretno!|Good luck|🍀|||
+p|Kako lijepo!|How lovely!||||
+p|Idemo!|Let's go!||||
+p|Imam rezervaciju|I have a reservation||||
+p|Alergičan sam na...|I'm allergic to...||||A woman says: Alergična sam na...

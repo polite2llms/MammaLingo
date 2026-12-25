@@ -1,16 +1,19 @@
 # MammaLingo
 
-A beginner-Italian study tool that builds into one self-contained HTML page.
+A study tool for beginner Italian and Croatian that builds into one self-contained HTML page. The language is chosen at the top of the page, and each one keeps its own progress. Croatian is marked beta until a native speaker has reviewed it.
 
 ## Layout
 
-- `data/v1.txt` … `v5.txt`: the vocabulary, one word per line, grouped into units by `##` header lines.
-  Fields are separated by `|`: part of speech, Italian, English, picture, example sentence (the word being taught in `{braces}`), its translation, and an optional note.
-- `src/lessons.js`: the grammar and verb lessons, with their practice questions.
-- `src/core.js`: data loading, saved progress, the review schedule, speech, conjugation, and question builders.
-- `src/ui.js`: the screens and the study runner.
+- `data/it/`, `data/hr/`: the vocabulary of each language in `v1.txt` … `v5.txt`, one word per line, grouped into units by `##` header lines. Unit 5 in one language matches unit 5 in the other.
+  Fields are separated by `|`: part of speech, the word, English, picture, example sentence (the word being taught in `{braces}`), its translation, and an optional note.
+  In Croatian sentences, slashes mark the parts that can change places: `Danas/{pada}/snijeg.` The page removes them, and "Build from English" accepts every order they allow.
+- `src/lessons-it.js`, `src/lessons-hr.js`: the grammar and verb lessons, with their practice questions.
+- `src/lang-it.js`, `src/lang-hr.js`: everything particular to one language: verb endings, adjective forms, articles, word order, greetings, special letters, voice.
+- `src/text.js`: small text helpers.
+- `src/core.js`: a course in one language: data loading, saved progress, the review schedule, speech, and question builders.
+- `src/ui.js`: the screens, the study runner and the language selector.
 - `src/styles.css`, `src/template.html`: styling and the page shell.
-- `build.py`: checks the vocabulary (field counts, duplicate ids, article rules), then writes `dist/index.html`.
+- `build.py`: checks the vocabulary (field counts, duplicate ids, Italian articles, Croatian noun endings), then writes `dist/index.html`.
 - `tests/`: Playwright scripts used during development. They expect Chrome at `/usr/bin/google-chrome` and the built page at `/home/claude/italiano/dist/index.html`, so adjust the paths before running them.
 - `.github/workflows/pages.yml`: builds the page and publishes it to GitHub Pages.
 
@@ -29,8 +32,10 @@ The workflow builds its own copy, so the committed `dist/index.html` is not what
 
 ## Things to know
 
-- Progress is saved in the browser under the key `italiano-piano-piano.v1`. Keep that key, or existing progress will not load.
+- Progress is saved in the browser, under `italiano-piano-piano.v1` for Italian and `mammalingo.hr.v1` for Croatian. Keep those keys, or existing progress will not load. `mammalingo.lang` remembers the language last chosen.
+- A backup code belongs to one language and is refused in the other. Codes made before Croatian was added count as Italian.
+- Safari deletes a site's saved data after seven days of browser use without a visit. A site added to the Home Screen is exempt, according to WebKit.
 - Browsers keep that storage separate for each site and each device. To move progress, including from the original Claude artifact, use "Copy a backup code" on the Progress tab and restore it in the other place.
-- Word ids come from the Italian headword plus its part of speech (`il-cane.n`). Changing a headword changes its id and orphans its saved progress.
-- Inside Claude the page also uses `window.claude` for account syncing and Claude's voice, and `<claude-header>` for the top bar. On GitHub Pages those are simply absent: progress stays in the browser and does not sync between devices, and speech uses the device's Italian voice. Without one, the listening exercises are switched off.
+- Word ids come from the headword plus its part of speech (`il-cane.n`). Changing a headword changes its id and orphans its saved progress.
+- Inside Claude the page also uses `window.claude` for account syncing and Claude's voice, and `<claude-header>` for the top bar. On GitHub Pages those are simply absent: progress stays in the browser and does not sync between devices, and speech uses the device's own voice for the language. Without one, the listening exercises are switched off.
 - The fonts load from Google Fonts. For offline use they need to be bundled, and the page needs a service worker, a web app manifest and Home Screen icons. None of that exists yet.

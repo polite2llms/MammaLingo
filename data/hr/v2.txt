@@ -1,0 +1,165 @@
+## hrana|Food and drink|Hrana i piće
+nf|hrana|food|🍲|Hrvatska {hrana} je odlična.|Croatian food is excellent.|
+nm|kruh|bread|🍞|Kupujem {kruh}/svako jutro.|I buy bread every morning.|
+nf|tjestenina|pasta|🍝|{Tjestenina} je gotova!|The pasta is ready!|
+nf|riža|rice|🍚|Jedem {rižu} s povrćem.|I eat rice with vegetables.|
+nn|meso|meat|🥩|Ne jedem {meso}.|I don't eat meat.|
+nf|riba|fish|🐟|Petkom/jedemo/{ribu}.|On Fridays we eat fish.|
+nf|piletina|chicken (meat)|🍗|Večeras/kuham/{piletinu}.|Tonight I'm cooking chicken.|
+nm|sir|cheese|🧀|Paški {sir} je vrlo dobar.|Cheese from Pag is very good.|
+nn|jaje|egg|🥚|Za doručak/jedem/{jaje}.|I eat an egg for breakfast.|Plural: jaja.
+nn|mlijeko|milk|🥛|Dijete pije {mlijeko}.|The child drinks milk.|
+nm|maslac|butter|🧈|Mažem {maslac} na kruh.|I spread butter on the bread.|
+nn|ulje|oil|🫒|Maslinovo {ulje} je zdravo.|Olive oil is healthy.|
+nf|sol|salt|🧂|Možeš li mi dodati {sol}, molim te?|Can you pass me the salt, please?|Feminine, although it ends in a consonant.
+nm|papar|pepper (spice)||Sol i {papar}?|Salt and pepper?|
+nm|šećer|sugar||Pijem kavu bez {šećera}.|I drink coffee without sugar.|
+nf|voda|water|💧|Čašu {vode}, molim.|A glass of water, please.|
+nn|vino|wine|🍷|Čašu crnog {vina}, molim.|A glass of red wine, please.|Red wine is crno vino, literally "black wine".
+nn|pivo|beer|🍺|Malo {pivo}, molim.|A small beer, please.|
+nf|kava|coffee|☕|Pijem {kavu} u kafiću.|I'm drinking coffee at the café.|
+nm|čaj|tea|🍵|Pijem {čaj} s limunom.|I drink tea with lemon.|
+nm|sok|juice|🧃|Voćni {sok}, molim.|A fruit juice, please.|
+nf|pizza|pizza|🍕|Večeras/jedemo/{pizzu}.|Tonight we're having pizza.|
+nm|sladoled|ice cream|🍨|Hoćemo li na {sladoled}?|Shall we go for an ice cream?|
+nf|torta|cake|🍰|Bakina {torta} je ukusna.|Grandmother's cake is delicious.|
+nm|sendvič|sandwich|🥪|{Sendvič} sa sirom, molim.|A cheese sandwich, please.|
+nf|juha|soup|🥣|{Juha} je vruća.|The soup is hot.|
+nm|pršut|dry-cured ham||Volim {pršut} i sir.|I like dry-cured ham and cheese.|Cooked ham is šunka.
+nm|desert|dessert|🍮|Što ima za {desert}?|What is there for dessert?|
+a|gladan|hungry||{Gladan} sam!|I'm hungry!|A woman says: Gladna sam!
+a|žedan|thirsty||{Žedna} sam. Ima li vode?|I'm thirsty. Is there any water?|
+
+## dani|Days and time|Dani i vrijeme
+nm|dan|day|🗓️|Koji je danas {dan}?|What day is it today?|
+nm|tjedan|week||Radim pet dana u {tjednu}.|I work five days a week.|
+nm|mjesec|month; moon||Ovaj {mjesec}/putujem/u Hrvatsku.|This month I'm travelling to Croatia.|Also the word for moon.
+nf|godina|year||{Godina} ima dvanaest mjeseci.|A year has twelve months.|Also used for age: Imam trideset godina.
+nm|ponedjeljak|Monday||Muzej/je/zatvoren/{ponedjeljkom}.|The museum is closed on Mondays.|Days take no capital letter. The ending -om means every week: ponedjeljkom, on Mondays.
+nm|utorak|Tuesday||U {utorak}/imam/sat hrvatskog.|On Tuesday I have a Croatian lesson.|
+nf|srijeda|Wednesday||Danas/je/{srijeda}.|Today is Wednesday.|
+nm|četvrtak|Thursday||Vidimo/se/u {četvrtak}.|See you on Thursday.|
+nm|petak|Friday||{Petkom}/radim/od kuće.|On Fridays I work from home.|
+nf|subota|Saturday||U {subotu}/idemo/na tržnicu.|On Saturday we're going to the market.|
+nf|nedjelja|Sunday||{Nedjeljom}/ručamo/kod bake.|On Sundays we have lunch at grandmother's.|
+x|danas|today||{Danas}/je/vruće.|It's hot today.|
+x|sutra|tomorrow||{Sutra}/putujem/u Zagreb.|Tomorrow I'm travelling to Zagreb.|
+x|jučer|yesterday||Danas je utorak, {jučer} je bio ponedjeljak.|Today is Tuesday, yesterday was Monday.|
+nn|jutro|morning|🌄|Svako {jutro}/pijem/kavu.|Every morning I drink coffee.|"In the morning" is ujutro.
+nn|poslijepodne|afternoon||{Poslijepodne}/učim/hrvatski.|In the afternoon I study Croatian.|
+nf|večer|evening|🌇|Svaku {večer}/gledam/film.|Every evening I watch a film.|"In the evening" is navečer.
+nf|noć|night|🌃|{Noć} je duga.|The night is long.|"At night" is noću.
+nm|sat|hour; time on the clock|🕐|Koliko je {sati}?|What time is it?|Also a lesson, and a clock or watch.
+nf|minuta|minute|⏱️|Dolazim za {minutu}.|I'll be there in a minute.|
+x|sada|now||{Sada} ne mogu, zauzeta sam.|I can't right now, I'm busy.|
+x|večeras|this evening; tonight||{Večeras}/večeramo/vani.|Tonight we're eating out.|
+nm|vikend|weekend||Što radiš za {vikend}?|What are you doing at the weekend?|
+x|rano|early; soon||Ustajem {rano}.|I get up early.|
+x|kasno|late||{Kasno} je, idemo kući.|It's late, let's go home.|
+
+## glagoli-1|Everyday verbs, part one|Svakodnevni glagoli 1
+v|jesti|to eat|😋|{Jedem} jabuku/svaki dan.|I eat an apple every day.|
+v|zarađivati|to earn||Moja sestra dobro {zarađuje}.|My sister earns well.|
+v|učiti|to study; to learn|📚|Zajedno/{učimo}/hrvatski.|We study Croatian together.|
+v|kupovati|to buy|🛒|{Kupujem} kruh/na tržnici.|I buy bread at the market.|Verbs in -ovati change to -uje-: kupujem, putujem.
+v|gledati|to watch; to look at|📺|Navečer/{gledamo}/televiziju.|In the evening we watch television.|
+v|slušati|to listen to|🎧|{Slušam} glazbu/u autu.|I listen to music in the car.|No preposition in Croatian: slušam radio.
+v|tražiti|to look for|🔍|{Tražim} ključeve.|I'm looking for the keys.|No preposition in Croatian: tražim ključeve.
+v|nalaziti se|to be located||Muzej/se/{nalazi}/u centru.|The museum is located in the centre.|
+v|plaćati|to pay|💳|{Plaćam} karticom.|I'll pay by card.|
+v|igrati se|to play (as children do)|🎲|Djeca/se/{igraju}/u vrtu.|The children are playing in the garden.|With se for children playing. Without it for sports and games: igram nogomet.
+v|hodati|to walk|🚶|Puno/{hodam}/po gradu.|I walk a lot in the city.|
+v|kuhati|to cook|🍳|Moj muž vrlo dobro {kuha}.|My husband cooks very well.|
+v|čekati|to wait for|⏳|{Čekam} autobus.|I'm waiting for the bus.|No preposition in Croatian: čekam autobus.
+v|stizati|to arrive|🛬|Vlak/{stiže}/u deset.|The train arrives at ten.|
+v|vraćati se|to return; to come back|🔙|{Vraćam}/se/kući/u šest.|I get back home at six.|
+v|ulaziti|to enter; to come in||{Ulazimo} u muzej.|We're going into the museum.|
+v|zvati|to call|📞|{Zovem} mamu/svake nedjelje.|I call my mother every Sunday.|
+v|voljeti|to love; to like|💕|{Volim} hrvatsku kuhinju.|I love Croatian cooking.|
+v|misliti|to think|💭|Što {misliš}?|What do you think?|
+v|vježbati|to practise; to exercise||{Vježbam} hrvatski/svaki dan.|I practise Croatian every day.|
+v|počinjati|to begin; to start|▶️|Sat/{počinje}/u devet.|The lesson starts at nine.|
+v|nositi|to carry; to wear||{Nosim} bocu vina.|I'm bringing a bottle of wine.|
+v|pomagati|to help||{Pomažem} mami u kuhinji.|I'm helping Mum in the kitchen.|Whoever you help goes in the dative: mama, but pomažem mami.
+v|prati|to wash|🧼|{Perem} suđe/nakon večere.|I wash the dishes after dinner.|
+v|pjevati|to sing|🎤|Baka/{pjeva}/u kuhinji.|Grandmother sings in the kitchen.|
+v|plesati|to dance|💃|{Plešemo} cijelu noć.|We dance all night.|
+
+## kuca|At home|Kod kuće
+nf|kuća|house; home|🏠|Naša {kuća} je mala.|Our house is small.|
+nm|stan|flat; apartment|🏢|Živim u {stanu} u centru.|I live in a flat in the centre.|
+nf|soba|room||Ova {soba} je vrlo svijetla.|This room is very bright.|
+nf|kuhinja|kitchen; cooking||Jedemo u {kuhinji}.|We eat in the kitchen.|
+nf|kupaonica|bathroom|🛁|Gdje je {kupaonica}, molim?|Where is the bathroom, please?|For a public toilet, ask for the WC.
+nf|spavaća soba|bedroom|🛌|{Spavaća soba} je velika.|The bedroom is big.|
+nm|dnevni boravak|living room||Gledamo televiziju u {dnevnom boravku}.|We watch TV in the living room.|
+nm|vrt|garden|🌷|Djeca/se/igraju/u {vrtu}.|The children play in the garden.|
+nnp|vrata|door|🚪|{Vrata} su otvorena.|The door is open.|Always plural in Croatian: vrata su, not je.
+nm|prozor|window|🪟|{Prozor} je otvoren.|The window is open.|
+nm|stol|table||{Stol} je u kuhinji.|The table is in the kitchen.|
+nm|stolac|chair|🪑|Ovaj {stolac} je udoban.|This chair is comfortable.|Stolica is just as common in speech.
+nm|krevet|bed|🛏️|Rano/idem/u {krevet}.|I go to bed early.|
+nm|kauč|sofa|🛋️|Mačka/spava/na {kauču}.|The cat sleeps on the sofa.|
+nm|ormar|wardrobe||Odjeća je u {ormaru}.|The clothes are in the wardrobe.|
+nf|lampa|lamp|💡|Palim {lampu}.|I turn on the lamp.|
+nn|ogledalo|mirror|🪞|{Ogledalo} je u kupaonici.|The mirror is in the bathroom.|
+nm|ključ|key|🔑|Ne mogu naći {ključ} od kuće.|I can't find the house key.|
+nm|zid|wall|🧱|Slika je na {zidu}.|The picture is on the wall.|
+nm|krov|roof||Mačka je na {krovu}.|The cat is on the roof.|
+nfp|stepenice|stairs||Kupaonica je na vrhu {stepenica}.|The bathroom is at the top of the stairs.|
+nm|hladnjak|fridge||Mlijeko je u {hladnjaku}.|The milk is in the fridge.|Many people say frižider.
+nf|pećnica|oven||Pizza je u {pećnici}.|The pizza is in the oven.|
+nm|tuš|shower|🚿|Ujutro/idem/pod {tuš}.|I have a shower in the morning.|
+nn|svjetlo|light|🔆|Gasim {svjetlo} i idem spavati.|I turn off the light and go to sleep.|
+nm|kat|floor; storey||Živimo na drugom {katu}.|We live on the second floor.|
+
+## pridjevi|Describing things|Pridjevi
+a|velik|big; large||Zagreb je {velik} grad.|Zagreb is a big city.|
+a|mali|small; little||Imamo {malog} psa.|We have a small dog.|
+a|dobar|good||Ovo vino je vrlo {dobro}.|This wine is very good.|
+a|loš|bad; nasty||Kava/je/ovdje/{loša}.|The coffee here is bad.|
+a|lijep|beautiful; nice||Kakav {lijep} dan!|What a beautiful day!|
+a|ružan|ugly||Ova zgrada je {ružna}.|This building is ugly.|
+a|nov|new|🆕|Imam {novi} auto.|I have a new car.|
+a|star|old||Ova kuća je vrlo {stara}.|This house is very old.|
+a|mlad|young||Moja sestra je {mlađa} od mene.|My sister is younger than me.|Younger is irregular: mlađi, mlađa, mlađe.
+a|visok|tall; high|🦒|Moj sin je vrlo {visok}.|My son is very tall.|
+a|nizak|short; low||Ovaj stol je vrlo {nizak}.|This table is very low.|For a person of small height, too: On je nizak.
+a|dug|long|📏|To je {dug} put.|It's a long journey.|
+a|kratak|short (in length or time)||Ona ima {kratku} kosu.|She has short hair.|
+a|vruć|hot|🌡️|Juha je {vruća}.|The soup is hot.|
+a|topao|warm||Danas/je/{toplo}.|It's warm today.|
+a|hladan|cold|🥶|Voda je {hladna}.|The water is cold.|
+a|lak|easy||Hrvatski nije {lak}, ali je lijep.|Croatian isn't easy, but it's beautiful.|Also light, not heavy.
+a|težak|difficult; heavy||Ova vježba je {teška}.|This exercise is difficult.|Also heavy.
+a|brz|fast|⚡|Vlak je vrlo {brz}.|The train is very fast.|
+a|spor|slow|🐢|Internet/je/danas/{spor}.|The internet is slow today.|
+a|skup|expensive; dear|💸|Ovaj restoran je {skup}.|This restaurant is expensive.|
+a|jeftin|cheap; inexpensive||Tražim {jeftin} hotel.|I'm looking for a cheap hotel.|
+a|otvoren|open|🔓|Je li muzej danas {otvoren}?|Is the museum open today?|
+a|zatvoren|closed|🔒|Banka/je/{zatvorena}/nedjeljom.|The bank is closed on Sundays.|
+a|pun|full||Restoran je {pun}.|The restaurant is full.|
+a|prazan|empty||Boca je {prazna}.|The bottle is empty.|
+
+## pitanja|Question words and connectors|Pitanja i veznici
+x|tko|who||{Tko} je ta gospođa?|Who is that lady?|
+x|što|what||{Što} jedeš?|What are you eating?|
+x|gdje|where||{Gdje} živiš?|Where do you live?|
+x|kada|when||{Kada} polazi vlak?|When does the train leave?|Kad is a common short form.
+x|kako|how||{Kako} se to piše?|How do you spell it?|
+x|zašto|why||{Zašto} učiš hrvatski?|Why are you learning Croatian?|The answer starts with jer or zato što.
+x|koliko|how much; how many||{Koliko} to košta?|How much does it cost?|Also how many: koliko ljudi.
+x|koji|which||{Koje} vino više voliš?|Which wine do you prefer?|It agrees with the noun: koji vlak, koja soba, koje vino.
+x|ako|if||{Ako} pada kiša, ostajem kod kuće.|If it rains, I'm staying home.|
+x|ipak|still; nevertheless||Skupo je, ali {ipak} dobro.|It's expensive, but still good.|
+x|zato|so; therefore||Pada kiša, {zato} nosim kišobran.|It's raining, so I'm taking the umbrella.|
+x|da|that (joining two parts of a sentence)||Mislim {da} je dobro.|I think that it's good.|The same word as yes.
+x|s|with||Idem {s} tobom.|I'm coming with you.|It becomes sa before s, š, z and ž: sa sirom.
+x|bez|without||Kavu {bez} šećera, molim.|A coffee without sugar, please.|
+x|za|for||Ovaj poklon je {za} tebe.|This present is for you.|With time it means in: za deset minuta.
+x|od|from (a person); of||Ovo je poklon {od} Marka.|This is a present from Marko.|
+x|u|in; to||Živim {u} Hrvatskoj.|I live in Croatia.|The noun shows the difference: u Zagrebu is in Zagreb, u Zagreb is to Zagreb.
+x|iz|from (a place)||Dolazim {iz} New Yorka.|I come from New York.|
+x|do|until; as far as||Radim {do} pet.|I work until five.|
+x|na|on; at||Knjiga je {na} stolu.|The book is on the table.|
+x|između|between||Banka je {između} kina i muzeja.|The bank is between the cinema and the museum.|

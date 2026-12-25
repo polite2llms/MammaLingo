@@ -3,7 +3,9 @@
 import json, re, sys, unicodedata, pathlib
 
 ROOT = pathlib.Path(__file__).parent
-POS = {"nm", "nf", "nmp", "nfp", "v", "a", "ai", "x", "p", "num"}
+LANGS = ["it", "hr"]
+POS = {"nm", "nf", "nn", "nmp", "nfp", "nnp", "v", "a", "ai", "x", "p", "num"}
+JS = ["text.js"] + [f"lessons-{x}.js" for x in LANGS] + [f"lang-{x}.js" for x in LANGS] + ["core.js", "ui.js"]
 ARTS = ["il ", "lo ", "la ", "i ", "gli ", "le ", "l'"]
 
 
@@ -13,7 +15,7 @@ def fold(s):
 
 
 def slug(s):
-    s = fold(s).replace("'", "-")
+    s = fold(s).replace("'", "-").replace("đ", "d")
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     return s
 
@@ -38,14 +40,35 @@ def expected_article(noun, pos):
     return "le"
 
 
-def parse():
+# Croatian nouns whose ending does not show their gender.
+HR_ODD = {"plan grada", "tata", "kolega", "posao", "ugao", "auto", "euro", "radio", "kilo", "taksi", "studeni", "hrvatski", "engleski",
+          "obitelj", "kći", "sol", "večer", "noć", "jesen", "bol", "riječ", "momčad", "kokoš"}
+
+
+def noun_problem(lang, it, pos):
+    """What the ending or the article says about a noun, when that disagrees with its gender in the list."""
+    if lang == "it":
+        art, noun = split_article(it)
+        exp = expected_article(noun, pos) if art else ""
+        return f"article '{art}' but rule gives '{exp}'" if art != exp else ""
+    last = it.split()[-1]
+    if it in HR_ODD or last in HR_ODD:
+        return ""
+    if len(pos) == 3:
+        exp = {"a": "nnp", "e": "nfp", "i": "nmp"}.get(last[-1])
+    else:
+        exp = {"a": "nf", "o": "nn", "e": "nn"}.get(last[-1], "nm")
+    return f"ending suggests {exp}" if exp != pos else ""
+
+
+def parse(lang):
     units, problems, seen = [], [], {}
-    for f in sorted((ROOT / "data").glob("v*.txt")):
+    for f in sorted((ROOT / "data" / lang).glob("v*.txt")):
         for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             line = line.rstrip()
             if not line:
                 continue
-            where = f"{f.name}:{ln}"
+            where = f"{lang}/{f.name}:{ln}"
             if line.startswith("## "):
                 uid, en, it = line[3:].split("|")
                 units.append({"id": uid, "en": en, "it": it, "words": []})
@@ -62,15 +85,15 @@ def parse():
                 problems.append(f"{where}: duplicate id {wid} (also {seen[wid]})")
             seen[wid] = where
             if pos in ("nm", "nf", "nmp", "nfp"):
-                art, noun = split_article(it)
-                if art:
-                    exp = expected_article(noun, pos)
-                    if art != exp:
-                        problems.append(f"{where}: article '{art}' but rule gives '{exp}' for {it} ({pos})")
+                p = noun_problem(lang, it, pos)
+                if p:
+                    problems.append(f"{where}: {p} for {it} ({pos})")
             if s_it:
                 m = re.findall(r"\{([^}]*)\}", s_it)
                 if len(m) != 1:
                     problems.append(f"{where}: sentence needs exactly one {{target}}: {s_it}")
+                if re.search(r"\s/|/\s|//|^/|/$", s_it):
+                    problems.append(f"{where}: stray space or slash: {s_it}")
                 if not s_en:
                     problems.append(f"{where}: sentence without translation")
             units[-1]["words"].append([wid, pos, it, en, pic, s_it, s_en, note])
@@ -78,12 +101,12 @@ def parse():
 
 
 def main():
-    units, problems = parse()
-    total = sum(len(u["words"]) for u in units)
-    with_pic = sum(1 for u in units for w in u["words"] if w[4])
-    print(f"{len(units)} units, {total} words, {with_pic} with a picture")
-    for u in units:
-        print(f"  {u['id']:<18} {len(u['words']):>3}  {u['en']}")
+    courses, problems = {}, []
+    for lang in LANGS:
+        units, bad = parse(lang)
+        problems += bad
+        courses[lang] = {"units": units}
+        print(f"{lang}: {len(units)} units, {sum(len(u['words']) for u in units)} words, {sum(1 for u in units for w in u['words'] if w[4])} with a picture")
     for p in problems:
         print("PROBLEM", p)
     if problems:
@@ -92,8 +115,8 @@ def main():
         return
     src = ROOT / "src"
     html = (src / "template.html").read_text(encoding="utf-8")
-    data = json.dumps({"units": units}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    js = "\n".join((src / n).read_text(encoding="utf-8") for n in ["lessons.js", "core.js", "ui.js"])
+    data = json.dumps(courses, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    js = "\n".join((src / n).read_text(encoding="utf-8") for n in JS)
     assert "</script" not in js.lower()
     html = html.replace("/*__CSS__*/", (src / "styles.css").read_text(encoding="utf-8"))
     html = html.replace("/*__DATA__*/", data)

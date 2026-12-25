@@ -1,5 +1,5 @@
 /* Grammar and verb lessons. Italian examples sit in <i> tags: the page makes them tappable to hear. */
-window.LESSONS = {
+LESSONS.it = {
 grammar: [
 {
   id: 'nomi', title: 'Nouns: gender and plural', it: 'I nomi',
