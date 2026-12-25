@@ -1,0 +1,60 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+MammaLingo is a study tool for beginner Italian and Croatian, built into one self-contained HTML page. `README.md` covers the file layout, the vocabulary format, deployment, and saved progress; read it first. This file adds what is easy to get wrong.
+
+## Commands
+
+    python3 build.py                              # validate the vocabulary and write dist/index.html
+    python3 build.py --check                      # validate only
+    node --check src/core.js                      # syntax check for one source file
+    python3 -m http.server 8765 --directory dist  # then open http://127.0.0.1:8765/
+
+There are no dependencies to install and no linter. `dist/index.html` is committed, so rebuild it and include it with every change to `src/` or `data/`.
+
+There is no working test suite. The scripts in `tests/` date from before Croatian was added and have hardcoded paths to another machine. Check changes by driving the built page in a browser with Playwright:
+
+- Load it over http, not `file://`, where headless Chromium sometimes loses `localStorage` on reload.
+- The running course is the global `IPP`, so a page script can call `IPP.makeQ(word, type)`, `IPP.verbQ(inf, i, typed, tense)`, `IPP.tense(inf, tense)` and so on. `core.js` ends with the list of what is exported; calling anything else throws.
+- Check both languages, at phone widths (320 and 390 px), and in WebKit as well as Chromium. iPhones are the main target for Croatian.
+- After changing shared code, generate every question before and after the change and compare them. That is how to show that the other language did not move.
+
+## Working here
+
+- Work directly on `main`; feature branches are not needed. A cloud session that was given its own branch should stay on it. Anything that reaches `main` deploys the live site, so ask before pushing or merging there.
+- The repository is public. Commit with the owner's GitHub no-reply address, as the existing commits do, and never put a personal or work email address in a commit or a file.
+- Croatian stays marked "beta" (`beta: true` in `src/lang-hr.js`) until a native speaker has reviewed it. Say so when you are unsure of any Croatian you write, and ask the owner before removing the label.
+
+## Architecture
+
+`build.py` joins the scripts into one scope, in the order of its `JS` list: `text.js`, the lessons, the language files, `core.js`, `ui.js`. There are no modules, so top-level names are shared by all files, and the text `</script` must not appear in any of them.
+
+- `lessons-*.js` and `lang-*.js` register themselves as `LESSONS.<code>` and `LANGS.<code>`.
+- `makeCourse(L)` in `core.js` turns one language object into a course with its own words, saved progress, schedule, speech and question builders. `core.js` knows no language: anything that differs between them belongs on the `L` object, and both language files must provide it.
+- `ui.js` holds the screens. `A` (also `IPP`) is the course in use, and `useLanguage(code)` switches it. Screens are hash routes, such as `#verbo-<lesson id>`.
+- A study session is a list of steps, and each step makes its question when it is shown. Questions are plain objects; `renderQ` in `ui.js` draws all of them.
+
+### Saved progress depends on these
+
+People have progress in their browsers, and nothing migrates it. Do not change:
+
+- the storage keys (`key` in each language file);
+- word ids, which `build.py` derives from the headword and part of speech;
+- lesson ids and the infinitives in verb results. Results are stored as `infinitive|person` for the present and `infinitive|slot|tense` for other tenses, so the order of the slots a tense returns (`WHO` in the language files) matters too.
+
+Add new lessons at the end of their list, and leave existing lessons and questions in order: review notes refer to them by position. In those notes `[W13.3]` is unit 13, word 3, `[Q:buducnost.2]` is the second question of that lesson, and `[T:buducnost]` is its text. All count from 1.
+
+### Verbs
+
+The present tense comes from `conj` and the endings tables. The past, future and conditional come from `tense(inf, tense)`, which returns `cells` for the table and `slots` for the forms a drill asks about, or `null` when the verb has none. `alts` on a slot are other correct answers, such as *ja ću vidjeti* for *vidjet ću*.
+
+Nothing may ask about the past, future or conditional until the learner knows the basics of the present. `presentKnown()` decides that, and the grab bag, the sentence exercises and the lesson pages all respect it. If a new example sentence uses one of these tenses, add its word id to `later` in the language file.
+
+### Croatian word order
+
+Short words such as *sam*, *se* and *ću* must come second in the clause. `orders()` in `lang-hr.js` works out every order to accept from the slashes in the example sentence. After changing it or adding slashes, print the accepted orders and read them, because wrong ones are easy to let through.
+
+### Learner-facing text
+
+On word cards the translation must stay clearly larger than the example text, just below the size of the word itself. Long translations shrink to fit beside the picture (`--n` and `--fit` in `styles.css`).
