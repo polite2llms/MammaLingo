@@ -98,6 +98,45 @@ function verbGroup(inf) {
   return v.refl ? 'refl' : v.kind === 'irregular' ? (inf === 'essere' || inf === 'avere' ? 'ea' : 'irr') : v.end;
 }
 
+/* ---------- past, future and conditional ---------- */
+const PART = {essere: 'stato', fare: 'fatto', dire: 'detto', venire: 'venuto', bere: 'bevuto', conoscere: 'conosciuto', leggere: 'letto', scrivere: 'scritto', vedere: 'visto', prendere: 'preso', mettere: 'messo',
+  vivere: 'vissuto', chiudere: 'chiuso', chiedere: 'chiesto', rispondere: 'risposto', perdere: 'perso', correre: 'corso', ridere: 'riso', scendere: 'sceso', aprire: 'aperto', offrire: 'offerto', spendere: 'speso'};
+const WITH_ESSERE = new Set(['essere', 'andare', 'venire', 'stare', 'uscire', 'arrivare', 'tornare', 'entrare', 'partire', 'scendere', 'restare']);     // and every reflexive verb
+const FUT = {essere: 'sar', avere: 'avr', fare: 'far', andare: 'andr', venire: 'verr', stare: 'star', dare: 'dar', dire: 'dir', potere: 'potr', volere: 'vorr', dovere: 'dovr', sapere: 'sapr', vedere: 'vedr', vivere: 'vivr', bere: 'berr'};
+const FUT_ENDS = {fut: ['ò', 'ai', 'à', 'emo', 'ete', 'anno'], cond: ['ei', 'esti', 'ebbe', 'emmo', 'este', 'ebbero']};
+const NO_TENSE = new Set(['piacere', 'piovere', 'costare']);
+const WHO = [['io', 'a man speaking', 0, 'o'], ['io', 'a woman speaking', 0, 'a'], ['tu', 'to a man', 1, 'o'], ['tu', 'to a woman', 1, 'a'], ['lui', '', 2, 'o'], ['lei', '', 2, 'a'], ['noi', '', 3, 'i'], ['voi', '', 4, 'i'], ['loro', '', 5, 'i'], ['loro', 'all women', 5, 'e']];
+function participle(base) { return PART[base] || base.slice(0, -3) + {are: 'ato', ere: 'uto', ire: 'ito'}[base.slice(-3)]; }
+function futStem(base) {
+  if (FUT[base]) return FUT[base];
+  if (!/are$/.test(base)) return base.slice(0, -1);
+  return base.slice(0, -3).replace(/([cg])$/, '$1h').replace(/([cg])i$/, '$1') + 'er';        // cercherò, mangerò, but studierò
+}
+const usesEssere = inf => /si$/.test(inf) || WITH_ESSERE.has(inf);
+function tense(inf, tn) {
+  if (NO_TENSE.has(inf)) return null;
+  const v = verbInfo(inf), base = v.base, p = participle(base), pre = i => v.refl ? REFL[i] + ' ' : '';
+  if (tn === 'part') {
+    if (v.refl) return null;
+    const st = base === 'bere' ? 'bev' : v.stem.replace(/i$/, ''), ok = new Set([p, 'veduto', 'perduto']);
+    return {cells: [{who: 'participio', parts: ['', p, ''], say: p}], slots: [{who: '', by: '', form: p, cell: 0, alts: []}],
+      wrong: [st + 'ato', st + 'uto', st + 'ito', conj(inf)[0]].filter(x => !ok.has(x)),
+      why: () => PART[base] ? I(cap(base)) + ' has an irregular participle: ' + I(p) + '.' : 'Verbs in -' + v.end + ' change that ending to <b>-' + p.slice(-3) + '</b>: ' + I(base + ', ' + p) + '.'};
+  }
+  if (tn === 'past') {
+    const be = usesEssere(inf), aux = IRR[be ? 'essere' : 'avere'], st = p.slice(0, -1), odd = PART[base] ? ' The participle of ' + I(base) + ' is irregular: ' + I(p) + '.' : '';
+    const slots = be ? WHO.map(([who, by, i, e]) => ({who, by, cell: i, form: pre(i) + aux[i] + ' ' + st + e})) : PRON.map((w, i) => ({who: w.split(' ')[0], by: '', cell: i, form: aux[i] + ' ' + p}));
+    slots.forEach(s => { s.alts = [s.who + ' ' + s.form]; });
+    return {slots, cells: PRON.map((w, i) => ({who: w, parts: [pre(i), aux[i], ' ' + (!be ? p : i < 3 ? p + ' / ' + st + 'a' : st + 'i')], say: pre(i) + aux[i] + ' ' + (!be || i < 3 ? p : st + 'i')})),
+      why: i => (!be ? I(cap(base)) + ' makes its past with ' + I('avere') + ', and the participle never changes: ' : I(cap(inf)) + (v.refl ? ' is reflexive, so it' : '') + ' makes its past with ' + I('essere') + ', and the participle agrees with the person: ') + I(slots[i].form) + '.' + odd};
+  }
+  const st = futStem(base), ends = FUT_ENDS[tn], forms = ends.map((e, i) => pre(i) + st + e);
+  return {slots: PRON.map((w, i) => ({who: w.split(' ')[0], by: '', cell: i, form: forms[i], alts: [w.split(' ')[0] + ' ' + forms[i]]})),
+    cells: PRON.map((w, i) => ({who: w, parts: [pre(i) + st, ends[i], ''], say: forms[i]})),
+    why: i => (FUT[base] ? I(cap(base)) + ' has a stem of its own here, ' + I(st + '-') : 'The stem of ' + I(base) + ' here is ' + I(st + '-')) + '. Add <b>-' + ends[i] + '</b> for ' + PRON[i] + ': ' + I(forms[i]) + '.' +
+      (i === 3 ? (tn === 'cond' ? ' With one m it would be the future.' : ' With two m\'s it would mean "we would".') : '')};
+}
+
 /* ---------- recognising words in a pasted list ---------- */
 const ODD_PLURALS = {uovo: 'uova', braccio: 'braccia', dito: 'dita', uomo: 'uomini', mano: 'mani'};
 const NOT_PROOF = new Set(['date', 'state', 'fate', 'costa', 'parte', 'porto', 'resto']);   // also English words or other Italian words
@@ -161,6 +200,10 @@ return {
   letters: ['à', 'è', 'é', 'ì', 'ò', 'ù'], mind: 'mind the accents and apostrophes', mindShort: 'Mind the accent', doubles: true, not: 'non',
   adjForms, PRON, conj, verbInfo, formParts, verbWhy, verbGroup, groups: ['are', 'ere', 'ire', 'ea', 'irr', 'refl'],
   isRefl: inf => /si$/.test(inf), bareForm: form => form.split(' ')[1], noTable: new Set(['piovere']), extraVerbs: {},
+  tense, tenses: {part: 'Past participle', past: 'Past', fut: 'Future', cond: 'Conditional (would)'}, tenseVerbs: {},
+  basics: ['are', 'ere', 'ire', 'ea'], later: new Set(['ieri.x']),
+  tenseGroups: {part: ['part', () => true], past: ['past', inf => !usesEssere(inf)], pastE: ['past', usesEssere], fut: ['fut', () => true], cond: ['cond', () => true]},
+  altNote: () => '', nearNote: () => '',
   nounForms: w => w.plural ? [] : plurals(clean(w.bare), w.gender), notProof: NOT_PROOF,
   proper: PROPER, orders, noExtra: NO_EXTRA, also: ALSO
 };

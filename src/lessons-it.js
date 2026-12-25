@@ -375,6 +375,160 @@ verbs: [
     {q: 'We like the mountains.', a: 'Ci piace la montagna.', opts: ['Ci piace la montagna.', 'Noi piace la montagna.', 'Ci piacciamo la montagna.'], why: 'We like is ci piace. La montagna is singular in Italian.'},
     {q: 'She likes these shoes.', a: 'Le piacciono queste scarpe.', opts: ['Le piacciono queste scarpe.', 'Le piace queste scarpe.', 'Lei piace queste scarpe.'], why: 'She likes is le. Shoes are plural, so piacciono.'}
   ]
+},
+{
+  id: 'participio', title: 'The past participle', it: 'Il participio passato', drill: 'part', tense: true,
+  summary: 'Spoken, sold, slept: the piece the past is built on.',
+  html: `
+<p>English has <b>spoken</b>, <b>seen</b> and <b>done</b>. Italian has the same kind of form, and the past is built on it: <i>ho parlato</i>, I spoke.</p>
+<h3>How to make it</h3>
+<div class="tablewrap"><table class="gt"><thead><tr><th>Ending</th><th>Becomes</th><th>Example</th></tr></thead><tbody>
+<tr><td>-are</td><td>-ato</td><td><i>parlare</i> → <i>parlato</i></td></tr>
+<tr><td>-ere</td><td>-uto</td><td><i>vendere</i> → <i>venduto</i></td></tr>
+<tr><td>-ire</td><td>-ito</td><td><i>dormire</i> → <i>dormito</i></td></tr>
+</tbody></table></div>
+<h3>The irregular ones</h3>
+<p>Many everyday verbs, most of them in <i>-ere</i>, go their own way. They are easier to learn in families that sound alike.</p>
+<div class="tablewrap"><table class="gt"><tbody>
+<tr><td>-tto</td><td><i>fare, fatto</i>. <i>dire, detto</i>. <i>leggere, letto</i>. <i>scrivere, scritto</i></td></tr>
+<tr><td>-so</td><td><i>prendere, preso</i>. <i>scendere, sceso</i>. <i>spendere, speso</i>. <i>chiudere, chiuso</i>. <i>perdere, perso</i>. <i>correre, corso</i>. <i>ridere, riso</i>. <i>mettere, messo</i></td></tr>
+<tr><td>-sto</td><td><i>vedere, visto</i>. <i>chiedere, chiesto</i>. <i>rispondere, risposto</i></td></tr>
+<tr><td>-rto</td><td><i>aprire, aperto</i>. <i>offrire, offerto</i></td></tr>
+<tr><td>others</td><td><i>essere, stato</i>. <i>venire, venuto</i>. <i>bere, bevuto</i>. <i>vivere, vissuto</i>. <i>conoscere, conosciuto</i></td></tr>
+</tbody></table></div>
+<h3>It also works as an adjective</h3>
+<p>Then it agrees with its noun: <i>Il museo è chiuso.</i> <i>La porta è aperta.</i></p>`,
+  questions: [
+    {q: 'The participle of parlare', a: 'parlato', opts: ['parlato', 'parluto', 'parlito'], why: 'Verbs in -are take -ato.'},
+    {q: 'The participle of avere', a: 'avuto', opts: ['avuto', 'avato', 'avito'], why: 'Verbs in -ere take -uto.'},
+    {q: 'The participle of capire', a: 'capito', opts: ['capito', 'caputo', 'capato'], why: 'Verbs in -ire take -ito.'},
+    {q: 'The participle of fare', a: 'fatto', opts: ['fatto', 'faruto', 'faciuto'], why: 'Fare is irregular, in the -tto family: fatto, detto, letto, scritto.'},
+    {q: 'The participle of scrivere', a: 'scritto', opts: ['scritto', 'scrivuto', 'scrivito'], why: 'Scrivere is irregular: scritto.'},
+    {q: 'The participle of prendere', a: 'preso', opts: ['preso', 'prenduto', 'presto'], why: 'Prendere is irregular: preso. Presto means early.'},
+    {q: 'The participle of vedere', a: 'visto', opts: ['visto', 'visso', 'vedito'], why: 'Vedere is irregular: visto.'},
+    {q: 'La farmacia è ___. (chiudere)', a: 'chiusa', opts: ['chiusa', 'chiuso', 'chiuduta'], why: 'Here it is an adjective, and farmacia is feminine: chiusa.'}
+  ]
+},
+{
+  id: 'passato', title: 'The past with avere', it: 'Il passato prossimo con avere', drill: 'past', tense: true,
+  summary: 'Ho parlato: how most verbs say what happened.',
+  html: `
+<p>Take the present of <i>avere</i> and add the participle. <i>Ho parlato</i> means both “I spoke” and “I have spoken”.</p>
+<div data-conj="parlare" data-tense="past"></div>
+<p>Only <i>avere</i> changes. The participle stays the same for everybody: <i>Anna ha parlato.</i> <i>Anna e Marco hanno parlato.</i></p>
+<h3>Not, and questions</h3>
+<p><i>Non</i> goes in front of <i>avere</i>: <i>Non ho capito.</i> A question needs no new order: <i>Hai visto Marco?</i></p>
+<h3>Already, never, yet</h3>
+<p>These small words go in the middle: <i>Ho già mangiato.</i> <i>Non ho mai visto Roma.</i> <i>Non ho ancora finito.</i></p>
+<h3>When</h3>
+<p><i>ieri</i>, yesterday. <i>ieri sera</i>, last night. <i>la settimana scorsa</i>, last week. <i>due anni fa</i>, two years ago.</p>
+<h3>Two verbs that shift</h3>
+<p><i>Ho conosciuto Anna</i> means “I met Anna”. <i>Ho saputo</i> means “I found out”.</p>
+<h3>There is a second past</h3>
+<p>This one is for what happened. For how things were, or used to be, Italian has another, the <i>imperfetto</i>: <i>Ero stanco.</i> I was tired. It comes later.</p>`,
+  questions: [
+    {q: 'I ate.', a: 'Ho mangiato.', opts: ['Ho mangiato.', 'Sono mangiato.', 'Ho mangiare.'], why: 'Avere plus the participle: ho mangiato.'},
+    {q: 'We saw a film.', a: 'Abbiamo visto un film.', opts: ['Abbiamo visto un film.', 'Abbiamo visti un film.', 'Siamo visto un film.'], why: 'With avere the participle does not agree with “we”: visto.'},
+    {q: 'Anna ha ___ con Marco. (parlare)', a: 'parlato', opts: ['parlato', 'parlata', 'parlare'], why: 'With avere it stays parlato, even for a woman.'},
+    {q: 'I didn\'t understand.', a: 'Non ho capito.', opts: ['Non ho capito.', 'Ho non capito.', 'Non capito.'], why: 'Non goes in front of ho.'},
+    {q: 'Have you finished? (to a friend)', a: 'Hai finito?', opts: ['Hai finito?', 'Avete finito?', 'Hai finire?'], why: 'One friend is tu: hai, and then the participle.'},
+    {q: 'I have already eaten.', a: 'Ho già mangiato.', opts: ['Ho già mangiato.', 'Ho mai mangiato.', 'Ho mangiato fa.'], why: 'Già, already, goes between ho and the participle.'},
+    {q: 'two years ago', a: 'due anni fa', opts: ['due anni fa', 'fa due anni', 'due anni già'], why: 'Fa comes after the length of time.'},
+    {q: 'They wrote a letter.', a: 'Hanno scritto una lettera.', opts: ['Hanno scritto una lettera.', 'Hanno scrivuto una lettera.', 'Avete scritto una lettera.'], why: 'They is hanno, and the participle of scrivere is scritto.'}
+  ]
+},
+{
+  id: 'passato-essere', title: 'The past with essere', it: 'Il passato prossimo con essere', drill: 'pastE', tense: true,
+  summary: 'Going, coming, staying, and every reflexive verb.',
+  html: `
+<p>A small group of verbs uses <i>essere</i> in place of <i>avere</i>. Then the participle behaves like an adjective and agrees with the person: <i>Marco è andato.</i> <i>Anna è andata.</i></p>
+<div data-conj="andare" data-tense="past"></div>
+<p>A mixed group counts as masculine: <i>Anna e Marco sono partiti.</i> Only women: <i>Anna e Sara sono partite.</i></p>
+<h3>Which verbs?</h3>
+<ul>
+<li>coming and going: <i>andare, venire, arrivare, partire, entrare, uscire, tornare, scendere</i></li>
+<li>being and staying: <i>essere, stare, restare</i></li>
+<li>every reflexive verb: <i>alzarsi, vestirsi, divertirsi</i></li>
+</ul>
+<p>Moving about is not enough. If it is about the activity and not about getting somewhere, it takes <i>avere</i>: <i>Ho camminato molto.</i> <i>Ho viaggiato in Italia.</i></p>
+<h3>To be</h3>
+<p><i>Essere</i> borrows its participle from <i>stare</i>: <i>Sono stato a Roma.</i> I have been to Rome.</p>
+<h3>Reflexive verbs</h3>
+<div data-conj="alzarsi" data-tense="past"></div>
+<h3>Liking</h3>
+<p><i>Piacere</i> follows the thing you liked: <i>Mi è piaciuto il film.</i> <i>Mi sono piaciute le scarpe.</i></p>`,
+  questions: [
+    {q: 'Anna è ___ a casa. (andare)', a: 'andata', opts: ['andata', 'andato', 'andate'], why: 'With essere the participle agrees: Anna is one woman, andata.'},
+    {q: 'I arrived at eight. (a man)', a: 'Sono arrivato alle otto.', opts: ['Sono arrivato alle otto.', 'Ho arrivato alle otto.', 'Sono arrivata alle otto.'], why: 'Arrivare takes essere, and a man is arrivato.'},
+    {q: 'Marco e Anna ___ ieri. (partire)', a: 'sono partiti', opts: ['sono partiti', 'sono partite', 'hanno partito'], why: 'Partire takes essere, and a mixed group is masculine plural.'},
+    {q: 'I got up early. (a woman)', a: 'Mi sono alzata presto.', opts: ['Mi sono alzata presto.', 'Mi ho alzata presto.', 'Sono alzata presto.'], why: 'Reflexive verbs keep their pronoun and take essere.'},
+    {q: 'I have been to Rome. (a woman)', a: 'Sono stata a Roma.', opts: ['Sono stata a Roma.', 'Ho stata a Roma.', 'Sono stato a Roma.'], why: 'The participle of essere is stato, and a woman is stata.'},
+    {q: 'I travelled a lot.', a: 'Ho viaggiato molto.', opts: ['Ho viaggiato molto.', 'Sono viaggiato molto.', 'Mi sono viaggiato molto.'], why: 'Viaggiare is about the activity, so it takes avere.'},
+    {q: 'They went out. (all women)', a: 'Sono uscite.', opts: ['Sono uscite.', 'Sono usciti.', 'Hanno uscito.'], why: 'Uscire takes essere, and several women are uscite.'},
+    {q: 'We went home.', a: 'Siamo andati a casa.', opts: ['Siamo andati a casa.', 'Abbiamo andato a casa.', 'Siamo andato a casa.'], why: 'Several people: andati.'}
+  ]
+},
+{
+  id: 'futuro', title: 'The future', it: 'Il futuro semplice', drill: 'fut', tense: true,
+  summary: 'One word, one set of endings for every verb.',
+  html: `
+<p>English needs <b>will</b>. Italian puts it all into the ending. Take the final <i>-e</i> off the dictionary form and add <b>-ò, -ai, -à, -emo, -ete, -anno</b>. Verbs in <i>-are</i> also change their a to e.</p>
+<div data-conj="parlare" data-tense="fut"></div>
+<div data-conj="prendere" data-tense="fut"></div>
+<p>The accent is written, and the voice lands on it: <i>parlerò</i>, <i>parlerà</i>.</p>
+<h3>Spelling that keeps the sound</h3>
+<p>Verbs in <i>-care</i> and <i>-gare</i> add an h: <i>cercherò</i>, <i>pagherò</i>. Verbs in <i>-ciare</i> and <i>-giare</i> drop their i: <i>comincerò</i>, <i>mangerò</i>.</p>
+<h3>Short stems</h3>
+<p>The most used verbs have a stem of their own. The endings never change.</p>
+<div class="tablewrap"><table class="gt"><tbody>
+<tr><td>lose a vowel</td><td><i>avere, avrò</i>. <i>andare, andrò</i>. <i>potere, potrò</i>. <i>dovere, dovrò</i>. <i>sapere, saprò</i>. <i>vedere, vedrò</i>. <i>vivere, vivrò</i></td></tr>
+<tr><td>double r</td><td><i>venire, verrò</i>. <i>volere, vorrò</i>. <i>bere, berrò</i></td></tr>
+<tr><td>keep the a or i</td><td><i>fare, farò</i>. <i>dare, darò</i>. <i>stare, starò</i>. <i>dire, dirò</i></td></tr>
+<tr><td>to be</td><td><i>essere, sarò</i></td></tr>
+</tbody></table></div>
+<h3>When to use it</h3>
+<p>For plans that are settled, the present is enough: <i>Domani parto.</i> The future suits promises, predictions and things further off: <i>Un giorno vivrò in Italia.</i></p>
+<p>It also makes a guess about now: <i>Saranno le otto.</i> It must be about eight.</p>`,
+  questions: [
+    {q: 'parlare, io', a: 'parlerò', opts: ['parlerò', 'parlarò', 'parlo'], why: 'Verbs in -are change the a to e: parlerò.'},
+    {q: 'essere, noi', a: 'saremo', opts: ['saremo', 'esseremo', 'siamo'], why: 'Essere has its own stem, sar-.'},
+    {q: 'I\'ll call you tomorrow.', a: 'Ti chiamerò domani.', opts: ['Ti chiamerò domani.', 'Ti chiamerai domani.', 'Ti chiamarò domani.'], why: 'I is -ò, on the stem chiamer-.'},
+    {q: 'pagare, io', a: 'pagherò', opts: ['pagherò', 'pagerò', 'pagarò'], why: 'The h keeps the g hard in front of e.'},
+    {q: 'mangiare, loro', a: 'mangeranno', opts: ['mangeranno', 'mangieranno', 'mangiaranno'], why: 'Verbs in -giare drop the i in front of e.'},
+    {q: 'They will come.', a: 'Verranno.', opts: ['Verranno.', 'Veniranno.', 'Vorranno.'], why: 'Venire has the stem verr-. Vorranno is from volere: they will want.'},
+    {q: 'Will you be at home? (to a friend)', a: 'Sarai a casa?', opts: ['Sarai a casa?', 'Serai a casa?', 'Sarò a casa?'], why: 'Tu takes -ai, on the stem sar-.'},
+    {q: 'vedere, lei', a: 'vedrà', opts: ['vedrà', 'vederà', 'vedrò'], why: 'Vedere loses a vowel: vedr-. She takes -à.'}
+  ]
+},
+{
+  id: 'condizionale', title: 'Would: the conditional', it: 'Il condizionale', drill: 'cond', tense: true,
+  summary: 'The stem of the future with new endings.',
+  html: `
+<p>For what you <b>would</b> do, keep the stem you learned for the future and change the endings to <b>-ei, -esti, -ebbe, -emmo, -este, -ebbero</b>.</p>
+<div data-conj="parlare" data-tense="cond"></div>
+<p>Every short stem works here too: <i>sarei, avrei, andrei, farei, verrei, vorrei, potrei, dovrei</i>.</p>
+<h3>Mind the double m</h3>
+<p><i>Parleremo</i> is “we will speak”. <i>Parleremmo</i> is “we would speak”. The longer m is all that tells them apart.</p>
+<h3>Being polite</h3>
+<ul>
+<li><i>Vorrei un caffè.</i> I would like a coffee.</li>
+<li><i>Potrebbe aiutarmi?</i> Could you help me? (formal)</li>
+<li><i>Mi piacerebbe vedere Venezia.</i> I would like to see Venice.</li>
+</ul>
+<h3>Advice</h3>
+<p><i>Dovresti riposare.</i> You should rest.</p>
+<h3>If</h3>
+<p>You can already say <i>Comprerei una casa, ma non ho soldi.</i> I would buy a house, but I have no money. A full “if I had” sentence needs one more form, the subjunctive, and that comes later.</p>`,
+  questions: [
+    {q: 'I would like a coffee.', a: 'Vorrei un caffè.', opts: ['Vorrei un caffè.', 'Vorrò un caffè.', 'Volerei un caffè.'], why: 'Volere has the stem vorr-, and I is -ei. Vorrò is the future.'},
+    {q: 'we would speak', a: 'parleremmo', opts: ['parleremmo', 'parleremo', 'parliamo'], why: 'Two m\'s for would. One m is the future.'},
+    {q: 'Could you help me? (formal)', a: 'Potrebbe aiutarmi?', opts: ['Potrebbe aiutarmi?', 'Potrà aiutarmi?', 'Poterebbe aiutarmi?'], why: 'Potere has the stem potr-, and Lei takes -ebbe.'},
+    {q: 'You should rest. (to a friend)', a: 'Dovresti riposare.', opts: ['Dovresti riposare.', 'Dovrai riposare.', 'Devi riposare.'], why: 'Should is the conditional of dovere: dovresti. Devi is stronger: you must.'},
+    {q: 'andare, io', a: 'andrei', opts: ['andrei', 'anderei', 'andrò'], why: 'The stem is andr-, the same as in the future.'},
+    {q: 'I would like to see Venice.', a: 'Mi piacerebbe vedere Venezia.', opts: ['Mi piacerebbe vedere Venezia.', 'Mi piacerà vedere Venezia.', 'Mi piacerebbero vedere Venezia.'], why: 'Seeing Venice is one thing that would please you: piacerebbe.'},
+    {q: 'essere, lui', a: 'sarebbe', opts: ['sarebbe', 'sarà', 'esserebbe'], why: 'The stem is sar-, and he takes -ebbe.'},
+    {q: 'They would come.', a: 'Verrebbero.', opts: ['Verrebbero.', 'Verranno.', 'Venirebbero.'], why: 'Venire has the stem verr-, and they takes -ebbero.'}
+  ]
 }
 ]
 };

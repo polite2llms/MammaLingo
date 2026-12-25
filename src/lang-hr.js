@@ -51,6 +51,46 @@ function verbGroup(inf) {
   return v.refl ? 'refl' : v.kind === 'irregular' ? 'irr' : v.kind;
 }
 
+/* ---------- past, future and conditional ---------- */
+/* The participle, for a man and for a woman. The other forms follow the woman's. */
+const PART = {'ići': 'išao išla', 'moći': 'mogao mogla', 'jesti': 'jeo jela', 'doći': 'došao došla', 'otići': 'otišao otišla', 'reći': 'rekao rekla', 'naći': 'našao našla', 'pojesti': 'pojeo pojela'};
+function participle(base) {
+  if (PART[base]) return PART[base].split(' ');
+  return [/jeti$/.test(base) ? base.slice(0, -4) + 'io' : base.slice(0, -2) + 'o', base.slice(0, -2) + 'la'];     // vidio, vidjela; radio, radila
+}
+const AUX = {past: IRR.biti, fut: ['ću', 'ćeš', 'će', 'ćemo', 'ćete', 'će'], cond: ['bih', 'bi', 'bi', 'bismo', 'biste', 'bi']};
+/* Who is asked about in a drill: pronoun, who that is, which of the six persons, which form of the participle. */
+const WHO = [['ja', 'a man speaking', 0, 0], ['ja', 'a woman speaking', 0, 1], ['ti', 'to a man', 1, 0], ['ti', 'to a woman', 1, 1], ['on', '', 2, 0], ['ona', '', 2, 1], ['mi', '', 3, 3], ['vi', '', 4, 3], ['oni', '', 5, 3], ['one', '', 5, 4]];
+/* The second verb of each pair: the action seen as done. They have no present tense for what is happening now. */
+const DONE = {
+  'kupiti': 'to buy (done, once)', 'doći': 'to come (done, once)', 'otići': 'to leave; to go away (done, once)', 'reći': 'to say (done, once)', 'dati': 'to give (done, once)', 'uzeti': 'to take (done, once)',
+  'pročitati': 'to read (to the end)', 'napisati': 'to write (to the end)', 'popiti': 'to drink (all of it)', 'pojesti': 'to eat (all of it)', 'početi': 'to begin (done, once)', 'završiti': 'to finish (done, once)',
+  'vratiti se': 'to come back (done, once)', 'zaboraviti': 'to forget (done, once)', 'naći': 'to find (done, once)', 'ostati': 'to stay (done, once)'
+};
+function tense(inf, tn) {
+  if (NO_DRILL.has(inf) || /^ne/.test(inf)) return null;
+  const refl = / se$/.test(inf), base = inf.replace(/ se$/, ''), [m, f] = participle(base), st = f.slice(0, -1), P = [m, f, st + 'o', st + 'i', st + 'e'];
+  if (tn === 'part') return refl ? null : {
+    cells: ['on', 'ona', 'ono', 'oni', 'one'].map((w, i) => ({who: w, parts: ['', P[i], ''], say: P[i]})),
+    slots: ['on', 'ona', 'ono', 'oni', 'one'].map((w, i) => ({who: w, by: '', form: P[i], cell: i, alts: []})),
+    why: i => I(cap(base)) + ' gives ' + I(P.join(', ')) + '. It agrees with whoever did it. For ' + ['a man', 'a woman', 'something neuter, such as ' + I('dijete')  + ',', 'several people', 'several women'][i] + ' it is ' + I(P[i]) + '.'
+  };
+  const aux = AUX[tn], long = tn === 'fut' ? base : null, short = tn === 'fut' ? base.replace(/ti$/, 't') : null;       // radit ću, but doći ću
+  /* In the past, je disappears next to se: Ana se odmarala. */
+  const join = (p, i) => refl && tn === 'past' && i === 2 ? p + ' se' : p + ' ' + aux[i] + (refl ? ' se' : '');
+  const tail = (p, i) => (refl && tn === 'past' && i === 2 ? 'se ' : aux[i] + (refl ? ' se ' : ' ')) + p;
+  const slot = (who, by, i, p) => ({who, by, cell: i, form: join(short || p, i), alts: [who + ' ' + tail(long || p, i), tail(long || p, i)], near: long && long !== short ? [join(long, i)] : []});
+  const slots = tn === 'fut' ? PRON.map((w, i) => slot(w.split(' ')[0], '', i, '')) : WHO.map(([who, by, i, k]) => slot(who, by, i, P[k]));
+  const both = i => short || (i < 3 ? m + ' / ' + f : P[3]), gone = i => refl && tn === 'past' && i === 2;
+  const cells = PRON.map((w, i) => ({who: w, parts: [both(i) + ' ', gone(i) ? '' : aux[i], refl ? (gone(i) ? 'se' : ' se') : ''], say: join(short || (i < 3 ? m : P[3]), i)}));
+  const list = I(aux.join(', '));
+  return {cells, slots, why: i => {
+    const s = slots[i], seLine = refl ? ' Here se comes last' + (gone(s.cell) ? ', and je drops out beside it' : '') + '.' : '';
+    if (tn === 'fut') return 'The future is the dictionary form plus ' + list + '. ' + (long === short ? 'Verbs in -ći stay whole: ' : 'In front of the short word, -ti loses its i: ') + I(s.form) + '. With the pronoun first it is ' + I(s.alts[0]) + '.' + seLine;
+    return (tn === 'past' ? 'The past is the participle plus ' : 'The conditional is the participle plus ') + list + '. ' + (s.cell < 3 ? 'A man is ' + I(m) + ', a woman ' + I(f) : s.who === 'one' ? 'Several women are ' + I(P[4]) : 'Several people are ' + I(P[3])) + ': ' + I(s.form) + '.' + seLine;
+  }};
+}
+
 /* ---------- adjectives ---------- */
 /* Most adjectives in -an lose the a when an ending is added. These change in some other way. */
 const STEMS = {mali: 'mal', dobar: 'dobr', hrabar: 'hrabr', topao: 'topl', nizak: 'nisk', kratak: 'kratk', težak: 'tešk', bolestan: 'bolesn'};
@@ -112,6 +152,10 @@ return {
   adjForms, PRON, conj, verbInfo, formParts, verbWhy, verbGroup, groups: ['am', 'im', 'em', 'irr', 'refl'],
   isRefl: inf => / se$/.test(inf), bareForm: form => form.split(' ')[0], noTable: new Set(),
   extraVerbs: {'ne biti': 'not to be', 'nemati': 'not to have', 'ne htjeti': 'not to want'},
+  tense, tenses: {part: 'Participle', past: 'Past', fut: 'Future', cond: 'Conditional (would)'}, tenseVerbs: DONE,
+  basics: ['am', 'im', 'em', 'irr'], later: new Set(['jucer.x', 'mozda.x']),
+  tenseGroups: {part: ['part', () => true], past: ['past', () => true], fut: ['fut', () => true], cond: ['cond', () => true]},
+  altNote: form => 'That is the order after the pronoun. On its own it is ' + I(form) + '.', nearNote: form => 'It is said that way, but written ' + I(form) + ': the i drops in front of the short word.',
   nounForms, notProof: new Set(),
   proper: new Set(['Marko', 'Ana', 'Anin', 'Luka', 'Zagreb', 'Dubrovnik', 'Varaždin', 'Hvar', 'Plitvička', 'Božić']),
   orders, noExtra: new Set('ja ti on ona ono mi vi oni one tko što koji koje to ovo'.split(' ')), also: ALSO

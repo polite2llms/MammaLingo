@@ -37,28 +37,30 @@ function slowBtn(text) {
 }
 
 /* ---------- shared pieces ---------- */
-function conjTable(inf, hi) {
-  const forms = A.conj(inf), w = A.VERB_WORD[inf];
-  const grid = h('div', {class: 'conj-grid'});
-  [0, 1, 2, 3, 4, 5].forEach(i => {
-    const p = A.formParts(inf, i);
-    grid.append(h('button', {class: 'cell' + (hi === i ? ' hi' : ''), type: 'button', title: 'Hear it', onclick: () => A.speech.say(forms[i])},
-      h('span', {class: 'who'}, A.PRON[i]), h('span', {class: 'form', lang: A.lang}, p[0], h('b', null, p[1]), p[2])));
+function conjTable(inf, hi, tn) {
+  const w = A.VERB_WORD[inf], grid = h('div', {class: 'conj-grid'});
+  const cells = tn ? A.tense(inf, tn).cells : A.conj(inf).map((f, i) => ({who: A.PRON[i], parts: A.formParts(inf, i), say: f}));
+  cells.forEach((c, i) => {
+    grid.append(h('button', {class: 'cell' + (hi === i ? ' hi' : ''), type: 'button', title: 'Hear it', onclick: () => A.speech.say(c.say)},
+      h('span', {class: 'who'}, c.who), h('span', {class: 'form', lang: A.lang}, c.parts[0], h('b', null, c.parts[1]), c.parts[2])));
   });
   return h('div', {class: 'conj'},
-    h('div', {class: 'conj-h'}, h('span', {class: 'conj-inf', lang: A.lang}, inf), w ? h('span', {class: 'conj-en'}, w.en) : null), grid);
+    h('div', {class: 'conj-h'}, h('span', {class: 'conj-inf', lang: A.lang}, inf), w ? h('span', {class: 'conj-en'}, w.en) : null, tn ? h('span', {class: 'conj-tn'}, A.tenses[tn]) : null), grid);
 }
 
+/* The translation is as easy to spot as the word itself; what is in brackets stays small. */
+function glossParts(en) { return en.split(/(\([^)]*\))/).filter(Boolean).map(t => t[0] === '(' ? h('small', null, t) : t); }
 function entryCard(w, o) {
   o = o || {};
   const main = h('div', {class: 'entry-main'},
     o.head === false ? null : [h('div', {class: 'hw-row'}, h('span', {class: 'hw sm', lang: A.lang}, w.it), sayBtn(w.it)), h('p', {class: 'label'}, A.posLabel(w))],
-    h('p', {class: 'gloss'}, w.en));
+    h('p', {class: 'gloss'}, glossParts(w.en)));
   const af = w.cls === 'a' ? A.adjForms(w) : null;
   if (af) main.append(h('p', {class: 'forms', lang: A.lang}, af.forms.join(' · ')),
     h('p', {class: 'forms-k'}, af.label));
   if (w.pos === 'ai') main.append(h('p', {class: 'forms-k'}, 'This one never changes its ending.'));
   const card = h('div', {class: 'entry'}, main);
+  if (w.pic && A.opt('pics')) main.style.setProperty('--n', Math.max(...w.en.replace(/\([^)]*\)/g, '').split(' ').map(t => t.length)));      // letters in the longest word, which has to fit beside the picture
   if (w.pic && A.opt('pics')) card.append(h('div', {class: 'plate' + (w.cls === 'num' ? ' digits' : ''), 'aria-hidden': 'true'}, w.pic));
   if (w.sIt) {
     const parts = w.sIt.split(/\{[^}]*\}/);
@@ -134,7 +136,7 @@ function viewToday() {
   out.push(acts);
   out.push(h('div', {class: 'doors'},
     h('a', {class: 'door', href: '#sentences'}, h('b', null, 'Sentences'), h('span', null, 'Build them word by word, from English or by ear')),
-    h('a', {class: 'door', href: '#verbs'}, h('b', null, 'Verbs'), h('span', null, 'Present-tense patterns and drills')),
+    h('a', {class: 'door', href: '#verbs'}, h('b', null, 'Verbs'), h('span', null, 'Present, past and future, with drills')),
     h('a', {class: 'door', href: '#grammar'}, h('b', null, 'Grammar'), h('span', null, COUNT[A.LESS.grammar.length] + ' short explanations, each with practice')),
     h('a', {class: 'door', href: '#words'}, h('b', null, 'All words'), h('span', null, A.ALL.length + ' words in ' + A.UNITS.length + ' units'))));
   if (!c.met) {
@@ -215,9 +217,8 @@ function viewUnit(u) {
 
 /* ---------- verbs and grammar ---------- */
 function verbStats(group) {
-  let c = 0, w = 0; const v = A.S().verbs;
-  A.VERB_GROUPS[group].forEach(inf => { for (let i = 0; i < 6; i++) { const r = v[inf + '|' + i]; if (r) { c += r.c; w += r.w; } } });
-  return c + w ? Math.round(100 * c / (c + w)) + '% right of ' + (c + w) : '';
+  const s = A.verbScore(group);
+  return s.n ? Math.round(100 * s.c / s.n) + '% right of ' + s.n : '';
 }
 function lessonLine(l, i, base, score) {
   return h('li', null, h('a', {class: 'idx', href: '#' + base + l.id},
@@ -226,16 +227,37 @@ function lessonLine(l, i, base, score) {
     h('span', {class: 'idx-c'}, score || '')));
 }
 function gramScore(l) { const g = A.S().gram[l.id]; return g ? 'best ' + g.best + ' / ' + g.total : ''; }
+function allTables(inf) {
+  const out = A.L.tenseVerbs[inf] ? [h('p', {class: 'hint'}, 'This verb is for finished actions, so it has no present tense for what is happening now.')] : [conjTable(inf)];
+  Object.keys(A.tenses).forEach(tn => { const t = A.tense(inf, tn); if (t) out.push(conjTable(inf, null, tn)); });
+  return out;
+}
+/* Shown in place of the practice buttons until the present is known. The lessons themselves can always be read. */
+function notYet() {
+  const box = h('div', {class: 'notyet'}), title = g => A.LESS.verbs.find(l => l.drill === g);
+  const ask = h('button', {class: 'linkish', type: 'button', onclick: () => {
+    ask.replaceWith(h('p', null, 'Open practice for the past, the future and “would” now?'), h('div', {class: 'row'},
+      h('button', {class: 'btn quiet', type: 'button', onclick: () => { A.markPresentKnown(); route(); }}, 'Yes, open it'),
+      h('button', {class: 'btn quiet', type: 'button', onclick: route}, 'Cancel')));
+  }}, 'I already know the present tense');
+  box.append(h('p', null, 'These lessons are open to read. Practice opens once you know the basics of the present: ' + A.basics()[0].of + ' right answers in each of the lessons below.'),
+    h('ul', null, A.basics().map(b => h('li', null, h('a', {href: '#verbo-' + title(b.group).id}, title(b.group).title), h('span', null, b.right >= b.of ? 'done' : b.right + ' of ' + b.of)))), ask);
+  return box;
+}
 function viewVerbs() {
-  const sel = h('select', {id: 'verb-pick', onchange: () => { holder.replaceChildren(sel.value ? conjTable(sel.value) : ''); }},
+  const sel = h('select', {id: 'verb-pick', onchange: () => { holder.replaceChildren(...(sel.value ? allTables(sel.value) : [])); }},
     h('option', {value: ''}, 'Choose a verb…'),
-    A.VERBS.filter(w => !A.L.noTable.has(w.it)).slice().sort((a, b) => a.it.localeCompare(b.it, A.lang)).map(w => h('option', {value: w.it}, w.it + ' · ' + w.en)));
-  const holder = h('div', null);
+    A.TENSE_VERBS.filter(v => !A.L.noTable.has(v)).sort((a, b) => a.localeCompare(b, A.lang)).map(v => h('option', {value: v}, v + ' · ' + A.VERB_WORD[v].en)));
+  const holder = h('div', null), base = A.LESS.verbs.filter(l => !l.tense), more = A.LESS.verbs.filter(l => l.tense);
+  const list = (ls, from) => h('ol', {class: 'indice'}, ls.map((l, i) => lessonLine(l, from + i, 'verbo-', (l.drill && verbStats(l.drill)) || gramScore(l))));
   return [h('h1', null, 'Verbs'),
-    h('p', {class: 'lede'}, 'The present tense, pattern first. Read a lesson, then drill it. Forms you miss come up more often.'),
-    h('ol', {class: 'indice'}, A.LESS.verbs.map((l, i) => lessonLine(l, i, 'verbo-', l.drill ? verbStats(l.drill) : gramScore(l)))),
+    h('p', {class: 'lede'}, 'Start with the present, then move on to the past and the future. Read a lesson, then drill it. Forms you miss come up more often.'),
+    h('h2', null, 'The present'), list(base, 0),
     h('div', {class: 'stack'}, h('button', {class: 'btn primary wide', type: 'button', onclick: () => startDrill('all', 'Mixed verb drill')},
-      h('span', null, 'Mixed drill'), h('small', null, '12 forms from every group'))),
+      h('span', null, 'Mixed present'), h('small', null, '12 forms from every group'))),
+    h('h2', null, 'Past, future and “would”'), list(more, base.length),
+    A.presentKnown() ? h('div', {class: 'stack'}, h('button', {class: 'btn primary wide', type: 'button', onclick: () => startDrill('tenses', 'Mixed tenses')},
+      h('span', null, 'Mixed tenses'), h('small', null, '12 forms from the lessons above'))) : notYet(),
     h('h2', null, 'Look up a verb'),
     h('label', {class: 'field', for: 'verb-pick'}, h('span', {class: 'sr'}, 'Verb'), sel), holder];
 }
@@ -246,7 +268,7 @@ function viewGrammar() {
 }
 function viewLesson(l, kind) {
   const body = h('div', {class: 'lesson', html: l.html});
-  body.querySelectorAll('[data-conj]').forEach(d => d.replaceWith(conjTable(d.getAttribute('data-conj'))));
+  body.querySelectorAll('[data-conj]').forEach(d => d.replaceWith(conjTable(d.getAttribute('data-conj'), null, d.getAttribute('data-tense'))));
   body.querySelectorAll('b, i').forEach(n => { n.childNodes.forEach(t => { if (t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/-(?=\p{L})/gu, '\u2011').replace(/(\p{L})-/gu, '$1\u2011'); }); });
   body.querySelectorAll('i').forEach(i => {
     i.setAttribute('lang', A.lang);
@@ -255,11 +277,11 @@ function viewLesson(l, kind) {
     const go = () => A.speech.say(i.textContent.replace(/→/g, ',').replace(/[-\u2011]/g, ''));
     i.addEventListener('click', go); i.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
   });
-  const acts = h('div', {class: 'stack'});
-  if (l.drill) acts.append(h('button', {class: 'btn primary wide', type: 'button', onclick: () => startDrill(l.drill, l.title)},
+  const open = !l.tense || A.presentKnown(), acts = open ? h('div', {class: 'stack'}) : notYet();
+  if (open && l.drill) acts.append(h('button', {class: 'btn primary wide', type: 'button', onclick: () => startDrill(l.drill, l.title)},
     h('span', null, 'Practise these verbs'), h('small', null, verbStats(l.drill) || '12 forms')));
-  if (l.questions) acts.append(h('button', {class: 'btn primary wide', type: 'button', onclick: () => startGrammar(l)},
-    h('span', null, 'Practise'), h('small', null, gramScore(l) || plural(l.questions.length, 'question'))));
+  if (open && l.questions) acts.append(h('button', {class: 'btn primary wide', type: 'button', onclick: () => startGrammar(l)},
+    h('span', null, l.drill ? 'Practise with sentences' : 'Practise'), h('small', null, gramScore(l) || plural(l.questions.length, 'question'))));
   return [h('a', {class: 'back', href: kind === 'verb' ? '#verbs' : '#grammar'}, kind === 'verb' ? '← Verbs' : '← Grammar'),
     h('p', {class: 'eyebrow', lang: A.lang}, l.it), h('h1', null, l.title),
     A.speech.usable() ? h('p', {class: 'hint'}, 'Tap any ' + A.name + ' example to hear it.') : null, body, acts];
@@ -453,7 +475,7 @@ function renderQ(step) {
   const q = step.make(), card = h('section', {class: 'card q'});
   let answered = false;
   card.append(h('p', {class: 'instr'}, q.instr));
-  if (q.verbPrompt) card.append(h('div', {class: 'vp'}, h('span', {class: 'vp-who', lang: A.lang}, q.verbPrompt.who),
+  if (q.verbPrompt) card.append(h('div', {class: 'vp'}, q.verbPrompt.who ? h('span', {class: 'vp-who'}, h('span', {lang: A.lang}, q.verbPrompt.who), q.verbPrompt.by ? h('small', null, ' ' + q.verbPrompt.by) : null) : null,
     h('span', {class: 'hw', lang: A.lang}, q.verbPrompt.inf), h('span', {class: 'gloss'}, q.en)));
   else if (q.gq) card.append(h('p', {class: 'gq'}, q.gq));
   else if (q.cloze) {
@@ -481,7 +503,7 @@ function renderQ(step) {
       why ? h('p', {class: 'why', html: why}) : null);
     after.append(fb);
     if (q.word) after.append(entryCard(q.word, {head: !(q.type === 'mc_it_en')}));
-    else if (q.verb) after.append(conjTable(q.verb, q.person));
+    else if (q.verb && !(q.tense && A.tense(q.verb, q.tense).cells.length < 2)) after.append(conjTable(q.verb, q.person, q.tense));
     const go = h('button', {class: 'btn primary wide', type: 'button', onclick: next}, h('span', null, session.i + 1 >= session.steps.length ? 'Finish' : 'Continue'));
     after.append(go);
     after.querySelectorAll('.why i').forEach(i => i.setAttribute('lang', A.lang));
@@ -598,8 +620,8 @@ function startSentences(type, title) {
   run({title: title, kind: 'sentences', steps: A.sentenceWords(10).map(w => wordStep(w, type, {practice: true, extras: 2}))});
 }
 function verbStep(p, retry) {
-  return {t: 'q', retry: retry, make: () => A.verbQ(p.inf, p.i, A.opt('typing') && !retry),
-    onAnswer: ok => { if (!retry) A.verbMark(p.inf, p.i, ok); }, again: () => verbStep(p, true)};
+  return {t: 'q', retry: retry, make: () => A.verbQ(p.inf, p.i, A.opt('typing') && !retry, p.tn),
+    onAnswer: ok => { if (!retry) A.verbMark(p.inf, p.i, ok, p.tn); }, again: () => verbStep(p, true)};
 }
 function grammarStep(item) { return {t: 'q', make: () => A.grammarQ(item)}; }
 function startDrill(group, title) {
@@ -610,11 +632,13 @@ function startGrabBag() {
   const rounds = 3, sents = A.sentenceWords(rounds), steps = [];
   const wordType = w => { let t; do t = A.chooseType(w, 1 + Math.floor(Math.random() * 4)); while (/build/.test(t)); return t; };   // sentences have their own turn
   const sentType = i => (i % 2 && A.speech.usable()) ? 'listen_build' : 'build';
+  const verbs = A.drillItems('all', rounds), met = A.shuffle(A.metGroups());      // up to two of the three from tenses already practised
+  met.slice(0, 2).forEach((g, k) => { verbs[k] = A.drillItems(g, 1)[0]; });
   const areas = [
     A.practiceWords(rounds, sents).map(w => wordStep(w, wordType(w), {practice: true})),
     sents.map((w, i) => wordStep(w, sentType(i), {practice: true, extras: 2})),
-    A.drillItems('all', rounds).map(p => verbStep(p, false)),
-    A.shuffle([].concat(...A.LESS.grammar.concat(A.LESS.verbs).map(l => l.questions || []))).slice(0, rounds).map(grammarStep)
+    verbs.map(p => verbStep(p, false)),
+    A.shuffle([].concat(...A.LESS.grammar.concat(A.LESS.verbs).filter(l => !l.tense || A.S().gram[l.id]).map(l => l.questions || []))).slice(0, rounds).map(grammarStep)
   ];
   let last = null;
   for (let r = 0; r < rounds; r++) {

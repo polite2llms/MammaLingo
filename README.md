@@ -8,7 +8,7 @@ A study tool for beginner Italian and Croatian that builds into one self-contain
   Fields are separated by `|`: part of speech, the word, English, picture, example sentence (the word being taught in `{braces}`), its translation, and an optional note.
   In Croatian sentences, slashes mark the parts that can change places: `Danas/{pada}/snijeg.` The page removes them, and "Build from English" accepts every order they allow.
 - `src/lessons-it.js`, `src/lessons-hr.js`: the grammar and verb lessons, with their practice questions.
-- `src/lang-it.js`, `src/lang-hr.js`: everything particular to one language: verb endings, adjective forms, articles, word order, greetings, special letters, voice.
+- `src/lang-it.js`, `src/lang-hr.js`: everything particular to one language: verb endings, the past, future and conditional, adjective forms, articles, word order, greetings, special letters, voice.
 - `src/text.js`: small text helpers.
 - `src/core.js`: a course in one language: data loading, saved progress, the review schedule, speech, and question builders.
 - `src/ui.js`: the screens, the study runner and the language selector.
@@ -33,6 +33,7 @@ The workflow builds its own copy, so the committed `dist/index.html` is not what
 ## Things to know
 
 - Progress is saved in the browser, under `italiano-piano-piano.v1` for Italian and `mammalingo.hr.v1` for Croatian. Keep those keys, or existing progress will not load. `mammalingo.lang` remembers the language last chosen.
+- Practice on the past, the future and the conditional opens after ten right answers in each basic present-tense lesson (`basics` in the language file, `ENOUGH` in `core.js`), or when the learner says they know the present already. The lessons themselves can always be read. The grab bag then uses only the tenses already practised. An example sentence in the past or future is not asked for word by word before that: list its word id under `later` in the language file.
 - A backup code belongs to one language and is refused in the other. Codes made before Croatian was added count as Italian.
 - Safari deletes a site's saved data after seven days of browser use without a visit. A site added to the Home Screen is exempt, according to WebKit.
 - Browsers keep that storage separate for each site and each device. To move progress, including from the original Claude artifact, use "Copy a backup code" on the Progress tab and restore it in the other place.

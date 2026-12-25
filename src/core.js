@@ -44,6 +44,10 @@ const VERB_GROUPS = {}; L.groups.forEach(g => VERB_GROUPS[g] = []);
 VERBS.map(w => w.it).concat(Object.keys(L.extraVerbs)).forEach(inf => { const g = L.verbGroup(inf); if (g) VERB_GROUPS[g].push(inf); });
 const VERB_WORD = {}; VERBS.forEach(w => VERB_WORD[w.it] = w);
 for (const inf in L.extraVerbs) VERB_WORD[inf] = {it: inf, en: L.extraVerbs[inf]};
+for (const inf in L.tenseVerbs) VERB_WORD[inf] = {it: inf, en: L.tenseVerbs[inf]};
+/* Past, future and conditional. L.tense gives a table of cells and a list of slots, the forms a drill asks for; null if the verb has none. */
+const TENSE_VERBS = VERBS.map(w => w.it).concat(Object.keys(L.tenseVerbs)), TENSE_GROUPS = {};
+for (const g in L.tenseGroups) { const [tn, has] = L.tenseGroups[g]; TENSE_GROUPS[g] = {tn: tn, infs: TENSE_VERBS.filter(inf => has(inf) && L.tense(inf, tn))}; }
 
 /* ---------- saved progress ---------- */
 const LS_KEY = L.key;          // every language keeps its own
@@ -96,9 +100,9 @@ function dueWords(words) {
   const now = Date.now();
   return words.filter(w => isDue(w.id, now)).sort((a, b) => S.items[a.id].d - S.items[b.id].d);
 }
-function verbKey(inf, i) { return inf + '|' + i; }
-function verbMark(inf, i, ok) {
-  const k = verbKey(inf, i), r = Object.assign({c: 0, w: 0, t: 0}, S.verbs[k]);
+function verbKey(inf, i, tn) { return inf + '|' + i + (tn ? '|' + tn : ''); }      // present-tense keys keep their old shape
+function verbMark(inf, i, ok, tn) {
+  const k = verbKey(inf, i, tn), r = Object.assign({c: 0, w: 0, t: 0}, S.verbs[k]);
   if (ok) r.c++; else r.w++; r.t = Date.now(); S.verbs[k] = r; persist('verbs');
 }
 function gramMark(id, right, total) {
@@ -352,7 +356,7 @@ function sentenceWords(n) {
   const seen = new Set(), out = [];
   const take = list => list.forEach(w => {
     const src = w.sentence || w.it, k = clean(src);
-    if (out.length < n && !seen.has(k) && !/\.\.\./.test(src) && tilesOf(w)) { seen.add(k); out.push(w); }
+    if (out.length < n && !seen.has(k) && !/\.\.\./.test(src) && canDo(w, 'build')) { seen.add(k); out.push(w); }
   });
   take(shuffle(ALL.filter(w => level(w.id) > 0))); take(ALL.filter(w => !level(w.id)));
   return shuffle(out);
@@ -361,6 +365,8 @@ const TYPES_BY_LEVEL = [
   ['mc_it_en', 'listen_mc'], ['mc_it_en', 'listen_mc'], ['mc_en_it', 'cloze_mc', 'listen_mc'],
   ['cloze_mc', 'build', 'listen_build', 'type_it', 'mc_en_it'], ['type_it', 'listen_type', 'build', 'listen_build', 'cloze_type', 'cloze_mc']
 ];
+/* A few example sentences are in the past or the future. They can be read, but are not asked for word by word yet. */
+function tooSoon(w) { return L.later.has(w.id) && !presentKnown(); }
 function canDo(w, type) {
   const voice = speech.usable(), typing = opt('typing');
   const longPhrase = clean(w.it).split(' ').length > 3;
@@ -370,8 +376,8 @@ function canDo(w, type) {
     case 'type_it': return typing && !longPhrase;
     case 'cloze_mc': return !!w.target;
     case 'cloze_type': return typing && !!w.target && clean(w.target) === clean(w.bare);
-    case 'build': return !!tilesOf(w);
-    case 'listen_build': return voice && !!tilesOf(w);
+    case 'build': return !!tilesOf(w) && !tooSoon(w);
+    case 'listen_build': return voice && !!tilesOf(w) && !tooSoon(w);
     default: return true;
   }
 }
@@ -473,7 +479,35 @@ function makeQ(w, type, extras) {
   return q;
 }
 
-function verbQ(inf, i, typed) {
+/* A question on a tense other than the present. */
+function tenseQ(inf, i, typed, tn) {
+  const t = L.tense(inf, tn), s = t.slots[i], ans = s.form, same = x => clean(x) === clean(ans);
+  const q = {verb: inf, person: s.cell, tense: tn, instr: L.tenses[tn], en: VERB_WORD[inf].en, verbPrompt: {who: s.who, by: s.by, inf: inf}, answer: ans, say: null, after: ans};
+  const whyFor = g => {
+    const o = g && !same(g) ? t.slots.find(x => clean(x.form) === clean(g)) : null;
+    return (o ? 'That is the ' + o.who + (o.by ? ' (' + o.by + ')' : '') + ' form. ' : '') + t.why(i);
+  };
+  if (typed) {
+    q.mode = 'type';
+    q.check = g => {
+      const c = clean(g || ''), has = a => (a || []).some(x => clean(x) === c);
+      if (same(g || '')) return {ok: true};
+      if (has(s.alts)) return {ok: true, soft: L.altNote(ans)};
+      if (has(s.near)) return {ok: true, soft: L.nearNote(ans)};
+      if (c && !t.slots.some(x => clean(x.form) === c) && [ans].concat(s.alts).some(x => loose(g) === loose(x))) return {ok: true, soft: 'Right. ' + L.mindShort + ': ' + I(ans) + '.'};
+      return {ok: false, why: whyFor(g)};
+    };
+  } else {
+    q.mode = 'mc'; q.optLang = true;
+    const seen = new Set([clean(ans)]), ds = [];
+    shuffle((t.wrong || t.slots.map(x => x.form)).slice()).forEach(x => { if (ds.length < 3 && !seen.has(clean(x))) { seen.add(clean(x)); ds.push({label: x}); } });
+    q.options = shuffle([{label: ans, ok: true}].concat(ds));
+    q.why = c => whyFor(c ? c.label : '');
+  }
+  return q;
+}
+function verbQ(inf, i, typed, tn) {
+  if (tn) return tenseQ(inf, i, typed, tn);
   const forms = conj(inf), w = VERB_WORD[inf], ans = forms[i], v = verbInfo(inf);
   const q = {verb: inf, person: i, instr: 'Present tense', en: w ? w.en : '', verbPrompt: {who: PRON[i], inf: inf}, answer: ans, say: null, after: ans};
   const whyFor = given => {
@@ -501,24 +535,40 @@ function verbQ(inf, i, typed) {
   }
   return q;
 }
-function verbWeight(inf, i) { const r = S.verbs[verbKey(inf, i)]; if (!r) return 1.5; return Math.max(0.3, Math.min(4, (r.w * 2 + 1) / (r.c + 1))); }
+function verbWeight(inf, i, tn) { const r = S.verbs[verbKey(inf, i, tn)]; if (!r) return 1.5; return Math.max(0.3, Math.min(4, (r.w * 2 + 1) / (r.c + 1))); }
 function drillItems(group, n) {
-  const infs = group === 'all' ? [].concat(...Object.values(VERB_GROUPS)) : VERB_GROUPS[group];
-  const pool = []; infs.forEach(inf => { for (let i = 0; i < 6; i++) pool.push({inf: inf, i: i, wt: verbWeight(inf, i) * Math.random()}); });
+  const pool = [], add = (inf, count, tn) => { for (let i = 0; i < count; i++) pool.push({inf: inf, i: i, tn: tn, wt: verbWeight(inf, i, tn) * Math.random()}); };
+  if (group === 'tenses' || TENSE_GROUPS[group]) (group === 'tenses' ? Object.values(TENSE_GROUPS) : [TENSE_GROUPS[group]]).forEach(g => g.infs.forEach(inf => add(inf, L.tense(inf, g.tn).slots.length, g.tn)));
+  else (group === 'all' ? [].concat(...Object.values(VERB_GROUPS)) : VERB_GROUPS[group]).forEach(inf => add(inf, 6));
   pool.sort((a, b) => b.wt - a.wt);
   const out = [], perVerb = {};
   for (const p of pool) { if (out.length >= n) break; perVerb[p.inf] = (perVerb[p.inf] || 0) + 1; if (perVerb[p.inf] <= 2) out.push(p); }
   return shuffle(out);
 }
+/* Results so far in one group of verbs. */
+function verbScore(group) {
+  let c = 0, w = 0; const g = TENSE_GROUPS[group];
+  const add = k => { const r = S.verbs[k]; if (r) { c += r.c; w += r.w; } };
+  (g ? g.infs : VERB_GROUPS[group]).forEach(inf => { const n = g ? L.tense(inf, g.tn).slots.length : 6; for (let i = 0; i < n; i++) add(verbKey(inf, i, g && g.tn)); });
+  return {c: c, n: c + w};
+}
+/* Nothing asks about the past, future or conditional until the basics of the present are there:
+   ENOUGH right answers in each basic group of verbs, or the learner says that they know the present already. */
+const ENOUGH = 10, KNOWN = '_present';
+function basics() { return L.basics.map(g => ({group: g, right: Math.min(ENOUGH, verbScore(g).c), of: ENOUGH})); }
+function presentKnown() { return !!S.gram[KNOWN] || basics().every(b => b.right >= b.of); }
+function markPresentKnown() { gramMark(KNOWN, 1, 1); }
+/* After that, the grab bag asks only about tenses whose lesson has been practised. */
+function metGroups() { return presentKnown() ? Object.keys(TENSE_GROUPS).filter(g => verbScore(g).n) : []; }
 function grammarQ(item) {
   return {mode: 'mc', instr: 'Choose', gq: item.q, optLang: true,
     options: shuffle(item.opts.map(o => ({label: o, ok: o === item.a}))), why: () => esc(item.why), always: true, after: item.a};
 }
 
-return {L, lang: L.code, name: L.name, LESS, UNITS, UNIT_BY_ID, WORDS, ALL, VERBS, VERB_GROUPS, VERB_WORD, PRON, GAPS, DAY, HOUR,
+return {L, lang: L.code, name: L.name, LESS, UNITS, UNIT_BY_ID, WORDS, ALL, VERBS, VERB_GROUPS, VERB_WORD, TENSE_VERBS, TENSE_GROUPS, tenses: L.tenses, tense: L.tense, PRON, GAPS, DAY, HOUR,
   S: () => S, opt, setOpt, storageOK: () => storageOK, sync, speech, chime,
   esc, cap, shuffle, clean, posLabel, adjForms, conj, formParts, verbInfo,
   level, recOf, learn, know, knowSpread, findKnown, forget, gradeRight, gradeWrong, slip, counts, dueWords, isDue,
   verbMark, gramMark, resetAll, exportCode, importCode,
-  makeQ, chooseType, easier, verbQ, drillItems, grammarQ, tip, tilesOf, otherOrders: L.orders, sentenceWords, practiceWords};
+  makeQ, chooseType, easier, verbQ, drillItems, verbScore, metGroups, basics, presentKnown, markPresentKnown, grammarQ, tip, tilesOf, otherOrders: L.orders, sentenceWords, practiceWords};
 }
