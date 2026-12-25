@@ -1,0 +1,139 @@
+## saluti|Greetings and courtesies|Saluti e cortesie
+p|ciao|hi; bye|👋|{Ciao}, Marco! Come stai?|Hi, Marco! How are you?|Informal, for friends and family. It works for both hello and goodbye.
+p|buongiorno|good morning; good day|🌅|{Buongiorno}, signora Rossi.|Good morning, Mrs Rossi.|Polite with anyone, from morning until mid-afternoon.
+p|buonasera|good evening|🌆|{Buonasera}, un tavolo per due, per favore.|Good evening, a table for two, please.|
+p|buonanotte|good night|🌙|{Buonanotte}, a domani!|Good night, see you tomorrow!|Only when someone is off to bed.
+p|arrivederci|goodbye||Grazie e {arrivederci}!|Thank you and goodbye!|
+p|salve|hello (neither formal nor informal)||{Salve}, posso entrare?|Hello, may I come in?|A safe middle ground between ciao and buongiorno.
+p|a presto|see you soon||Ciao, {a presto}!|Bye, see you soon!|
+p|a domani|see you tomorrow||Buona serata, {a domani}!|Have a good evening, see you tomorrow!|
+p|grazie|thank you|🙏|{Grazie} per l'aiuto.|Thank you for the help.|
+p|prego|you're welcome||– Grazie! – {Prego}.|– Thank you! – You're welcome.|Also means "go ahead" or "after you".
+p|per favore|please||Un caffè, {per favore}.|A coffee, please.|
+p|scusi|excuse me (formal)||{Scusi}, dov'è la stazione?|Excuse me, where is the station?|Scusi for strangers, scusa for friends.
+p|scusa|sorry; excuse me (informal)||{Scusa}, sono in ritardo.|Sorry, I'm late.|
+p|mi dispiace|I'm sorry|😔|{Mi dispiace}, non posso venire.|I'm sorry, I can't come.|
+p|sì|yes|✅|{Sì}, grazie.|Yes, thank you.|Written with an accent. Without it, si is a different word.
+p|no|no|❌|{No}, grazie.|No, thank you.|
+p|va bene|all right; OK|👍|{Va bene}, ci vediamo alle otto.|All right, see you at eight.|
+p|come stai?|how are you? (informal)||Ciao Anna, {come stai?}|Hi Anna, how are you?|Formal: Come sta?
+p|bene|well; fine||Sto {bene}, grazie.|I'm fine, thank you.|
+p|piacere|pleased to meet you|🤝|{Piacere}, sono Luca.|Pleased to meet you, I'm Luca.|
+p|benvenuto|welcome||{Benvenuto} in Italia!|Welcome to Italy!|It changes with the person: benvenuta to a woman, benvenuti to a group.
+nm|il signore|gentleman; Mr|🎩|Il {signore} aspetta il treno.|The gentleman is waiting for the train.|Before a name it loses the e: il signor Rossi.
+nf|la signora|lady; Mrs|👩‍💼|La {signora} Bianchi abita qui.|Mrs Bianchi lives here.|
+p|auguri|best wishes; congratulations|🎊|{Auguri}! Buon compleanno!|Best wishes! Happy birthday!|
+p|buon appetito|enjoy your meal||La cena è pronta. {Buon appetito}!|Dinner is ready. Enjoy your meal!|
+p|salute|cheers; bless you|🥂|{Salute}! – Grazie.|Bless you! – Thank you.|Said for a toast, and when someone sneezes.
+
+## parole-piccole|Little words: I, you, this, and|Parole piccole
+x|io|I||{Io} sono americana.|I am American.|Usually left out, because the verb ending already says who.
+x|tu|you (one person, informal)||E {tu}, di dove sei?|And you, where are you from?|
+x|lui|he||{Lui} è mio fratello.|He is my brother.|
+x|lei|she||{Lei} è mia sorella.|She is my sister.|With a capital L, Lei is the polite "you" for one person.
+x|noi|we||{Noi} siamo amici.|We are friends.|
+x|voi|you (more than one person)||{Voi} siete di Roma?|Are you from Rome?|
+x|loro|they||{Loro} sono italiani.|They are Italian.|
+x|e|and||Pane {e} formaggio.|Bread and cheese.|Often ed before a word that starts with e.
+x|o|or||Tè {o} caffè?|Tea or coffee?|
+x|ma|but||È piccolo, {ma} bello.|It's small, but beautiful.|
+x|non|not||{Non} parlo italiano.|I don't speak Italian.|It goes straight before the verb.
+x|anche|also; too||{Anche} Marco è stanco.|Marco is tired too.|
+x|questo|this||{Questo} è il mio libro.|This is my book.|It agrees with the noun: questo, questa, questi, queste.
+x|quello|that||{Quello} è mio padre.|That is my father.|
+x|qui|here||Abito {qui}.|I live here.|
+x|lì|there||La stazione è {lì}.|The station is there.|
+x|c'è|there is||{C'è} un bar qui vicino.|There is a café near here.|
+x|ci sono|there are||{Ci sono} due letti.|There are two beds.|
+x|ecco|here is; here are||{Ecco} il conto.|Here is the bill.|
+x|mio|my||Il {mio} cane è piccolo.|My dog is small.|Italian keeps the article: il mio, la mia, i miei, le mie.
+x|tuo|your (informal)||Dov'è la {tua} macchina?|Where is your car?|
+x|suo|his; her||Il {suo} nome è Paolo.|His name is Paolo.|It agrees with the thing owned, not with the owner.
+x|nostro|our||La {nostra} casa è vicina.|Our house is nearby.|
+x|molto|very; a lot||Sono {molto} stanca.|I am very tired.|
+
+## verbi-essenziali|Essential verbs|Verbi essenziali
+v|essere|to be||{Sono} di New York.|I am from New York.|Irregular. For who you are, where you are from and what things are like.
+v|avere|to have||{Ho} due figli.|I have two children.|Irregular. Also used for age, hunger and thirst: ho fame, ho sete.
+v|fare|to do; to make||Che cosa {fai} oggi?|What are you doing today?|
+v|andare|to go||{Vado} a casa.|I'm going home.|
+v|venire|to come||{Vieni} con noi?|Are you coming with us?|
+v|stare|to stay; to be (how you feel)||Come {sta}, signora?|How are you, madam?|Used for health and feelings: sto bene.
+v|dare|to give||Ti {do} il mio numero.|I'll give you my number.|
+v|dire|to say; to tell||Che cosa {dice} Maria?|What does Maria say?|
+v|potere|can; to be able to||{Posso} entrare?|May I come in?|Followed by an infinitive.
+v|volere|to want||{Voglio} imparare l'italiano.|I want to learn Italian.|When ordering, vorrei (I would like) is the polite form.
+v|dovere|must; to have to||{Devo} andare.|I have to go.|
+v|sapere|to know (a fact, how to)||Non lo {so}.|I don't know.|
+v|conoscere|to know (a person, a place)||{Conosco} bene Roma.|I know Rome well.|
+v|piacere|to like (to be pleasing)||Mi {piace} la pizza.|I like pizza.|It works backwards from English: "pizza is pleasing to me". Plural things take piacciono.
+v|uscire|to go out||Stasera {esco} con gli amici.|Tonight I'm going out with friends.|
+v|bere|to drink|🥤|{Bevo} un bicchiere d'acqua.|I drink a glass of water.|
+v|capire|to understand||Non {capisco}.|I don't understand.|
+v|parlare|to speak; to talk|🗣️|{Parli} inglese?|Do you speak English?|
+v|chiamarsi|to be called||Mi {chiamo} Anna.|My name is Anna.|Literally "I call myself Anna".
+v|abitare|to live (in a place)|🏡|{Abito} a Firenze.|I live in Florence.|
+
+## famiglia|People and family|Persone e famiglia
+nf|la famiglia|family|👪|La mia {famiglia} è grande.|My family is big.|
+nf|la madre|mother|👩‍👧|Mia {madre} lavora in banca.|My mother works in a bank.|With one family member there is no article: mia madre.
+nm|il padre|father|👨‍👧|Mio {padre} cucina bene.|My father cooks well.|
+nf|la mamma|mum||La {mamma} è a casa.|Mum is at home.|
+nm|il papà|dad||Il {papà} legge il giornale.|Dad is reading the newspaper.|The accent matters: il papa without it is the Pope.
+nmp|i genitori|parents||I miei {genitori} abitano in Italia.|My parents live in Italy.|False friend: parenti means relatives.
+nm|il figlio|son|👦|Il {figlio} di Anna ha sei anni.|Anna's son is six years old.|I figli can mean sons, or children of either sex.
+nf|la figlia|daughter|👧|Mia {figlia} studia a Milano.|My daughter studies in Milan.|
+nm|il fratello|brother||Ho un {fratello} e una sorella.|I have a brother and a sister.|
+nf|la sorella|sister||Mia {sorella} si chiama Elena.|My sister is called Elena.|
+nm|il marito|husband|🤵|Mio {marito} è americano.|My husband is American.|
+nf|la moglie|wife|👰|Sua {moglie} parla tre lingue.|His wife speaks three languages.|
+nm|il nonno|grandfather|👴|Il {nonno} racconta una storia.|Grandfather is telling a story.|Hold the double n: nono means ninth.
+nf|la nonna|grandmother|👵|La {nonna} fa la pasta.|Grandmother is making pasta.|
+nm|lo zio|uncle||Lo {zio} di Marco abita a Napoli.|Marco's uncle lives in Naples.|Lo, not il, before z.
+nf|la zia|aunt||Mia {zia} arriva domani.|My aunt arrives tomorrow.|
+nm|il cugino|cousin||Mio {cugino} ha vent'anni.|My cousin is twenty.|Feminine: la cugina.
+nm|il nipote|grandson; nephew||Il {nipote} gioca in giardino.|The grandson is playing in the garden.|One word covers grandchild, nephew and niece: il nipote, la nipote.
+nm|il bambino|child; little boy|🧒|Il {bambino} dorme.|The child is sleeping.|Feminine: la bambina.
+nm|il ragazzo|boy; boyfriend||Il {ragazzo} gioca a calcio.|The boy plays football.|
+nf|la ragazza|girl; girlfriend||La {ragazza} legge un libro.|The girl is reading a book.|
+nm|l'uomo|man|👨|L'{uomo} lavora qui.|The man works here.|Irregular plural: gli uomini.
+nf|la donna|woman|👩|La {donna} parla al telefono.|The woman is talking on the phone.|
+nm|l'amico|friend|🧑‍🤝‍🧑|Marco è un mio {amico}.|Marco is a friend of mine.|Feminine: l'amica. Plural: gli amici, le amiche.
+nf|la persona|person|🧍|È una {persona} gentile.|He is a kind person.|Always feminine, even when it means a man.
+nf|la gente|people|👥|La {gente} qui è simpatica.|The people here are friendly.|Singular in Italian: la gente è, not sono.
+nm|il nome|name||Il mio {nome} è Sara.|My name is Sara.|
+nm|il cognome|surname||Qual è il tuo {cognome}?|What is your surname?|
+nm|il vicino|neighbour||Il nostro {vicino} è molto gentile.|Our neighbour is very kind.|
+
+## numeri|Numbers|I numeri
+nm|il numero|number|🔢|Qual è il tuo {numero} di telefono?|What is your phone number?|
+num|zero|zero|0|Il mio numero comincia con {zero}.|My number starts with zero.|
+num|uno|one|1|{Uno}, due, tre, via!|One, two, three, go!|Before a noun it behaves like "a": un libro, una casa.
+num|due|two|2|Ho {due} sorelle.|I have two sisters.|
+num|tre|three|3|Un tavolo per {tre}, per favore.|A table for three, please.|
+num|quattro|four|4|Il tavolo ha {quattro} sedie.|The table has four chairs.|
+num|cinque|five|5|Sono le {cinque}.|It's five o'clock.|
+num|sei|six|6|Il bambino ha {sei} anni.|The child is six years old.|Sei is also "you are".
+num|sette|seven|7|Una settimana ha {sette} giorni.|A week has seven days.|
+num|otto|eight|8|Il museo apre alle {otto}.|The museum opens at eight.|
+num|nove|nine|9|Il treno parte alle {nove}.|The train leaves at nine.|
+num|dieci|ten|10|Ho {dieci} euro.|I have ten euros.|
+num|undici|eleven|11|Una squadra di calcio ha {undici} giocatori.|A football team has eleven players.|
+num|dodici|twelve|12|Un anno ha {dodici} mesi.|A year has twelve months.|
+num|tredici|thirteen|13|Mia figlia ha {tredici} anni.|My daughter is thirteen.|
+num|quattordici|fourteen|14|Ci sono {quattordici} studenti in classe.|There are fourteen students in the class.|
+num|quindici|fifteen|15|Il treno arriva tra {quindici} minuti.|The train arrives in fifteen minutes.|
+num|sedici|sixteen|16|Mio figlio ha {sedici} anni.|My son is sixteen.|
+num|diciassette|seventeen|17|Abito al numero {diciassette}.|I live at number seventeen.|In Italy the unlucky number is 17, not 13.
+num|diciotto|eighteen|18|Mia nipote ha {diciotto} anni.|My granddaughter is eighteen.|
+num|diciannove|nineteen|19|L'autobus {diciannove} va in centro.|The number nineteen bus goes to the centre.|
+num|venti|twenty|20|Il biglietto costa {venti} euro.|The ticket costs twenty euros.|
+num|trenta|thirty|30|Aprile ha {trenta} giorni.|April has thirty days.|
+num|quaranta|forty|40|Lavoro {quaranta} ore alla settimana.|I work forty hours a week.|
+num|cinquanta|fifty|50|La città è a {cinquanta} chilometri.|The city is fifty kilometres away.|
+num|sessanta|sixty|60|Un'ora ha {sessanta} minuti.|An hour has sixty minutes.|
+num|settanta|seventy|70|La camera costa {settanta} euro a notte.|The room costs seventy euros a night.|
+num|ottanta|eighty|80|Il teatro ha {ottanta} posti.|The theatre has eighty seats.|
+num|novanta|ninety|90|Il film dura {novanta} minuti.|The film lasts ninety minutes.|
+num|cento|one hundred|100|La scuola ha {cento} studenti.|The school has a hundred students.|
+num|mille|one thousand|1000|Grazie {mille}!|Thanks a lot!|Literally "a thousand thanks". The plural is mila: duemila.

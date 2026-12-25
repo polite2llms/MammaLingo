@@ -1,0 +1,164 @@
+## cibo|Food and drink|Cibo e bevande
+nm|il cibo|food|🍲|Il {cibo} italiano è famoso.|Italian food is famous.|
+nm|il pane|bread|🍞|Compro il {pane} ogni mattina.|I buy bread every morning.|
+nf|la pasta|pasta|🍝|La {pasta} è pronta!|The pasta is ready!|
+nm|il riso|rice|🍚|Mangio il {riso} con le verdure.|I eat rice with vegetables.|
+nf|la carne|meat|🥩|Non mangio {carne}.|I don't eat meat.|
+nm|il pesce|fish|🐟|Il venerdì mangiamo {pesce}.|On Fridays we eat fish.|
+nm|il pollo|chicken|🍗|Stasera cucino il {pollo}.|Tonight I'm cooking chicken.|
+nm|il formaggio|cheese|🧀|Il {formaggio} italiano è molto buono.|Italian cheese is very good.|
+nm|l'uovo|egg|🥚|Mangio un {uovo} a colazione.|I eat an egg for breakfast.|Irregular plural, and it turns feminine: le uova.
+nm|il latte|milk|🥛|Il bambino beve il {latte}.|The child drinks milk.|Order "un latte" in Italy and you get a glass of milk.
+nm|il burro|butter|🧈|Metto il {burro} sul pane.|I put butter on the bread.|
+nm|l'olio|oil|🫒|L'{olio} d'oliva è buono.|Olive oil is good.|
+nm|il sale|salt|🧂|Mi passi il {sale}, per favore?|Can you pass me the salt, please?|
+nm|il pepe|pepper (spice)||Sale e {pepe}?|Salt and pepper?|
+nm|lo zucchero|sugar||Prendo il caffè senza {zucchero}.|I take my coffee without sugar.|Lo, not il, before z.
+nf|l'acqua|water|💧|Un bicchiere d'{acqua}, per favore.|A glass of water, please.|
+nm|il vino|wine|🍷|Un bicchiere di {vino} rosso.|A glass of red wine.|
+nf|la birra|beer|🍺|Una {birra} piccola, per favore.|A small beer, please.|
+nm|il caffè|coffee|☕|Prendo un {caffè} al bar.|I have a coffee at the café.|Un caffè is an espresso. The plural doesn't change: due caffè.
+nm|il tè|tea|🍵|Bevo il {tè} con il limone.|I drink tea with lemon.|
+nm|il succo|juice|🧃|Un {succo} di frutta, per favore.|A fruit juice, please.|
+nf|la pizza|pizza|🍕|Stasera mangiamo una {pizza}.|Tonight we're having pizza.|
+nm|il gelato|ice cream|🍨|Mangiamo un {gelato}?|Shall we have an ice cream?|
+nf|la torta|cake|🍰|La {torta} della nonna è buona.|Grandmother's cake is good.|
+nm|il panino|sandwich; bread roll|🥪|Un {panino} con il formaggio.|A cheese sandwich.|One panino, two panini.
+nf|la zuppa|soup|🥣|La {zuppa} è calda.|The soup is hot.|
+nm|il prosciutto|ham||Pizza con {prosciutto} e funghi.|Pizza with ham and mushrooms.|
+nm|il dolce|dessert; sweet|🍮|Prendiamo un {dolce}?|Shall we have a dessert?|
+nf|la fame|hunger||Ho {fame}!|I'm hungry!|Italian says "I have hunger": avere fame.
+nf|la sete|thirst||Ho {sete}. C'è dell'acqua?|I'm thirsty. Is there any water?|Like hunger, thirst is something you have: avere sete.
+
+## giorni|Days and time|I giorni e l'ora
+nm|il giorno|day|🗓️|Che {giorno} è oggi?|What day is it today?|
+nf|la settimana|week||Lavoro cinque giorni alla {settimana}.|I work five days a week.|
+nm|il mese|month||Questo {mese} vado in Italia.|This month I'm going to Italy.|
+nm|l'anno|year||Un {anno} ha dodici mesi.|A year has twelve months.|
+nm|il lunedì|Monday||Il museo è chiuso il {lunedì}.|The museum is closed on Mondays.|Days take no capital letter. With the article, il lunedì means every Monday.
+nm|il martedì|Tuesday||{Martedì} ho una lezione di italiano.|On Tuesday I have an Italian lesson.|
+nm|il mercoledì|Wednesday||Oggi è {mercoledì}.|Today is Wednesday.|
+nm|il giovedì|Thursday||Ci vediamo {giovedì}.|See you on Thursday.|
+nm|il venerdì|Friday||Il {venerdì} lavoro da casa.|On Fridays I work from home.|
+nm|il sabato|Saturday||{Sabato} andiamo al mercato.|On Saturday we're going to the market.|
+nf|la domenica|Sunday||La {domenica} pranziamo dalla nonna.|On Sundays we have lunch at grandmother's.|The only feminine day.
+x|oggi|today||{Oggi} fa caldo.|It's hot today.|
+x|domani|tomorrow||{Domani} parto per Roma.|Tomorrow I leave for Rome.|
+x|ieri|yesterday||Oggi è martedì, {ieri} era lunedì.|Today is Tuesday, yesterday was Monday.|
+nf|la mattina|morning|🌄|La {mattina} bevo un caffè.|In the morning I drink a coffee.|
+nm|il pomeriggio|afternoon||Il {pomeriggio} studio italiano.|In the afternoon I study Italian.|
+nf|la sera|evening|🌇|La {sera} guardo un film.|In the evening I watch a film.|
+nf|la notte|night|🌃|La {notte} dormo bene.|At night I sleep well.|
+nf|l'ora|hour; time on the clock|🕐|Che {ora} è?|What time is it?|
+nm|il minuto|minute|⏱️|Arrivo tra un {minuto}.|I'll be there in a minute.|
+x|adesso|now||{Adesso} non posso, sono occupata.|I can't right now, I'm busy.|
+x|stasera|this evening; tonight||{Stasera} ceniamo fuori.|Tonight we're eating out.|
+nm|il fine settimana|weekend||Che cosa fai il {fine settimana}?|What are you doing at the weekend?|
+x|presto|early; soon||Mi alzo {presto}.|I get up early.|
+x|tardi|late||È {tardi}, andiamo a casa.|It's late, let's go home.|
+
+## verbi-are|Everyday verbs ending in -are|Verbi in -are
+v|mangiare|to eat|😋|{Mangio} una mela ogni giorno.|I eat an apple every day.|
+v|lavorare|to work|👷|{Lavoro} in un ufficio.|I work in an office.|
+v|studiare|to study|📚|{Studiamo} italiano insieme.|We study Italian together.|
+v|comprare|to buy|🛒|{Compro} il pane al mercato.|I buy bread at the market.|
+v|guardare|to watch; to look at|📺|La sera {guardiamo} la televisione.|In the evening we watch television.|
+v|ascoltare|to listen to|🎧|{Ascolto} la musica in macchina.|I listen to music in the car.|No preposition in Italian: ascolto la radio.
+v|cercare|to look for|🔍|{Cerco} le chiavi.|I'm looking for the keys.|No preposition in Italian: cerco le chiavi.
+v|trovare|to find||Non {trovo} il telefono.|I can't find my phone.|
+v|pagare|to pay|💳|{Pago} con la carta.|I'll pay by card.|
+v|giocare|to play (a game or sport)|🎲|I bambini {giocano} in giardino.|The children are playing in the garden.|For an instrument the verb is suonare.
+v|camminare|to walk|🚶|{Cammino} molto in città.|I walk a lot in the city.|
+v|cucinare|to cook|🍳|Mio marito {cucina} molto bene.|My husband cooks very well.|
+v|aspettare|to wait for|⏳|{Aspetto} l'autobus.|I'm waiting for the bus.|No preposition in Italian: aspetto l'autobus.
+v|arrivare|to arrive|🛬|Il treno {arriva} alle dieci.|The train arrives at ten.|
+v|tornare|to return; to come back|🔙|{Torno} a casa alle sei.|I get back home at six.|
+v|entrare|to enter; to come in||{Entriamo} nel museo.|We're going into the museum.|
+v|chiamare|to call|📞|{Chiamo} mia madre ogni domenica.|I call my mother every Sunday.|
+v|amare|to love|💕|{Amo} la cucina italiana.|I love Italian cooking.|
+v|pensare|to think|💭|Che cosa {pensi}?|What do you think?|
+v|imparare|to learn||{Imparo} dieci parole al giorno.|I learn ten words a day.|
+v|cominciare|to begin; to start|▶️|La lezione {comincia} alle nove.|The lesson starts at nine.|
+v|portare|to bring; to carry; to wear||{Porto} una bottiglia di vino.|I'm bringing a bottle of wine.|
+v|aiutare|to help||Ti {aiuto} io!|I'll help you!|
+v|lavare|to wash|🧼|{Lavo} i piatti dopo cena.|I wash the dishes after dinner.|
+v|cantare|to sing|🎤|La nonna {canta} in cucina.|Grandmother sings in the kitchen.|
+v|ballare|to dance|💃|{Balliamo}?|Shall we dance?|
+
+## casa|At home|La casa
+nf|la casa|house; home|🏠|La nostra {casa} è piccola.|Our house is small.|
+nm|l'appartamento|flat; apartment|🏢|Abito in un {appartamento} in centro.|I live in a flat in the centre.|
+nf|la stanza|room||Questa {stanza} è molto luminosa.|This room is very bright.|
+nf|la cucina|kitchen; cooking||Mangiamo in {cucina}.|We eat in the kitchen.|
+nm|il bagno|bathroom; toilet|🛁|Dov'è il {bagno}, per favore?|Where is the toilet, please?|
+nf|la camera da letto|bedroom|🛌|La {camera da letto} è grande.|The bedroom is big.|
+nm|il soggiorno|living room||Guardiamo la TV in {soggiorno}.|We watch TV in the living room.|
+nm|il giardino|garden|🌷|I bambini giocano in {giardino}.|The children play in the garden.|
+nf|la porta|door|🚪|Chiudo la {porta} a chiave.|I lock the door.|
+nf|la finestra|window|🪟|Apro la {finestra}.|I'm opening the window.|
+nm|il tavolo|table||Il {tavolo} è in cucina.|The table is in the kitchen.|
+nf|la sedia|chair|🪑|Questa {sedia} è comoda.|This chair is comfortable.|
+nm|il letto|bed|🛏️|Vado a {letto} presto.|I go to bed early.|
+nm|il divano|sofa|🛋️|Il gatto dorme sul {divano}.|The cat sleeps on the sofa.|
+nm|l'armadio|wardrobe||I vestiti sono nell'{armadio}.|The clothes are in the wardrobe.|
+nf|la lampada|lamp|💡|Accendo la {lampada}.|I turn on the lamp.|
+nm|lo specchio|mirror|🪞|Lo {specchio} è in bagno.|The mirror is in the bathroom.|Lo, not il, before s + consonant.
+nf|la chiave|key|🔑|Non trovo la {chiave} di casa.|I can't find the house key.|
+nm|il muro|wall|🧱|C'è un quadro sul {muro}.|There is a picture on the wall.|
+nm|il tetto|roof||Il gatto è sul {tetto}.|The cat is on the roof.|
+nfp|le scale|stairs||Il bagno è in cima alle {scale}.|The bathroom is at the top of the stairs.|
+nm|il frigorifero|fridge||Il latte è nel {frigorifero}.|The milk is in the fridge.|Everyday short form: il frigo.
+nm|il forno|oven||La pizza è nel {forno}.|The pizza is in the oven.|
+nf|la doccia|shower|🚿|Faccio la {doccia} la mattina.|I have a shower in the morning.|Italian "makes" a shower: fare la doccia.
+nf|la luce|light|🔆|Spengo la {luce} e vado a letto.|I turn off the light and go to bed.|
+nm|il piano|floor; storey||Abitiamo al secondo {piano}.|We live on the second floor.|
+
+## aggettivi|Describing things|Aggettivi
+a|grande|big; large||Roma è una città {grande}.|Rome is a big city.|
+a|piccolo|small; little||Abbiamo un cane {piccolo}.|We have a small dog.|
+a|buono|good||Questo vino è molto {buono}.|This wine is very good.|
+a|cattivo|bad; nasty||Il caffè qui è {cattivo}.|The coffee here is bad.|
+a|bello|beautiful; nice||Che {bella} giornata!|What a beautiful day!|
+a|brutto|ugly; bad||Oggi il tempo è {brutto}.|The weather is bad today.|
+a|nuovo|new|🆕|Ho una macchina {nuova}.|I have a new car.|
+a|vecchio|old||È una casa molto {vecchia}.|It's a very old house.|
+a|giovane|young||Mia sorella è più {giovane} di me.|My sister is younger than me.|
+a|alto|tall; high|🦒|Mio figlio è molto {alto}.|My son is very tall.|
+a|basso|short; low||Il tavolo è troppo {basso}.|The table is too low.|
+a|lungo|long|📏|È un viaggio {lungo}.|It's a long journey.|
+a|corto|short (in length)||Ha i capelli {corti}.|She has short hair.|
+a|caldo|hot; warm|🌡️|La zuppa è {calda}.|The soup is hot.|False friend: caldo is hot, not cold.
+a|freddo|cold|🥶|L'acqua è {fredda}.|The water is cold.|
+a|facile|easy||L'italiano non è {facile}, ma è bello.|Italian isn't easy, but it's beautiful.|
+a|difficile|difficult||Questo esercizio è {difficile}.|This exercise is difficult.|
+a|veloce|fast|⚡|Il treno è molto {veloce}.|The train is very fast.|
+a|lento|slow|🐢|Internet è {lento} oggi.|The internet is slow today.|
+a|caro|expensive; dear|💸|Questo ristorante è {caro}.|This restaurant is expensive.|
+a|economico|cheap; inexpensive||Cerco un albergo {economico}.|I'm looking for a cheap hotel.|
+a|aperto|open|🔓|Il museo è {aperto} oggi?|Is the museum open today?|
+a|chiuso|closed|🔒|La banca è {chiusa} la domenica.|The bank is closed on Sundays.|
+a|pieno|full||Il ristorante è {pieno}.|The restaurant is full.|
+a|vuoto|empty||La bottiglia è {vuota}.|The bottle is empty.|
+
+## domande|Question words and connectors|Domande e connettivi
+x|chi|who||{Chi} è quella signora?|Who is that lady?|
+x|che cosa|what||{Che cosa} mangi?|What are you eating?|In speech often just cosa, or just che.
+x|dove|where||{Dove} abiti?|Where do you live?|
+x|quando|when||{Quando} parte il treno?|When does the train leave?|
+x|come|how||{Come} si scrive?|How do you spell it?|
+x|perché|why; because||{Perché} studi italiano?|Why are you studying Italian?|One word for both the question and the answer.
+x|quanto|how much||{Quanto} costa?|How much does it cost?|
+x|quale|which||{Quale} vino preferisci?|Which wine do you prefer?|
+x|se|if||{Se} piove, resto a casa.|If it rains, I'm staying home.|
+x|però|however; but||È caro, {però} è buono.|It's expensive, but it's good.|
+x|quindi|so; therefore||Piove, {quindi} prendo l'ombrello.|It's raining, so I'm taking the umbrella.|
+x|che|that; which||Il libro {che} leggo è interessante.|The book that I'm reading is interesting.|
+x|con|with||Vengo {con} te.|I'm coming with you.|
+x|senza|without||Un caffè {senza} zucchero.|A coffee without sugar.|
+x|per|for||Questo regalo è {per} te.|This present is for you.|
+x|di|of; from||Sono {di} Chicago.|I'm from Chicago.|
+x|a|to; at||Vado {a} Roma.|I'm going to Rome.|A with cities, in with countries.
+x|da|from; since; at (someone's place)||Vengo {da} New York.|I come from New York.|
+x|in|in; to||Abito {in} Italia.|I live in Italy.|
+x|su|on||Il libro è {su} una sedia.|The book is on a chair.|
+x|tra|between; in (time)||Arrivo {tra} dieci minuti.|I'll arrive in ten minutes.|Fra means exactly the same.

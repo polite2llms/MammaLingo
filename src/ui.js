@@ -1,0 +1,628 @@
+/* MammaLingo: screens and the study runner. */
+(function () {
+'use strict';
+const A = IPP, app = document.getElementById('app'), tabs = document.getElementById('tabs');
+let session = null;
+
+function h(tag, attrs) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (let i = 2; i < arguments.length; i++) add(e, arguments[i]);
+  return e;
+}
+function add(e, c) {
+  if (c == null || c === false) return;
+  if (Array.isArray(c)) c.forEach(x => add(e, x));
+  else e.append(c.nodeType ? c : document.createTextNode(String(c)));
+}
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : (many || one + 's'));
+const SPEAKER = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+function sayBtn(text, big) {
+  if (!A.speech.usable()) return null;
+  return h('button', {class: 'say' + (big ? ' big' : ''), type: 'button', 'aria-label': 'Hear it', title: 'Hear it', html: SPEAKER,
+    onclick: ev => { ev.stopPropagation(); A.speech.say(text); }});
+}
+function slowBtn(text) {
+  if (!A.speech.usable()) return null;
+  return h('button', {class: 'slow', type: 'button', onclick: ev => { ev.stopPropagation(); A.speech.say(text, true); }}, 'Slowly');
+}
+
+/* ---------- shared pieces ---------- */
+function conjTable(inf, hi) {
+  const forms = A.conj(inf), w = A.VERB_WORD[inf];
+  const grid = h('div', {class: 'conj-grid'});
+  [0, 1, 2, 3, 4, 5].forEach(i => {
+    const p = A.formParts(inf, i);
+    grid.append(h('button', {class: 'cell' + (hi === i ? ' hi' : ''), type: 'button', title: 'Hear it', onclick: () => A.speech.say(forms[i])},
+      h('span', {class: 'who'}, A.PRON[i]), h('span', {class: 'form', lang: 'it'}, p[0], h('b', null, p[1]))));
+  });
+  return h('div', {class: 'conj'},
+    h('div', {class: 'conj-h'}, h('span', {class: 'conj-inf', lang: 'it'}, inf), w ? h('span', {class: 'conj-en'}, w.en) : null), grid);
+}
+
+function entryCard(w, o) {
+  o = o || {};
+  const main = h('div', {class: 'entry-main'},
+    o.head === false ? null : [h('div', {class: 'hw-row'}, h('span', {class: 'hw sm', lang: 'it'}, w.it), sayBtn(w.it)), h('p', {class: 'label'}, A.posLabel(w))],
+    h('p', {class: 'gloss'}, w.en));
+  const af = w.cls === 'a' ? A.adjForms(w) : null;
+  if (af) main.append(h('p', {class: 'forms', lang: 'it'}, af.forms.join(' · ')),
+    h('p', {class: 'forms-k'}, af.two ? 'one · more than one' : 'masc. · fem. · masc. plural · fem. plural'));
+  if (w.pos === 'ai') main.append(h('p', {class: 'forms-k'}, 'This one never changes its ending.'));
+  const card = h('div', {class: 'entry'}, main);
+  if (w.pic && A.opt('pics')) card.append(h('div', {class: 'plate' + (w.cls === 'num' ? ' digits' : ''), 'aria-hidden': 'true'}, w.pic));
+  if (w.sIt) {
+    const parts = w.sIt.split(/\{[^}]*\}/);
+    card.append(h('div', {class: 'entry-ex'},
+      h('p', {class: 'ex', lang: 'it'}, parts[0], h('mark', null, w.target), parts[1] || '', ' ', sayBtn(w.sentence)),
+      h('p', {class: 'ex-en'}, w.sEn)));
+  }
+  if (w.note) card.append(h('p', {class: 'tip'}, w.note));
+  if (w.cls === 'v' && w.it !== 'piovere') {
+    const holder = h('div', {class: 'entry-conj'});
+    const btn = h('button', {class: 'linkish', type: 'button', onclick: () => { holder.replaceChildren(conjTable(w.it)); btn.remove(); }}, 'Show all six forms');
+    card.append(btn, holder);
+  }
+  return card;
+}
+
+function statusOf(w) {
+  const lv = A.level(w.id);
+  if (!lv) return {k: 'new', t: 'new'};
+  if (A.isDue(w.id, Date.now())) return {k: 'due', t: 'due'};
+  return lv >= 5 ? {k: 'known', t: 'known'} : {k: 'learning', t: 'learning'};
+}
+function wordRow(w, rerender) {
+  const st = statusOf(w), more = h('div', {class: 'wmore', hidden: true});
+  const btn = h('button', {class: 'wbtn', type: 'button', 'aria-expanded': 'false', onclick: () => {
+    const open = more.hidden; more.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+    if (open && !more.firstChild) {
+      const acts = h('div', {class: 'row'});
+      if (A.level(w.id) < 5) acts.append(h('button', {class: 'btn quiet', type: 'button', onclick: () => { A.know(w.id); rerender(); }}, 'I know this one'));
+      if (A.level(w.id) > 0) acts.append(h('button', {class: 'btn quiet', type: 'button', onclick: () => { A.forget(w.id); rerender(); }}, 'Start it over'));
+      more.append(entryCard(w), acts);
+    }
+  }}, h('span', {class: 'w-it', lang: 'it'}, w.it), h('span', {class: 'w-en'}, w.en), h('span', {class: 'st st-' + st.k}, st.t));
+  return h('li', {class: 'wrow'}, h('div', {class: 'wline'}, btn, sayBtn(w.it)), more);
+}
+
+/* ---------- today ---------- */
+function nextUnit() { return A.UNITS.find(u => A.counts(u.words).fresh > 0) || null; }
+function nextDueText() {
+  const now = Date.now(); let soon = Infinity; const items = A.S().items;
+  for (const k in items) if (items[k].b > 0 && items[k].d > now && items[k].d < soon) soon = items[k].d;
+  if (soon === Infinity) return '';
+  const hrs = (soon - now) / A.HOUR;
+  if (hrs < 1) return 'in less than an hour';
+  if (hrs < 20) return 'in about ' + plural(Math.round(hrs), 'hour');
+  const days = Math.round(hrs / 24);
+  return days <= 1 ? 'tomorrow' : 'in ' + days + ' days';
+}
+function viewToday() {
+  const c = A.counts(A.ALL), now = new Date(), hr = now.getHours(), nu = nextUnit();
+  let dateIt = '';
+  try { dateIt = new Intl.DateTimeFormat('it-IT', {weekday: 'long', day: 'numeric', month: 'long'}).format(now); } catch (e) { /* no Intl */ }
+  const greet = hr < 13 ? 'Buongiorno' : hr < 18 ? 'Buon pomeriggio' : 'Buonasera';
+  const out = [];
+  out.push(h('p', {class: 'eyebrow', lang: 'it'}, dateIt, dateIt ? sayBtn(dateIt) : null), h('h1', {lang: 'it'}, greet + '.'));
+  let lede;
+  if (!c.met) lede = 'Start with a handful of words. Each one comes back for review just before you would forget it, and waits longer every time you get it right.';
+  else if (c.due) lede = plural(c.due, 'word is', 'words are') + ' ready for review. You have met ' + c.met + ' of ' + c.total + ' so far.';
+  else lede = 'Nothing is due right now' + (nextDueText() ? '. The next review is ' + nextDueText() : '') + '. You have met ' + c.met + ' of ' + c.total + ' words.';
+  out.push(h('p', {class: 'lede'}, lede));
+  const acts = h('div', {class: 'stack'});
+  if (c.due) {
+    const n = Math.min(c.due, A.opt('revPer'));
+    acts.append(h('button', {class: 'btn primary wide', type: 'button', onclick: () => startReview(A.ALL)},
+      h('span', null, 'Review ' + plural(n, 'word')), h('small', null, c.due > n ? 'the ' + n + ' most overdue of ' + c.due : 'due today')));
+  }
+  if (nu) {
+    const k = Math.min(A.counts(nu.words).fresh, A.opt('newPer'));
+    acts.append(h('button', {class: 'btn wide ' + (c.due ? 'second' : 'primary'), type: 'button', onclick: () => startLearn(nu)},
+      h('span', null, 'Learn ' + plural(k, 'new word')), h('small', null, 'Unit ' + nu.n + ' · ' + nu.en)));
+  }
+  out.push(acts);
+  out.push(h('div', {class: 'trio'},
+    h('a', {class: 'door', href: '#verbs'}, h('b', null, 'Verbs'), h('span', null, 'Present-tense patterns and drills')),
+    h('a', {class: 'door', href: '#grammar'}, h('b', null, 'Grammar'), h('span', null, 'Seven short explanations, each with practice')),
+    h('a', {class: 'door', href: '#words'}, h('b', null, 'All words'), h('span', null, A.ALL.length + ' words in ' + A.UNITS.length + ' units'))));
+  if (!c.met) {
+    out.push(h('section', {class: 'note'},
+      h('h2', null, 'How this works'),
+      h('p', null, 'You meet a few words at a time: hear each one, see its meaning with a picture, and read it in a sentence. Then you practise them in several ways.'),
+      h('p', null, 'Words you find hard come back sooner. Words you know drift further apart. There are no points, streaks or timers, and nothing is lost if you skip a day.'),
+      h('p', null, 'Coming from another course? Open a unit and choose "Sort the new words" to set aside what you already know, or paste a word list under Progress.'),
+      A.speech.usable() ? h('p', null, 'No sound on an iPhone or iPad? Turn the volume up and set the ring/silent switch to ring.') : null));
+  }
+  return out;
+}
+
+/* ---------- words ---------- */
+function unitLine(u) {
+  const c = A.counts(u.words), pct = Math.round(100 * c.met / c.total);
+  return h('li', null, h('a', {class: 'idx', href: '#unit-' + u.id},
+    h('span', {class: 'idx-n'}, u.n),
+    h('span', {class: 'idx-t'}, h('b', null, u.en), h('span', {class: 'idx-it', lang: 'it'}, u.it)),
+    h('span', {class: 'idx-c'}, c.met + ' / ' + c.total, c.due ? h('span', {class: 'st st-due'}, c.due + ' due') : null),
+    h('span', {class: 'idx-bar', 'aria-hidden': 'true'}, h('span', {style: 'width:' + pct + '%'}))));
+}
+function viewWords() {
+  const list = h('ol', {class: 'indice'}, A.UNITS.map(unitLine));
+  const results = h('ul', {class: 'wlist', hidden: true});
+  const input = h('input', {id: 'word-search', type: 'search', placeholder: 'Search in Italian or English', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+    oninput: () => {
+      const q = A.clean(input.value).normalize('NFD').replace(/[̀-ͯ]/g, '');
+      if (q.length < 2) { results.hidden = true; list.hidden = false; return; }
+      const hit = A.ALL.filter(w => (A.clean(w.it) + ' ' + w.en.toLowerCase()).normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q)).slice(0, 40);
+      results.replaceChildren(...(hit.length ? hit.map(w => wordRow(w, () => input.dispatchEvent(new Event('input')))) : [h('li', {class: 'empty'}, 'No word matches that.')]));
+      results.hidden = false; list.hidden = true;
+    }});
+  return [h('h1', null, 'Words'),
+    h('p', {class: 'lede'}, A.ALL.length + ' words in ' + A.UNITS.length + ' units. Take them in order, or start wherever you like.'),
+    h('label', {class: 'field', for: 'word-search'}, h('span', {class: 'sr'}, 'Search the words'), input), results, list];
+}
+function viewUnit(u) {
+  const c = A.counts(u.words), out = [];
+  out.push(h('a', {class: 'back', href: '#words'}, '← All units'),
+    h('p', {class: 'eyebrow'}, 'Unit ' + u.n), h('h1', null, u.en), h('p', {class: 'sub-it', lang: 'it'}, u.it, ' ', sayBtn(u.it)),
+    h('p', {class: 'lede'}, c.met + ' of ' + c.total + ' met' + (c.due ? ', ' + c.due + ' due for review' : '') + '.'));
+  const acts = h('div', {class: 'stack'});
+  if (c.fresh) acts.append(h('button', {class: 'btn primary wide', type: 'button', onclick: () => startLearn(u)},
+    h('span', null, 'Learn ' + plural(Math.min(c.fresh, A.opt('newPer')), 'new word')), h('small', null, c.fresh + ' still new in this unit')));
+  if (c.fresh > 1) acts.append(h('button', {class: 'btn second wide', type: 'button', onclick: () => startSort(u)},
+    h('span', null, 'Sort the new words'), h('small', null, 'tap through them and set aside the ones you already know')));
+  if (c.due) acts.append(h('button', {class: 'btn second wide', type: 'button', onclick: () => startReview(u.words)}, h('span', null, 'Review ' + plural(c.due, 'due word'))));
+  if (c.met) acts.append(h('button', {class: 'btn second wide', type: 'button', onclick: () => startPractice(u.words.filter(w => A.level(w.id) > 0), u.en)},
+    h('span', null, 'Extra practice'), h('small', null, 'does not change the review schedule')));
+  out.push(acts);
+  if (c.fresh) {
+    const box = h('div', {class: 'inline-confirm'});
+    const ask = h('button', {class: 'linkish', type: 'button', onclick: () => {
+      box.replaceChildren(h('span', null, 'Mark all ' + c.fresh + ' new words here as known? '),
+        h('button', {class: 'btn quiet', type: 'button', onclick: () => { u.words.forEach(w => { if (!A.level(w.id)) A.knowSpread(w.id, 5, 20, 45); }); route(); }}, 'Yes, mark them'),
+        h('button', {class: 'btn quiet', type: 'button', onclick: () => box.replaceChildren(ask)}, 'Cancel'));
+    }}, 'I already know this unit');
+    box.append(ask); out.push(box);
+  }
+  out.push(h('ul', {class: 'wlist'}, u.words.map(w => wordRow(w, route))));
+  return out;
+}
+
+/* ---------- verbs and grammar ---------- */
+function verbStats(group) {
+  let c = 0, w = 0; const v = A.S().verbs;
+  A.VERB_GROUPS[group].forEach(inf => { for (let i = 0; i < 6; i++) { const r = v[inf + '|' + i]; if (r) { c += r.c; w += r.w; } } });
+  return c + w ? Math.round(100 * c / (c + w)) + '% right of ' + (c + w) : '';
+}
+function lessonLine(l, i, base, score) {
+  return h('li', null, h('a', {class: 'idx', href: '#' + base + l.id},
+    h('span', {class: 'idx-n'}, i + 1),
+    h('span', {class: 'idx-t'}, h('b', null, l.title), h('span', {class: 'idx-it', lang: 'it'}, l.it), h('span', {class: 'idx-s'}, l.summary)),
+    h('span', {class: 'idx-c'}, score || '')));
+}
+function gramScore(l) { const g = A.S().gram[l.id]; return g ? 'best ' + g.best + ' / ' + g.total : ''; }
+function viewVerbs() {
+  const sel = h('select', {id: 'verb-pick', onchange: () => { holder.replaceChildren(sel.value ? conjTable(sel.value) : ''); }},
+    h('option', {value: ''}, 'Choose a verb…'),
+    A.VERBS.filter(w => w.it !== 'piovere').slice().sort((a, b) => a.it.localeCompare(b.it, 'it')).map(w => h('option', {value: w.it}, w.it + ' · ' + w.en)));
+  const holder = h('div', null);
+  return [h('h1', null, 'Verbs'),
+    h('p', {class: 'lede'}, 'The present tense, pattern first. Read a lesson, then drill it. Forms you miss come up more often.'),
+    h('ol', {class: 'indice'}, A.LESS.verbs.map((l, i) => lessonLine(l, i, 'verbo-', l.drill ? verbStats(l.drill) : gramScore(l)))),
+    h('div', {class: 'stack'}, h('button', {class: 'btn primary wide', type: 'button', onclick: () => startDrill('all', 'Mixed verb drill')},
+      h('span', null, 'Mixed drill'), h('small', null, '12 forms from every group'))),
+    h('h2', null, 'Look up a verb'),
+    h('label', {class: 'field', for: 'verb-pick'}, h('span', {class: 'sr'}, 'Verb'), sel), holder];
+}
+function viewGrammar() {
+  return [h('h1', null, 'Grammar'),
+    h('p', {class: 'lede'}, 'Short explanations of the rules that the word exercises keep running into. Each ends with practice questions that tell you why.'),
+    h('ol', {class: 'indice'}, A.LESS.grammar.map((l, i) => lessonLine(l, i, 'regola-', gramScore(l))))];
+}
+function viewLesson(l, kind) {
+  const body = h('div', {class: 'lesson', html: l.html});
+  body.querySelectorAll('[data-conj]').forEach(d => d.replaceWith(conjTable(d.getAttribute('data-conj'))));
+  body.querySelectorAll('b, i').forEach(n => { n.childNodes.forEach(t => { if (t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/-(?=[a-zà-ù])/gi, '\u2011').replace(/([a-zà-ù])-/gi, '$1\u2011'); }); });
+  body.querySelectorAll('i').forEach(i => {
+    i.setAttribute('lang', 'it');
+    if (!A.speech.usable()) return;
+    i.setAttribute('role', 'button'); i.setAttribute('tabindex', '0'); i.title = 'Hear it';
+    const go = () => A.speech.say(i.textContent.replace(/→/g, ',').replace(/[-\u2011]/g, ''));
+    i.addEventListener('click', go); i.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+  });
+  const acts = h('div', {class: 'stack'});
+  if (l.drill) acts.append(h('button', {class: 'btn primary wide', type: 'button', onclick: () => startDrill(l.drill, l.title)},
+    h('span', null, 'Practise these verbs'), h('small', null, verbStats(l.drill) || '12 forms')));
+  if (l.questions) acts.append(h('button', {class: 'btn primary wide', type: 'button', onclick: () => startGrammar(l)},
+    h('span', null, 'Practise'), h('small', null, gramScore(l) || plural(l.questions.length, 'question'))));
+  return [h('a', {class: 'back', href: kind === 'verb' ? '#verbs' : '#grammar'}, kind === 'verb' ? '← Verbs' : '← Grammar'),
+    h('p', {class: 'eyebrow', lang: 'it'}, l.it), h('h1', null, l.title),
+    A.speech.usable() ? h('p', {class: 'hint'}, 'Tap any Italian example to hear it.') : null, body, acts];
+}
+
+/* ---------- bringing in words learned elsewhere ---------- */
+let flash = '';
+function importSection() {
+  const area = h('textarea', {id: 'import-text', rows: '4', spellcheck: 'false', autocapitalize: 'off', placeholder: 'Paste Italian words, or any text that contains them'});
+  const result = h('div', {class: 'import-result', role: 'status'});
+  if (flash) { result.append(h('p', {class: 'fb good'}, flash)); flash = ''; }
+  const file = h('input', {id: 'import-file', type: 'file', accept: '.txt,.csv,.tsv,.json,text/plain,text/csv,application/json', onchange: () => {
+    const f = file.files && file.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { area.value = String(r.result || ''); scan(); };
+    r.onerror = () => result.replaceChildren(h('p', null, 'That file could not be read. Open it and paste its contents instead.'));
+    r.readAsText(f);
+  }});
+  function scan() {
+    if (!area.value.trim()) { result.replaceChildren(h('p', null, 'Paste a list first, or choose a file.')); return; }
+    const hits = A.findKnown(area.value), fresh = hits.filter(w => !A.level(w.id));
+    if (!hits.length) { result.replaceChildren(h('p', null, 'None of the ' + A.ALL.length + ' words here appear in that text. Check that it contains the Italian words themselves, with their accents.')); return; }
+    if (!fresh.length) { result.replaceChildren(h('p', null, plural(hits.length, 'word') + ' from that text ' + (hits.length === 1 ? 'is' : 'are') + ' in this tool, and you have already met ' + (hits.length === 1 ? 'it' : 'all of them') + '.')); return; }
+    const boxes = [], list = h('div', {class: 'checklist'});
+    const go = h('button', {class: 'btn primary', type: 'button', onclick: () => {
+      const picked = boxes.filter(p => p[0].checked).map(p => p[1]); if (!picked.length) return;
+      picked.forEach(w => A.knowSpread(w.id, 4, 3, 24));
+      flash = 'Marked ' + plural(picked.length, 'word') + ' as known. They will come up for a short check over the next three weeks, a few each day. Any that have slipped go back into learning.';
+      route(); const el = document.getElementById('import-text'); if (el) try { el.scrollIntoView({block: 'center'}); } catch (e) { /* older browsers */ }
+    }});
+    const count = () => { const n = boxes.filter(p => p[0].checked).length; go.textContent = n ? 'Mark ' + plural(n, 'word') + ' as known' : 'Nothing ticked'; go.disabled = !n; };
+    A.UNITS.forEach(u => {
+      const ws = fresh.filter(w => w.unit === u); if (!ws.length) return;
+      list.append(h('p', {class: 'check-h'}, u.en));
+      ws.forEach(w => {
+        const id = 'imp-' + w.id.replace(/[^a-z0-9]/g, '-'), cb = h('input', {type: 'checkbox', id: id, checked: true, onchange: count});
+        boxes.push([cb, w]);
+        list.append(h('label', {class: 'tick', for: id}, cb, h('span', null, h('b', {lang: 'it'}, w.it), w.en)));
+      });
+    });
+    count();
+    result.replaceChildren(
+      h('p', null, hits.length + ' of the ' + A.ALL.length + ' words here appear in your text, and ' + fresh.length + (fresh.length === 1 ? ' is' : ' are') + ' still new in this tool. Untick any you do not really know.'),
+      list, h('div', {class: 'row'}, go, h('button', {class: 'btn quiet', type: 'button', onclick: () => { boxes.forEach(p => { p[0].checked = false; }); count(); }}, 'Untick all')));
+  }
+  return h('section', {class: 'import'},
+    h('h2', null, 'Words you already know'),
+    h('p', null, 'Coming from another course? Paste a list of the Italian words you have learned there, or any text that contains them. Translations and other clutter can stay in. The words that match this tool can then be marked as known in one go.'),
+    h('label', {class: 'field', for: 'import-text'}, h('span', {class: 'sr'}, 'Your word list'), area),
+    h('div', {class: 'row'}, h('button', {class: 'btn second', type: 'button', onclick: scan}, 'Find matching words'),
+      h('label', {class: 'filepick', for: 'import-file'}, h('span', null, 'or choose a file: '), file)),
+    result);
+}
+
+/* ---------- progress and options ---------- */
+function viewProgress() {
+  const c = A.counts(A.ALL), now = Date.now(), items = A.S().items, out = [];
+  let tom = 0, week = 0;
+  for (const k in items) { const r = items[k]; if (r.b > 0 && r.d > now) { if (r.d <= now + A.DAY) tom++; if (r.d <= now + 7 * A.DAY) week++; } }
+  out.push(h('h1', null, 'Progress'),
+    h('div', {class: 'stats'},
+      h('div', null, h('b', null, c.met), h('span', null, 'words met')),
+      h('div', null, h('b', null, c.strong), h('span', null, 'known well')),
+      h('div', null, h('b', null, c.due), h('span', null, 'due now')),
+      h('div', null, h('b', null, c.fresh), h('span', null, 'still new'))),
+    h('p', {class: 'lede'}, c.met ? 'Coming up: ' + tom + ' more due by this time tomorrow, ' + week + ' within a week.' : 'Nothing here yet. It fills in as you learn.'));
+  const hard = A.ALL.filter(w => A.level(w.id) > 0 && (items[w.id].l || 0) > 0).sort((a, b) => items[b.id].l - items[a.id].l).slice(0, 10);
+  if (hard.length) out.push(h('h2', null, 'Words that keep slipping'),
+    h('ul', {class: 'wlist'}, hard.map(w => wordRow(w, route))),
+    h('div', {class: 'stack'}, h('button', {class: 'btn second wide', type: 'button', onclick: () => startPractice(hard, 'Words that keep slipping')}, h('span', null, 'Practise these'))));
+  out.push(h('h2', null, 'By unit'), h('ol', {class: 'indice'}, A.UNITS.map(unitLine)));
+
+  out.push(importSection());
+
+  /* options */
+  const sp = A.speech, voiceBox = h('div', {class: 'pref'});
+  const eng = sp.engine();
+  if (sp.claude && sp.state !== 'none') {
+    const es = h('select', {id: 'opt-engine', onchange: () => { A.setOpt('engine', es.value); route(); }},
+      h('option', {value: 'device', selected: eng === 'device'}, 'This device'), h('option', {value: 'claude', selected: eng === 'claude'}, "Claude's voice"));
+    voiceBox.append(h('label', {for: 'opt-engine'}, 'Voice from'), es);
+  }
+  if (eng === 'claude') {
+    voiceBox.append(h('p', {class: 'hint'}, (sp.state === 'none' ? 'This device has no Italian voice, so the page uses Claude\'s voice. ' : '') +
+      'Claude\'s voice plays when you tap a speaker button, never by itself. The first time, you may be asked to turn sound on.'),
+      h('button', {class: 'btn quiet', type: 'button', onclick: () => sp.say('Buongiorno! Come stai?')}, 'Test the voice'));
+  } else if (sp.state === 'none') {
+    voiceBox.append(h('p', null, sp.synth ? 'This device has no Italian voice, so the listening parts are switched off. On a Windows laptop, opening this page in Edge or Chrome usually provides one.' :
+      'This browser cannot read text aloud, so the listening parts are switched off.'));
+  } else {
+    const vs = h('select', {id: 'opt-voice', onchange: () => A.setOpt('voice', vs.value)}, h('option', {value: ''}, 'Best available'),
+      sp.voices.map(v => h('option', {value: v.voiceURI, selected: A.opt('voice') === v.voiceURI}, v.name)));
+    const rs = h('select', {id: 'opt-rate', onchange: () => A.setOpt('rate', Number(rs.value))},
+      [[0.75, 'Slower'], [0.9, 'Normal'], [1.05, 'Faster']].map(p => h('option', {value: p[0], selected: A.opt('rate') === p[0]}, p[1])));
+    voiceBox.append(h('label', {for: 'opt-voice'}, 'Italian voice'), vs, h('label', {for: 'opt-rate'}, 'Speed'), rs,
+      h('button', {class: 'btn quiet', type: 'button', onclick: () => sp.say('Buongiorno! Come stai?')}, 'Test the voice'),
+      h('p', {class: 'hint'}, 'No sound on an iPhone or iPad? Turn the volume up and set the ring/silent switch to ring.' +
+        (sp.claude ? ' If this screen still stays silent, choose Claude\'s voice above.' : ' If this screen still stays silent, open the page in Safari.')));
+  }
+  const tick = (key, text) => { const id = 'opt-' + key, cb = h('input', {type: 'checkbox', id: id, checked: A.opt(key), onchange: () => A.setOpt(key, cb.checked)}); return h('label', {class: 'tick', for: id}, cb, h('span', null, text)); };
+  const pick = (key, label, vals) => { const id = 'opt-' + key, s = h('select', {id: id, onchange: () => A.setOpt(key, Number(s.value))}, vals.map(v => h('option', {value: v, selected: A.opt(key) === v}, v))); return [h('label', {for: id}, label), s]; };
+  out.push(h('h2', null, 'Options'),
+    h('div', {class: 'prefs'},
+      h('div', {class: 'pref'}, tick('pics', 'Show a picture with the meaning'), tick('autoplay', 'Say Italian words aloud as they appear'), tick('typing', 'Include questions where I type the answer')),
+      h('div', {class: 'pref'}, pick('newPer', 'New words in one sitting', [4, 6, 8, 10]), pick('revPer', 'Most reviews in one sitting', [10, 20, 30, 50])),
+      voiceBox));
+
+  /* where progress lives */
+  const acct = A.sync.state === 'account';
+  const codeArea = h('textarea', {id: 'backup', rows: '3', spellcheck: 'false', placeholder: 'Paste a backup code here to restore it'});
+  const msg = h('p', {class: 'hint', role: 'status'});
+  out.push(h('h2', null, 'Where your progress is kept'),
+    h('p', null, acct ? 'In your Claude account. It follows you between the phone, the tablet and the laptop whenever you open this page signed in.' :
+      (A.storageOK() ? 'In this browser, on this device. To carry it to another device, or to keep a safe copy, use a backup code.' :
+        'This browser is not letting the page save anything, so progress lasts only until you close it. Copy a backup code before you leave.')),
+    h('div', {class: 'row'},
+      h('button', {class: 'btn quiet', type: 'button', onclick: () => {
+        const code = A.exportCode(); codeArea.value = code; codeArea.select();
+        const done = ok => { msg.textContent = ok ? 'Backup code copied. Keep it somewhere safe, such as a note to yourself.' : 'The code is in the box below. Select it and copy it.'; };
+        try { navigator.clipboard.writeText(code).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+      }}, 'Copy a backup code'),
+      h('button', {class: 'btn quiet', type: 'button', onclick: () => {
+        if (!codeArea.value.trim()) { msg.textContent = 'Paste a backup code into the box first.'; return; }
+        const err = A.importCode(codeArea.value); if (err) { msg.textContent = err; return; }
+        route(); }}, 'Restore from the box')),
+    h('label', {class: 'field', for: 'backup'}, h('span', {class: 'sr'}, 'Backup code'), codeArea), msg);
+  const rbox = h('div', {class: 'inline-confirm'});
+  const rask = h('button', {class: 'linkish danger', type: 'button', onclick: () => {
+    rbox.replaceChildren(h('span', null, 'Erase all progress on every device? This cannot be undone. '),
+      h('button', {class: 'btn quiet danger', type: 'button', onclick: () => { A.resetAll(); route(); }}, 'Erase everything'),
+      h('button', {class: 'btn quiet', type: 'button', onclick: () => rbox.replaceChildren(rask)}, 'Cancel'));
+  }}, 'Erase all progress and start again');
+  rbox.append(rask); out.push(rbox);
+  return out;
+}
+
+/* ---------- study runner ---------- */
+function run(spec) {
+  session = {title: spec.title, steps: spec.steps, i: 0, right: 0, wrong: 0, missed: [], done: spec.done, kind: spec.kind, unit: spec.unit, total: spec.steps.filter(s => s.t === 'q').length};
+  if (!session.steps.length) { session = null; return; }
+  document.body.classList.add('in-session'); renderSession(); window.scrollTo(0, 0);
+}
+function endSession() { session = null; document.body.classList.remove('in-session'); route(); window.scrollTo(0, 0); }
+function next() {
+  session.i++;
+  if (session.i >= session.steps.length) return renderSummary();
+  renderSession(); window.scrollTo(0, 0);
+}
+function renderSession() {
+  const s = session, step = s.steps[s.i];
+  const top = h('div', {class: 'sess-top'},
+    h('button', {class: 'linkish', type: 'button', onclick: endSession}, '← End'),
+    h('span', {class: 'sess-title'}, s.title), h('span', {class: 'count'}, (s.i + 1) + ' of ' + s.steps.length));
+  const bar = h('div', {class: 'bar', 'aria-hidden': 'true'}, h('span', {style: 'width:' + Math.round(100 * s.i / s.steps.length) + '%'}));
+  app.replaceChildren(top, bar, step.t === 'intro' ? renderIntro(step) : step.t === 'sort' ? renderSort(step) : renderQ(step));
+}
+function renderIntro(step) {
+  const w = step.w, card = h('section', {class: 'card'});
+  const rest = h('div', {class: 'intro-rest'});
+  const show = h('button', {class: 'btn primary wide', type: 'button', onclick: () => {
+    rest.replaceChildren(entryCard(w, {head: false}), h('div', {class: 'stack'},
+      h('button', {class: 'btn primary wide', type: 'button', onclick: () => { A.learn(w.id); next(); }}, h('span', null, 'Learn this word')),
+      h('button', {class: 'btn second wide', type: 'button', onclick: () => {
+        A.know(w.id); session.steps = session.steps.filter((x, k) => k <= session.i || x.w !== w); session.total = session.steps.filter(x => x.t === 'q').length; next();
+      }}, h('span', null, 'I already know this'))));
+    rest.querySelector('.btn').focus({preventScroll: true});
+  }}, h('span', null, 'Show the meaning'));
+  rest.append(show);
+  card.append(h('p', {class: 'instr'}, 'New word'),
+    h('div', {class: 'hw-row'}, h('span', {class: 'hw', lang: 'it'}, w.it), sayBtn(w.it), slowBtn(w.it)),
+    h('p', {class: 'label'}, A.posLabel(w)), rest);
+  if (A.opt('autoplay')) A.speech.say(w.it, false, true);
+  return card;
+}
+function renderSort(step) {
+  const w = step.w, card = h('section', {class: 'card'}), rest = h('div', {class: 'intro-rest'});
+  const decide = knew => { if (knew) { A.knowSpread(w.id, 5, 20, 45); session.right++; } else session.wrong++; next(); };
+  rest.append(h('button', {class: 'btn primary wide', type: 'button', onclick: () => {
+    rest.replaceChildren(entryCard(w, {head: false}), h('div', {class: 'stack'},
+      h('button', {class: 'btn primary wide', type: 'button', onclick: () => decide(true)}, h('span', null, 'I knew it')),
+      h('button', {class: 'btn second wide', type: 'button', onclick: () => decide(false)}, h('span', null, 'New to me'))));
+    rest.querySelector('.stack .btn').focus({preventScroll: true});
+  }}, h('span', null, 'Show the meaning')));
+  card.append(h('p', {class: 'instr'}, 'Do you know this one?'),
+    h('div', {class: 'hw-row'}, h('span', {class: 'hw', lang: 'it'}, w.it), sayBtn(w.it), slowBtn(w.it)),
+    h('p', {class: 'label'}, A.posLabel(w)), rest);
+  if (A.opt('autoplay')) A.speech.say(w.it, false, true);
+  return card;
+}
+function renderQ(step) {
+  const q = step.make(), card = h('section', {class: 'card q'});
+  let answered = false;
+  card.append(h('p', {class: 'instr'}, q.instr));
+  if (q.verbPrompt) card.append(h('div', {class: 'vp'}, h('span', {class: 'vp-who', lang: 'it'}, q.verbPrompt.who),
+    h('span', {class: 'hw', lang: 'it'}, q.verbPrompt.inf), h('span', {class: 'gloss'}, q.en)));
+  else if (q.gq) card.append(h('p', {class: 'gq'}, q.gq));
+  else if (q.cloze) {
+    const parts = q.cloze.split(/\{[^}]*\}/);
+    card.append(h('p', {class: 'cloze', lang: 'it'}, parts[0], h('span', {class: 'gap'}, ' '), parts[1] || ''), h('p', {class: 'ex-en'}, q.clozeEn));
+  } else if (q.audioOnly) card.append(h('div', {class: 'listen'}, sayBtn(q.say, true), slowBtn(q.say)));
+  else if (q.it) card.append(h('div', {class: 'hw-row'}, h('span', {class: 'hw', lang: 'it'}, q.it), sayBtn(q.it)));
+  else if (q.en) card.append(h('p', {class: 'en-prompt'}, q.en));
+  if (q.say && (q.audioOnly || A.opt('autoplay'))) A.speech.say(q.say, false, true);
+
+  const zone = h('div', {class: 'zone'}), after = h('div', {class: 'after'});
+  card.append(zone, after);
+
+  function finish(res, chosen) {
+    if (answered) return; answered = true;
+    const ok = !!res.ok;
+    if (!step.retry) { if (ok) session.right++; else { session.wrong++; if (q.word && session.missed.indexOf(q.word) < 0) session.missed.push(q.word); } }
+    if (step.onAnswer) step.onAnswer(ok);
+    if (!ok && step.again) session.steps.splice(Math.min(session.steps.length, session.i + 3), 0, step.again());
+    let why = '';
+    if (q.mode === 'mc') why = (ok && !q.always) ? '' : q.why(chosen);
+    else why = ok ? (res.soft || '') : res.why;
+    const fb = h('div', {class: 'fb ' + (ok ? 'good' : 'bad'), role: 'status'},
+      h('p', {class: 'fb-h'}, h('span', {class: 'mark', 'aria-hidden': 'true'}, ok ? '✓' : '✗'), ok ? 'Giusto!' : 'Not quite'),
+      why ? h('p', {class: 'why', html: why}) : null);
+    after.append(fb);
+    if (q.word) after.append(entryCard(q.word, {head: !(q.type === 'mc_it_en')}));
+    else if (q.verb) after.append(conjTable(q.verb, q.person));
+    const go = h('button', {class: 'btn primary wide', type: 'button', onclick: next}, h('span', null, session.i + 1 >= session.steps.length ? 'Finish' : 'Continue'));
+    after.append(go);
+    after.querySelectorAll('.why i').forEach(i => i.setAttribute('lang', 'it'));
+    const speakIt = q.word ? (q.type === 'mc_it_en' || q.type === 'listen_mc' ? '' : (q.cloze ? q.word.sentence : q.mode === 'build' ? q.full : q.word.it)) : (q.verb ? q.answer : '');
+    if (speakIt && A.opt('autoplay')) A.speech.say(speakIt, false, true);
+    go.focus({preventScroll: true});
+    try { go.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } catch (e) { /* older browsers */ }
+  }
+
+  if (q.mode === 'mc') {
+    const list = h('ol', {class: 'opts'});
+    q.options.forEach((o, k) => {
+      const b = h('button', {class: 'optb', type: 'button', onclick: () => {
+        if (answered) return;
+        list.querySelectorAll('.optb').forEach((x, j) => { x.disabled = true; if (q.options[j].ok) x.classList.add('right'); });
+        if (!o.ok) b.classList.add('wrong');
+        finish({ok: !!o.ok}, o);
+      }}, h('span', {class: 'k', 'aria-hidden': 'true'}, k + 1), h('span', {class: 't', lang: q.optLang === 'it' ? 'it' : null}, o.label));
+      list.append(h('li', null, b));
+    });
+    zone.append(list);
+    step.keys = ev => { if (!answered && /^[1-9]$/.test(ev.key)) { const b = list.querySelectorAll('.optb')[Number(ev.key) - 1]; if (b) b.click(); } };
+  } else if (q.mode === 'type') {
+    const input = h('input', {id: 'answer', type: 'text', lang: 'it', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done', 'aria-label': 'Your answer in Italian'});
+    const accents = h('div', {class: 'accents', 'aria-label': 'Accented letters'}, ['à', 'è', 'é', 'ì', 'ò', 'ù'].map(ch =>
+      h('button', {type: 'button', class: 'acc', onclick: () => {
+        const a = input.selectionStart == null ? input.value.length : input.selectionStart, b = input.selectionEnd == null ? a : input.selectionEnd;
+        input.value = input.value.slice(0, a) + ch + input.value.slice(b); input.focus(); input.setSelectionRange(a + 1, a + 1);
+      }}, ch)));
+    const submit = given => { input.disabled = true; form.querySelectorAll('button').forEach(b => b.disabled = true); const r = q.check(given); input.classList.add(r.ok ? 'right' : 'wrong'); finish(r); };
+    const form = h('form', {class: 'typed', onsubmit: ev => { ev.preventDefault(); if (!answered && input.value.trim()) submit(input.value); }},
+      input, accents, h('div', {class: 'row'},
+        h('button', {class: 'btn primary', type: 'submit'}, 'Check'),
+        h('button', {class: 'btn quiet', type: 'button', onclick: () => { if (!answered) submit(''); }}, 'Show me')));
+    zone.append(form);
+    setTimeout(() => { try { input.focus({preventScroll: true}); } catch (e) { /* ignore */ } }, 30);
+  } else {
+    const line = h('div', {class: 'line', lang: 'it', 'aria-label': 'Your sentence'}), bank = h('div', {class: 'bank', lang: 'it'});
+    const check = h('button', {class: 'btn primary', type: 'button', disabled: true, onclick: () => done(false)}, 'Check');
+    const done = giveUp => {
+      if (answered) return;
+      const seq = giveUp ? [] : Array.from(line.children).map(x => x.textContent);
+      card.querySelectorAll('.tile').forEach(t => t.disabled = true); check.disabled = true;
+      const r = q.check(seq); line.classList.add(r.ok ? 'right' : 'wrong'); finish(r);
+    };
+    A.shuffle(q.solution.slice()).forEach(word => {
+      const t = h('button', {class: 'tile', type: 'button', onclick: () => {
+        if (answered) return;
+        (t.parentNode === bank ? line : bank).append(t); check.disabled = bank.children.length > 0;
+      }}, word);
+      bank.append(t);
+    });
+    zone.append(line, bank, h('div', {class: 'row'}, check, h('button', {class: 'btn quiet', type: 'button', onclick: () => done(true)}, 'Show me')));
+  }
+  return card;
+}
+function renderSummary() {
+  const s = session, out = [];
+  if (s.done) s.done(s);
+  out.push(h('p', {class: 'eyebrow'}, s.title), h('h1', {lang: 'it'}, 'Fatto.'));
+  if (s.kind === 'sort') out.push(h('p', {class: 'lede'}, s.right + ' set aside as known, ' + s.wrong + ' left to learn.' +
+    (s.right ? ' The known ones come back for a check in three to six weeks, spread over different days.' : '')));
+  else if (s.total) out.push(h('p', {class: 'lede'}, s.right + ' of ' + (s.right + s.wrong) + ' right at the first try.' + (s.kind === 'learn' ? ' These words come back for review tomorrow.' :
+    s.kind === 'review' ? ' Everything you got right now waits longer before it returns.' : '')));
+  else out.push(h('p', {class: 'lede'}, 'Nothing new to practise in that set.'));
+  if (s.missed.length) out.push(h('h2', null, 'Worth another look'), h('ul', {class: 'wlist'}, s.missed.map(w => wordRow(w, () => {}))));
+  const c = A.counts(A.ALL), nu = nextUnit(), acts = h('div', {class: 'stack'});
+  session = null; document.body.classList.remove('in-session');
+  if (c.due) acts.append(h('button', {class: 'btn second wide', type: 'button', onclick: () => startReview(A.ALL)}, h('span', null, 'Review ' + plural(Math.min(c.due, A.opt('revPer')), 'word'))));
+  if (s.kind === 'sort' && s.unit && A.counts(s.unit.words).fresh) acts.append(h('button', {class: 'btn second wide', type: 'button', onclick: () => startLearn(s.unit)},
+    h('span', null, 'Learn ' + plural(Math.min(A.counts(s.unit.words).fresh, A.opt('newPer')), 'new word')), h('small', null, 'Unit ' + s.unit.n + ' · ' + s.unit.en)));
+  if (nu && s.kind === 'learn') acts.append(h('button', {class: 'btn second wide', type: 'button', onclick: () => startLearn(nu)}, h('span', null, 'Learn more new words'), h('small', null, 'Unit ' + nu.n + ' · ' + nu.en)));
+  acts.append(h('button', {class: 'btn primary wide', type: 'button', onclick: () => { if (location.hash && location.hash !== '#today') location.hash = '#today'; else route(); window.scrollTo(0, 0); }}, h('span', null, 'Done for now')));
+  app.replaceChildren(...out, acts); window.scrollTo(0, 0);
+}
+
+function wordStep(w, type, ctx) {
+  const step = {t: 'q', w: w, retry: !!ctx.retry, make: () => A.makeQ(w, type)};
+  step.onAnswer = ok => {
+    if (ctx.retry || ctx.practice) return;
+    if (ctx.review) { if (ok) A.gradeRight(w.id); else A.gradeWrong(w.id); }
+    else if (ctx.learn && !ok) A.slip(w.id);
+  };
+  step.again = () => wordStep(w, A.easier(w), {retry: true});
+  return step;
+}
+function startLearn(unit) {
+  const words = unit.words.filter(w => !A.level(w.id)).slice(0, A.opt('newPer')), steps = [];
+  for (let i = 0; i < words.length; i += 3) {
+    const grp = words.slice(i, i + 3);
+    grp.forEach(w => steps.push({t: 'intro', w: w}));
+    A.shuffle(grp.slice()).forEach(w => steps.push(wordStep(w, 'mc_it_en', {learn: true})));
+  }
+  A.shuffle(words.slice()).forEach(w => steps.push(wordStep(w, 'mc_en_it', {learn: true})));
+  A.shuffle(words.slice()).forEach(w => steps.push(wordStep(w, A.chooseType(w, 3), {learn: true})));
+  run({title: 'New words · ' + unit.en, kind: 'learn', steps: steps});
+}
+function startSort(unit) {
+  const words = unit.words.filter(w => !A.level(w.id));
+  run({title: 'Sorting · ' + unit.en, kind: 'sort', unit: unit, steps: words.map(w => ({t: 'sort', w: w}))});
+}
+function startReview(words) {
+  const due = A.dueWords(words).slice(0, A.opt('revPer'));
+  run({title: 'Review', kind: 'review', steps: A.shuffle(due).map(w => wordStep(w, A.chooseType(w, A.level(w.id)), {review: true}))});
+}
+function startPractice(words, title) {
+  const set = A.shuffle(words.slice()).slice(0, 20);
+  run({title: 'Practice · ' + title, kind: 'practice', steps: set.map(w => wordStep(w, A.chooseType(w, 1 + Math.floor(Math.random() * 4)), {practice: true}))});
+}
+function startDrill(group, title) {
+  const typed = A.opt('typing');
+  const mk = (p, retry) => { const st = {t: 'q', retry: retry, make: () => A.verbQ(p.inf, p.i, typed && !retry)}; st.onAnswer = ok => { if (!retry) A.verbMark(p.inf, p.i, ok); }; st.again = () => mk(p, true); return st; };
+  run({title: title, kind: 'drill', steps: A.drillItems(group, 12).map(p => mk(p, false))});
+}
+function startGrammar(l) {
+  const qs = A.shuffle(l.questions.slice()).slice(0, 10);
+  run({title: l.title, kind: 'grammar', steps: qs.map(item => ({t: 'q', make: () => A.grammarQ(item)})),
+    done: s => A.gramMark(l.id, s.right, s.right + s.wrong)});
+}
+
+/* ---------- routing ---------- */
+function route() {
+  if (session) { renderSession(); return; }
+  const name = (location.hash || '#today').slice(1);
+  let view, tab = 'today';
+  if (name === 'words') { view = viewWords(); tab = 'words'; }
+  else if (name.indexOf('unit-') === 0 && A.UNIT_BY_ID[name.slice(5)]) { view = viewUnit(A.UNIT_BY_ID[name.slice(5)]); tab = 'words'; }
+  else if (name === 'verbs') { view = viewVerbs(); tab = 'verbs'; }
+  else if (name.indexOf('verbo-') === 0 && A.LESS.verbs.find(l => l.id === name.slice(6))) { view = viewLesson(A.LESS.verbs.find(l => l.id === name.slice(6)), 'verb'); tab = 'verbs'; }
+  else if (name === 'grammar') { view = viewGrammar(); tab = 'grammar'; }
+  else if (name.indexOf('regola-') === 0 && A.LESS.grammar.find(l => l.id === name.slice(7))) { view = viewLesson(A.LESS.grammar.find(l => l.id === name.slice(7)), 'grammar'); tab = 'grammar'; }
+  else if (name === 'progress') { view = viewProgress(); tab = 'progress'; }
+  else view = viewToday();
+  app.replaceChildren(...view.filter(Boolean));
+  tabs.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+window.addEventListener('hashchange', () => { if (session) { session = null; document.body.classList.remove('in-session'); } route(); window.scrollTo(0, 0); });
+document.addEventListener('keydown', ev => {
+  if (!session || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const step = session.steps[session.i];
+  if (step && step.keys && !(ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))) step.keys(ev);
+});
+A.speech.onChange = () => { if (!session) route(); };
+let toastTimer = null;
+A.speech.onNotice = kind => {
+  const text = kind === 'rate' ? "Claude's voice needs a short pause. Try again in a moment." :
+    kind === 'off' ? 'Reading aloud is switched off for this page. You can turn it back on in the page\'s Permissions menu.' :
+    kind === 'fail' ? 'The voice did not play that time. Try once more.' :
+    'Heard nothing? On an iPhone or iPad, turn the volume up and set the ring/silent switch to ring. ' +
+      (A.speech.claude ? "If it stays silent, choose Claude's voice under Progress, Options." : 'If it stays silent on this screen, open the page in Safari.');
+  let t = document.getElementById('toast');
+  if (!t) { t = h('button', {id: 'toast', type: 'button', role: 'status', onclick: () => { t.hidden = true; }}); document.body.append(t); }
+  t.textContent = text; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 12000);
+};
+A.sync.onChange = changed => { if (!session && (changed || location.hash === '#progress')) route(); };
+A.speech.init();
+A.speech.initClaude();
+route();
+A.sync.init();
+})();

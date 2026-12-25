@@ -1,0 +1,165 @@
+## natura|Nature and animals|Natura e animali
+nm|il mare|sea|🌊|In estate andiamo al {mare}.|In summer we go to the seaside.|
+nf|la spiaggia|beach|🏖️|La {spiaggia} è piena di gente.|The beach is full of people.|
+nf|la montagna|mountain|⛰️|Passiamo l'inverno in {montagna}.|We spend the winter in the mountains.|
+nm|il lago|lake||Il {lago} di Como è bellissimo.|Lake Como is very beautiful.|
+nm|il fiume|river||Il {fiume} attraversa la città.|The river runs through the city.|
+nf|l'isola|island|🏝️|La Sicilia è un'{isola}.|Sicily is an island.|
+nm|il bosco|wood; forest|🌲|Camminiamo nel {bosco}.|We're walking in the woods.|
+nm|l'albero|tree|🌳|Il gatto è sull'{albero}.|The cat is up the tree.|
+nm|il fiore|flower|🌻|Compro un {fiore} per mia madre.|I'm buying a flower for my mother.|
+nf|l'erba|grass|🌿|I bambini giocano sull'{erba}.|The children are playing on the grass.|
+nf|la campagna|countryside|🌾|I nonni abitano in {campagna}.|My grandparents live in the countryside.|
+nm|il cielo|sky||Il {cielo} è sereno.|The sky is clear.|
+nf|la luna|moon|🌕|Stasera c'è la {luna} piena.|There's a full moon tonight.|
+nf|la stella|star|⭐|Guardo le {stelle}.|I'm looking at the stars.|
+nm|il fuoco|fire|🔥|Il {fuoco} è acceso.|The fire is lit.|
+nf|la terra|earth; land; ground|🌎|La {terra} qui è buona.|The soil here is good.|
+nm|l'animale|animal|🐾|Qual è il tuo {animale} preferito?|What is your favourite animal?|
+nm|il cane|dog|🐕|Il {cane} dorme sul divano.|The dog is sleeping on the sofa.|
+nm|il gatto|cat|🐈|Il {gatto} beve il latte.|The cat is drinking milk.|
+nm|il cavallo|horse|🐎|Il {cavallo} corre veloce.|The horse runs fast.|
+nf|la mucca|cow|🐄|La {mucca} mangia l'erba.|The cow is eating grass.|
+nm|il maiale|pig; pork|🐖|Non mangio {maiale}.|I don't eat pork.|
+nf|la pecora|sheep|🐑|La {pecora} è bianca.|The sheep is white.|
+nf|la gallina|hen|🐔|La {gallina} fa le uova.|The hen lays eggs.|
+nm|l'uccello|bird|🐦|Un {uccello} canta in giardino.|A bird is singing in the garden.|
+nm|il topo|mouse|🐁|Il gatto guarda il {topo}.|The cat is watching the mouse.|
+nm|il coniglio|rabbit|🐇|Il {coniglio} mangia l'insalata.|The rabbit is eating the lettuce.|
+nm|il leone|lion|🦁|Il {leone} dorme tutto il giorno.|The lion sleeps all day.|
+nm|l'orso|bear|🐻|L'{orso} vive in montagna.|The bear lives in the mountains.|
+nf|la farfalla|butterfly|🦋|Una {farfalla} sul fiore.|A butterfly on the flower.|
+nf|la zanzara|mosquito|🦟|C'è una {zanzara} in camera!|There's a mosquito in the room!|
+
+## lavoro|Work and school|Lavoro e scuola
+nm|il lavoro|work; job|💼|Cerco un nuovo {lavoro}.|I'm looking for a new job.|
+nm|l'ufficio|office||Lavoro in {ufficio} fino alle sei.|I work at the office until six.|
+nf|la scuola|school|🏫|I bambini sono a {scuola}.|The children are at school.|
+nf|l'università|university|🎓|Mia figlia studia all'{università}.|My daughter is at university.|
+nf|la lezione|lesson; class||La {lezione} comincia alle nove.|The lesson starts at nine.|
+nm|l'insegnante|teacher|🧑‍🏫|L'{insegnante} parla lentamente.|The teacher speaks slowly.|The same word for a man or a woman.
+nm|lo studente|student|🧑‍🎓|Lo {studente} fa una domanda.|The student asks a question.|Feminine: la studentessa.
+nm|il libro|book|📘|Leggo un {libro} in italiano.|I'm reading a book in Italian.|
+nm|il quaderno|notebook; exercise book|📓|Scrivo le parole nuove nel {quaderno}.|I write the new words in my notebook.|
+nf|la penna|pen|🖊️|Hai una {penna}?|Do you have a pen?|
+nf|la matita|pencil|✏️|Scrivo con la {matita}.|I write in pencil.|
+nm|il foglio|sheet of paper|📄|Mi dai un {foglio}?|Can you give me a sheet of paper?|
+nf|la domanda|question|❓|Ho una {domanda}.|I have a question.|
+nf|la risposta|answer||La {risposta} è giusta.|The answer is right.|
+nm|l'esame|exam|📝|Domani ho un {esame}.|I have an exam tomorrow.|
+nm|il compito|homework; task||Faccio i {compiti} dopo cena.|I do my homework after dinner.|
+nf|la parola|word||Non conosco questa {parola}.|I don't know this word.|
+nf|la frase|sentence||Scrivo una {frase} in italiano.|I write a sentence in Italian.|
+nf|la lingua|language; tongue||L'italiano è una bella {lingua}.|Italian is a beautiful language.|
+nm|l'italiano|Italian (language)||Studio l'{italiano} da un mese.|I've been studying Italian for a month.|
+nm|l'inglese|English (language)||Parli {inglese}?|Do you speak English?|
+nm|il collega|colleague||Pranzo con un {collega}.|I'm having lunch with a colleague.|Masculine although it ends in -a. For a woman: la collega.
+nm|il capo|boss||Il {capo} è in riunione.|The boss is in a meeting.|
+nf|la riunione|meeting||Ho una {riunione} alle tre.|I have a meeting at three.|
+nm|l'errore|mistake||C'è un {errore} nel conto.|There's a mistake in the bill.|
+nm|l'esempio|example||Mi fai un {esempio}?|Can you give me an example?|
+nf|l'idea|idea|💡|Che bella {idea}!|What a good idea!|
+nm|il problema|problem||Non c'è {problema}.|No problem.|Masculine although it ends in -a. Plural: i problemi.
+
+## spese|Shopping and money|Spese e soldi
+nmp|i soldi|money|💶|Non ho {soldi} con me.|I don't have any money on me.|Always plural.
+nm|l'euro|euro|💶|Costa cinque {euro}.|It costs five euros.|The plural doesn't change: dieci euro.
+nm|il prezzo|price|🏷️|Qual è il {prezzo}?|What is the price?|
+nm|lo sconto|discount||C'è uno {sconto}?|Is there a discount?|
+nf|la carta di credito|credit card|💳|Posso pagare con la {carta di credito}?|Can I pay by credit card?|
+nmp|i contanti|cash|💵|Pago in {contanti}.|I'm paying in cash.|
+nm|il resto|change (money back)||Ecco il {resto}.|Here is your change.|
+nm|lo scontrino|receipt|🧾|Vuole lo {scontrino}?|Would you like the receipt?|
+nm|il portafoglio|wallet|👛|Non trovo il {portafoglio}.|I can't find my wallet.|
+nf|la taglia|size (clothes)||Che {taglia} porta?|What size do you take?|
+nm|il regalo|present; gift|🎁|Cerco un {regalo} per mia moglie.|I'm looking for a present for my wife.|
+nf|la cassa|checkout; till||Si paga alla {cassa}.|You pay at the checkout.|
+nm|il cliente|customer||Il {cliente} ha sempre ragione.|The customer is always right.|
+nm|il chilo|kilo|⚖️|Un {chilo} di pomodori, per favore.|A kilo of tomatoes, please.|
+nf|la metà|half||Ne prendo solo {metà}.|I'll take only half.|
+nm|il pezzo|piece||Un {pezzo} di torta.|A piece of cake.|
+x|gratis|free (no charge)|🆓|L'ingresso è {gratis}.|Entry is free.|
+v|spendere|to spend (money)|💸|{Spendo} troppo in libri.|I spend too much on books.|
+v|costare|to cost||Quanto {costa} questo?|How much does this cost?|
+nm|il sacchetto|bag (for shopping)|🛍️|Vuole un {sacchetto}?|Would you like a bag?|
+
+## giornata|Daily routine and more verbs|La giornata
+v|svegliarsi|to wake up|⏰|Mi {sveglio} alle sei.|I wake up at six.|Reflexive: mi sveglio, ti svegli, si sveglia.
+v|alzarsi|to get up||Mi {alzo} presto.|I get up early.|
+v|lavarsi|to wash (oneself)||Mi {lavo} le mani.|I wash my hands.|
+v|vestirsi|to get dressed||I bambini si {vestono} da soli.|The children get dressed by themselves.|
+v|riposarsi|to rest||La domenica mi {riposo}.|On Sundays I rest.|
+v|divertirsi|to have fun; to enjoy oneself|🥳|Ci {divertiamo} molto insieme.|We have a lot of fun together.|
+v|sentirsi|to feel (well, ill)||Non mi {sento} bene.|I don't feel well.|
+v|incontrare|to meet||{Incontro} un'amica in centro.|I'm meeting a friend in town.|
+v|ricordare|to remember||Non {ricordo} il suo nome.|I don't remember his name.|
+v|dimenticare|to forget||{Dimentico} sempre l'ombrello.|I always forget my umbrella.|
+v|viaggiare|to travel|🧳|{Viaggio} spesso per lavoro.|I often travel for work.|
+v|visitare|to visit (a place)||{Visitiamo} il museo domani.|We're visiting the museum tomorrow.|
+v|prenotare|to book; to reserve||{Prenoto} un tavolo per le otto.|I'm booking a table for eight o'clock.|
+v|cambiare|to change|🔄|{Cambio} treno a Bologna.|I change trains in Bologna.|
+v|guidare|to drive|🚘|Non {guido} di notte.|I don't drive at night.|
+v|nuotare|to swim|🏊|{Nuoto} in piscina il lunedì.|I swim at the pool on Mondays.|
+v|usare|to use||{Uso} il telefono per le foto.|I use my phone for photos.|
+v|provare|to try; to try on||{Provo} questa giacca.|I'm trying on this jacket.|
+v|mandare|to send|📤|Ti {mando} un messaggio.|I'll send you a message.|
+v|lasciare|to leave (something); to let||{Lascio} la valigia in albergo.|I'm leaving my suitcase at the hotel.|
+v|restare|to stay; to remain||{Resto} a casa stasera.|I'm staying in tonight.|
+v|passare|to pass; to spend (time)||{Passiamo} le vacanze al mare.|We spend our holidays at the seaside.|
+
+## tempo-libero|Free time and technology|Tempo libero e tecnologia
+nm|lo sport|sport|🏅|Faccio {sport} tre volte alla settimana.|I do sport three times a week.|
+nm|il calcio|football; soccer|⚽|Gioco a {calcio} il sabato.|I play football on Saturdays.|
+nf|la partita|match; game|🏟️|Stasera guardo la {partita}.|I'm watching the match tonight.|
+nf|la squadra|team||La mia {squadra} vince sempre.|My team always wins.|
+nf|la palla|ball|🏐|Il cane gioca con la {palla}.|The dog plays with the ball.|
+nf|la musica|music|🎵|Ascolto {musica} classica.|I listen to classical music.|
+nf|la canzone|song|🎶|Conosci questa {canzone}?|Do you know this song?|
+nm|il film|film; movie|🎬|Guardiamo un {film} stasera?|Shall we watch a film tonight?|
+nm|il concerto|concert||Andiamo a un {concerto} sabato.|We're going to a concert on Saturday.|
+nf|la chitarra|guitar|🎸|Suono la {chitarra}.|I play the guitar.|
+nm|il pianoforte|piano|🎹|Mia figlia suona il {pianoforte}.|My daughter plays the piano.|
+v|suonare|to play (an instrument); to ring|🎻|{Suono} il pianoforte ogni giorno.|I play the piano every day.|
+nf|la passeggiata|walk; stroll|🚶|Facciamo una {passeggiata}?|Shall we go for a walk?|
+nf|la palestra|gym|🏋️|Vado in {palestra} due volte alla settimana.|I go to the gym twice a week.|
+nm|il gioco|game|🧩|È un {gioco} per bambini.|It's a children's game.|
+nm|il telefono|telephone|☎️|Il {telefono} squilla.|The phone is ringing.|
+nm|il cellulare|mobile phone|📱|Qual è il tuo numero di {cellulare}?|What is your mobile number?|
+nm|il computer|computer|💻|Lavoro al {computer} tutto il giorno.|I work at the computer all day.|
+nf|la televisione|television|📺|Non guardo molto la {televisione}.|I don't watch much television.|
+nf|la radio|radio|📻|Ascolto la {radio} in macchina.|I listen to the radio in the car.|Feminine although it ends in -o.
+nf|la foto|photo|📷|Faccio una {foto} alla piazza.|I'm taking a photo of the square.|Feminine: short for la fotografia. Plural: le foto.
+nm|il giornale|newspaper|📰|Compro il {giornale} in edicola.|I buy the newspaper at the newsstand.|
+nf|la lettera|letter|✉️|Scrivo una {lettera} alla nonna.|I'm writing a letter to my grandmother.|
+nm|il messaggio|message|💬|Ti mando un {messaggio}.|I'll send you a message.|
+nf|la storia|story; history|📜|Mi racconti una {storia}?|Will you tell me a story?|
+
+## frasi|Useful phrases|Frasi utili
+p|Come ti chiami?|What's your name?||||Formal: Come si chiama?
+p|Mi chiamo...|My name is...||||
+p|Di dove sei?|Where are you from?||||
+p|Quanti anni hai?|How old are you?||||Italian asks "how many years do you have?" and answers with avere: ho trent'anni.
+p|Non capisco|I don't understand||||
+p|Non lo so|I don't know||||
+p|Parla inglese?|Do you speak English? (formal)||||
+p|Può ripetere, per favore?|Can you repeat that, please?||||
+p|Più lentamente, per favore|More slowly, please|🐌|||
+p|Come si dice...?|How do you say...?||||
+p|Che cosa significa?|What does it mean?||||
+p|Quanto costa?|How much does it cost?||||
+p|Dov'è il bagno?|Where is the toilet?|🚻|||
+p|Vorrei...|I would like...||||The polite way to order or ask for anything.
+p|Il conto, per favore|The bill, please||||
+p|Che ora è?|What time is it?|🕐|||Also: Che ore sono?
+p|Ho bisogno di aiuto|I need help|🆘|||
+p|Mi sono perso|I'm lost||||A woman says: Mi sono persa.
+p|D'accordo|Agreed; OK|👌|||
+p|Certo|Of course; certainly||||
+p|Non importa|It doesn't matter||||
+p|Buona giornata|Have a nice day||||
+p|Buon viaggio|Have a good trip||||
+p|Buona fortuna|Good luck|🍀|||
+p|Che bello!|How lovely!||||
+p|Andiamo!|Let's go!||||
+p|Ho una prenotazione|I have a reservation||||
+p|Sono allergico a...|I'm allergic to...||||A woman says: Sono allergica a...

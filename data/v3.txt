@@ -1,0 +1,141 @@
+## frutta|Fruit, vegetables and the table|Frutta, verdura e la tavola
+nf|la frutta|fruit|🧺|Mangio molta {frutta}.|I eat a lot of fruit.|
+nf|la verdura|vegetables|🥦|La {verdura} fresca è al mercato.|The fresh vegetables are at the market.|
+nf|la mela|apple|🍎|Una {mela} al giorno.|An apple a day.|
+nf|l'arancia|orange|🍊|Un succo d'{arancia}, per favore.|An orange juice, please.|
+nf|la banana|banana|🍌|La {banana} è matura.|The banana is ripe.|
+nf|la fragola|strawberry|🍓|Un gelato alla {fragola}.|A strawberry ice cream.|
+nf|l'uva|grapes|🍇|L'{uva} è dolce.|The grapes are sweet.|Singular in Italian: l'uva è buona.
+nm|il limone|lemon|🍋|Tè con il {limone}.|Tea with lemon.|
+nf|la pesca|peach|🍑|D'estate mangio una {pesca} al giorno.|In summer I eat a peach a day.|
+nf|la pera|pear|🍐|Questa {pera} è dolce.|This pear is sweet.|
+nm|il pomodoro|tomato|🍅|Pasta al {pomodoro}.|Pasta with tomato sauce.|
+nf|la patata|potato|🥔|Una {patata} al forno.|A baked potato.|
+nf|la carota|carrot|🥕|Il coniglio mangia una {carota}.|The rabbit is eating a carrot.|
+nf|la cipolla|onion|🧅|Taglio una {cipolla}.|I'm chopping an onion.|
+nm|l'aglio|garlic|🧄|Spaghetti con {aglio} e olio.|Spaghetti with garlic and oil.|
+nm|il fungo|mushroom|🍄|Il {fungo} porcino è molto buono.|The porcini mushroom is very good.|Plural: i funghi.
+nf|l'insalata|salad; lettuce|🥗|Prendo un'{insalata} mista.|I'll have a mixed salad.|
+nm|il piatto|plate; dish|🍽️|Il {piatto} è caldo.|The plate is hot.|
+nm|il bicchiere|glass|🥃|Un {bicchiere} di vino rosso.|A glass of red wine.|
+nf|la tazza|cup|☕|Una {tazza} di tè.|A cup of tea.|
+nf|la forchetta|fork|🍴|Mi porta una {forchetta}, per favore?|Could you bring me a fork, please?|
+nm|il coltello|knife|🔪|Il {coltello} è a destra del piatto.|The knife is to the right of the plate.|
+nm|il cucchiaio|spoon|🥄|Un {cucchiaio} per la zuppa.|A spoon for the soup.|
+nf|la bottiglia|bottle|🍾|Una {bottiglia} d'acqua naturale.|A bottle of still water.|
+nf|la colazione|breakfast|🥐|Faccio {colazione} alle sette.|I have breakfast at seven.|
+nm|il pranzo|lunch||Il {pranzo} è pronto.|Lunch is ready.|
+nf|la cena|dinner||Che cosa c'è per {cena}?|What's for dinner?|
+nm|il ristorante|restaurant||Stasera andiamo al {ristorante}.|Tonight we're going to the restaurant.|
+nm|il conto|bill|🧾|Il {conto}, per favore.|The bill, please.|
+nm|il cameriere|waiter||Il {cameriere} porta il menù.|The waiter brings the menu.|Feminine: la cameriera.
+
+## citta|Around town|In città
+nf|la città|city; town|🏙️|Firenze è una {città} bellissima.|Florence is a very beautiful city.|The plural doesn't change: le città.
+nm|il paese|village; country|🏘️|Abito in un piccolo {paese}.|I live in a small village.|
+nf|la strada|street; road|🛣️|Questa {strada} va al mare.|This road goes to the sea.|
+nf|la via|street (in addresses)||Abito in {via} Garibaldi.|I live on Via Garibaldi.|
+nf|la piazza|square||Ci vediamo in {piazza}.|Let's meet in the square.|
+nm|il negozio|shop|🏪|Il {negozio} apre alle nove.|The shop opens at nine.|
+nm|il supermercato|supermarket|🛒|Vado al {supermercato}.|I'm going to the supermarket.|
+nm|il mercato|market||Compro la frutta al {mercato}.|I buy fruit at the market.|
+nf|la banca|bank|🏦|La {banca} è chiusa.|The bank is closed.|
+nf|la posta|post office; mail|📮|Vado alla {posta}.|I'm going to the post office.|
+nf|la farmacia|pharmacy|💊|C'è una {farmacia} qui vicino?|Is there a pharmacy near here?|
+nm|l'ospedale|hospital|🏥|L'{ospedale} è lontano.|The hospital is far away.|
+nf|la chiesa|church|⛪|La {chiesa} è molto antica.|The church is very old.|
+nm|il museo|museum|🏛️|Il {museo} è aperto oggi.|The museum is open today.|
+nm|il teatro|theatre|🎭|Stasera andiamo a {teatro}.|Tonight we're going to the theatre.|
+nm|il cinema|cinema|🎦|Andiamo al {cinema}?|Shall we go to the cinema?|Masculine although it ends in -a.
+nm|il parco|park|🏞️|Cammino nel {parco}.|I walk in the park.|
+nm|il bar|café; bar||Prendo un caffè al {bar}.|I have a coffee at the café.|An Italian bar is a café first: coffee and pastries in the morning.
+nm|l'albergo|hotel|🏨|L'{albergo} è vicino alla stazione.|The hotel is near the station.|
+nm|il ponte|bridge|🌉|Il {ponte} è molto vecchio.|The bridge is very old.|
+nm|il centro|centre; downtown||Abito in {centro}.|I live in the centre.|
+nm|il palazzo|building; palace|🏢|Abito in quel {palazzo}.|I live in that building.|
+nf|la biblioteca|library|📚|Studio in {biblioteca}.|I study in the library.|False friend: a bookshop is una libreria.
+nf|la fontana|fountain|⛲|La {fontana} è in piazza.|The fountain is in the square.|
+nf|la polizia|police|🚓|Chiamo la {polizia}.|I'm calling the police.|
+
+## verbi-ere-ire|Everyday verbs ending in -ere and -ire|Verbi in -ere e -ire
+v|leggere|to read|📖|{Leggo} il giornale ogni mattina.|I read the newspaper every morning.|
+v|scrivere|to write|✍️|{Scrivo} una mail a Maria.|I'm writing an email to Maria.|
+v|vedere|to see|👀|Non {vedo} niente.|I can't see anything.|
+v|prendere|to take; to have (food, drink)||{Prendo} un cappuccino.|I'll have a cappuccino.|
+v|mettere|to put||{Metto} le chiavi sul tavolo.|I put the keys on the table.|
+v|vivere|to live||{Vivono} in Italia da due anni.|They have lived in Italy for two years.|
+v|chiudere|to close||Il negozio {chiude} alle otto.|The shop closes at eight.|
+v|chiedere|to ask (for)||{Chiedo} il conto.|I'm asking for the bill.|
+v|rispondere|to answer||Perché non {rispondi}?|Why don't you answer?|
+v|vendere|to sell||{Vendono} frutta e verdura.|They sell fruit and vegetables.|
+v|perdere|to lose; to miss||{Perdo} sempre le chiavi.|I always lose my keys.|
+v|correre|to run|🏃|{Corro} nel parco la mattina.|I run in the park in the morning.|
+v|ridere|to laugh|😂|I bambini {ridono}.|The children are laughing.|
+v|credere|to believe||Non ci {credo}!|I don't believe it!|
+v|ricevere|to receive|📬|{Ricevo} molte mail.|I get a lot of emails.|
+v|scendere|to go down; to get off||{Scendo} alla prossima fermata.|I'm getting off at the next stop.|
+v|aprire|to open||{Apro} la finestra.|I'm opening the window.|
+v|dormire|to sleep|😴|Il bambino {dorme}.|The baby is sleeping.|
+v|partire|to leave; to depart|🛫|Il treno {parte} alle sette.|The train leaves at seven.|
+v|sentire|to hear; to feel|👂|Non ti {sento} bene.|I can't hear you well.|
+v|offrire|to offer; to treat||{Offro} io!|It's on me!|
+v|seguire|to follow||{Seguo} un corso di italiano.|I'm taking an Italian course.|
+v|servire|to serve; to be needed||Mi {serve} una penna.|I need a pen.|
+v|finire|to finish|🏁|{Finisco} di lavorare alle cinque.|I finish work at five.|Takes -isc-: finisco, finisci, finisce.
+v|preferire|to prefer||{Preferisco} il tè.|I prefer tea.|Takes -isc-: preferisco.
+v|pulire|to clean|🧹|{Pulisco} la casa il sabato.|I clean the house on Saturdays.|Takes -isc-: pulisco.
+v|spedire|to send; to post|📦|{Spedisco} una cartolina.|I'm sending a postcard.|Takes -isc-: spedisco.
+
+## viaggio|Travel|In viaggio
+nm|il viaggio|journey; trip|🌍|Buon {viaggio}!|Have a good trip!|
+nf|la vacanza|holiday; vacation|⛱️|Siamo in {vacanza}.|We're on holiday.|
+nm|il treno|train|🚆|Il {treno} per Milano è in ritardo.|The train to Milan is late.|
+nm|l'autobus|bus|🚌|Prendo l'{autobus} numero dieci.|I take the number ten bus.|
+nf|la macchina|car|🚗|Andiamo in {macchina}.|We're going by car.|Also means machine. Another word for car: l'auto.
+nm|l'aereo|plane|✈️|L'{aereo} parte alle sei.|The plane leaves at six.|
+nf|la bicicletta|bicycle|🚲|Vado al lavoro in {bicicletta}.|I go to work by bike.|
+nf|la nave|ship|🚢|La {nave} arriva in porto.|The ship is coming into port.|
+nm|il taxi|taxi|🚕|Chiamo un {taxi}.|I'm calling a taxi.|
+nf|la metropolitana|underground; subway|🚇|Prendo la {metropolitana}.|I take the underground.|Usually shortened to la metro.
+nf|la stazione|station|🚉|Dov'è la {stazione}?|Where is the station?|
+nm|l'aeroporto|airport|🛫|Andiamo all'{aeroporto} in taxi.|We're going to the airport by taxi.|
+nf|la fermata|stop (bus, tram)|🚏|La {fermata} è lì.|The stop is over there.|
+nm|il biglietto|ticket|🎫|Un {biglietto} per Venezia, per favore.|A ticket to Venice, please.|
+nm|il passaporto|passport|🛂|Ecco il mio {passaporto}.|Here is my passport.|
+nf|la valigia|suitcase|🧳|La {valigia} è pesante.|The suitcase is heavy.|
+nm|lo zaino|backpack|🎒|Porto uno {zaino} piccolo.|I'm carrying a small backpack.|
+nf|la cartina|map|🗺️|Ha una {cartina} della città?|Do you have a map of the city?|
+nm|il binario|platform; track|🛤️|Il treno parte dal {binario} tre.|The train leaves from platform three.|
+nf|la partenza|departure||La {partenza} è alle nove.|Departure is at nine.|
+nm|l'arrivo|arrival||L'{arrivo} è previsto alle dieci.|Arrival is expected at ten.|
+nm|l'orario|timetable; schedule||Dov'è l'{orario} dei treni?|Where is the train timetable?|
+nm|il ritardo|delay||Il treno ha dieci minuti di {ritardo}.|The train is ten minutes late.|
+nf|la prenotazione|reservation; booking||Ho una {prenotazione} per due notti.|I have a booking for two nights.|
+nf|la camera|room (in a hotel)|🛎️|Vorrei una {camera} doppia.|I would like a double room.|False friend: a camera is una macchina fotografica.
+nf|l'uscita|exit||Dov'è l'{uscita}?|Where is the exit?|
+
+## dove|Where things are|Dov'è?
+x|a destra|on the right; to the right|➡️|La banca è {a destra}.|The bank is on the right.|
+x|a sinistra|on the left; to the left|⬅️|Il bagno è {a sinistra}.|The toilet is on the left.|
+x|dritto|straight ahead|⬆️|Sempre {dritto}, poi a destra.|Straight ahead, then right.|
+x|vicino|near; nearby||L'albergo è {vicino} alla stazione.|The hotel is near the station.|
+x|lontano|far||Il mare è {lontano} da qui?|Is the sea far from here?|
+x|sopra|above; on top of|🔝|La lampada è {sopra} il tavolo.|The lamp is above the table.|
+x|sotto|under; below|⬇️|Il gatto è {sotto} il letto.|The cat is under the bed.|
+x|davanti a|in front of||Ti aspetto {davanti al} cinema.|I'll wait for you in front of the cinema.|A joins the article: davanti al, davanti alla.
+x|dietro|behind||Il giardino è {dietro} la casa.|The garden is behind the house.|
+x|dentro|inside||Fa freddo, andiamo {dentro}.|It's cold, let's go inside.|
+x|fuori|outside||I bambini giocano {fuori}.|The children are playing outside.|
+x|accanto a|next to||La farmacia è {accanto alla} banca.|The pharmacy is next to the bank.|
+x|di fronte a|opposite||Abito {di fronte al} parco.|I live opposite the park.|
+nm|l'angolo|corner||Il bar è all'{angolo}.|The café is on the corner.|
+nm|il nord|north|🧭|Milano è nel {nord} d'Italia.|Milan is in the north of Italy.|
+nm|il sud|south||Napoli è nel {sud} d'Italia.|Naples is in the south of Italy.|
+nm|l'est|east||Il sole sorge a {est}.|The sun rises in the east.|
+nm|l'ovest|west||Il sole tramonta a {ovest}.|The sun sets in the west.|
+v|girare|to turn||{Giro} a destra dopo il ponte.|I turn right after the bridge.|
+v|attraversare|to cross||{Attraversiamo} la piazza.|We're crossing the square.|
+v|continuare|to continue; to carry on||{Continuo} sempre dritto?|Do I keep going straight?|
+nm|l'indirizzo|address||Qual è il tuo {indirizzo}?|What is your address?|
+nm|il chilometro|kilometre||Il mare è a un {chilometro} da qui.|The sea is one kilometre from here.|
+nf|la direzione|direction||È la {direzione} giusta?|Is this the right direction?|

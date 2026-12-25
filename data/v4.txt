@@ -1,0 +1,137 @@
+## colori|Colours and clothes|Colori e vestiti
+nm|il colore|colour|🎨|Qual è il tuo {colore} preferito?|What is your favourite colour?|
+a|rosso|red|🔴|Un bicchiere di vino {rosso}.|A glass of red wine.|
+ai|blu|blue (dark)|🔵|Ho una macchina {blu}.|I have a blue car.|Never changes: una giacca blu, due giacche blu.
+a|azzurro|blue (light, sky)||Il cielo è {azzurro}.|The sky is blue.|Italian keeps sky blue and dark blue apart. Azzurro is also the colour of the national teams.
+a|verde|green|🟢|Mi piace il tè {verde}.|I like green tea.|
+a|giallo|yellow|🟡|Il limone è {giallo}.|The lemon is yellow.|
+a|bianco|white|⚪|Una camicia {bianca}.|A white shirt.|
+a|nero|black|⚫|Un caffè {nero}.|A black coffee.|
+a|grigio|grey||Il cielo è {grigio} oggi.|The sky is grey today.|
+a|marrone|brown|🟤|Le scarpe sono {marroni}.|The shoes are brown.|
+ai|rosa|pink|🌸|Una maglietta {rosa}.|A pink T-shirt.|Never changes.
+ai|viola|purple|🟣|Un fiore {viola}.|A purple flower.|Never changes.
+a|arancione|orange (colour)|🟠|Una borsa {arancione}.|An orange bag.|
+nmp|i vestiti|clothes|👚|Metto i {vestiti} nella valigia.|I'm putting the clothes in the suitcase.|
+nf|la camicia|shirt|👔|Porto una {camicia} azzurra.|I'm wearing a light blue shirt.|
+nf|la maglietta|T-shirt|👕|Una {maglietta} di cotone.|A cotton T-shirt.|
+nmp|i pantaloni|trousers|👖|Questi {pantaloni} sono troppo lunghi.|These trousers are too long.|
+nf|la gonna|skirt||Una {gonna} lunga.|A long skirt.|
+nm|il vestito|dress; suit|👗|Che bel {vestito}!|What a lovely dress!|
+nf|la giacca|jacket|🧥|Prendo la {giacca}, fa freddo.|I'll take my jacket, it's cold.|
+nm|il cappotto|coat|🧥|In inverno porto il {cappotto}.|In winter I wear a coat.|
+nfp|le scarpe|shoes|👞|Compro un paio di {scarpe}.|I'm buying a pair of shoes.|
+nm|il cappello|hat|👒|Metto il {cappello} per il sole.|I put on my hat for the sun.|Easy to confuse with i capelli, hair.
+nf|la borsa|bag; handbag|👜|La mia {borsa} è nera.|My bag is black.|
+nmp|gli occhiali|glasses|👓|Dove sono i miei {occhiali}?|Where are my glasses?|
+nm|l'ombrello|umbrella|☂️|Piove! Hai un {ombrello}?|It's raining! Do you have an umbrella?|
+nf|la sciarpa|scarf|🧣|Una {sciarpa} di lana.|A woollen scarf.|
+nmp|i guanti|gloves|🧤|Ho freddo alle mani, metto i {guanti}.|My hands are cold, I'm putting on gloves.|
+
+## mesi|Months, seasons and weather|Mesi, stagioni e tempo
+nm|gennaio|January||A {gennaio} fa freddo.|It's cold in January.|Months take no capital letter and usually no article.
+nm|febbraio|February||{Febbraio} è il mese più corto.|February is the shortest month.|
+nm|marzo|March||La primavera comincia a {marzo}.|Spring begins in March.|
+nm|aprile|April||Ad {aprile} piove spesso.|It often rains in April.|
+nm|maggio|May||A {maggio} ci sono molti fiori.|There are lots of flowers in May.|
+nm|giugno|June||La scuola finisce a {giugno}.|School finishes in June.|
+nm|luglio|July||A {luglio} andiamo al mare.|In July we go to the seaside.|
+nm|agosto|August||Ad {agosto} molti negozi sono chiusi.|In August many shops are closed.|
+nm|settembre|September||La scuola comincia a {settembre}.|School starts in September.|
+nm|ottobre|October||Il mio compleanno è a {ottobre}.|My birthday is in October.|
+nm|novembre|November||A {novembre} piove molto.|It rains a lot in November.|
+nm|dicembre|December||Natale è a {dicembre}.|Christmas is in December.|
+nf|la stagione|season||Qual è la tua {stagione} preferita?|What is your favourite season?|
+nf|la primavera|spring|🌱|In {primavera} i giardini sono belli.|In spring the gardens are beautiful.|
+nf|l'estate|summer|🌞|D'{estate} fa molto caldo.|In summer it's very hot.|
+nm|l'autunno|autumn; fall|🍂|In {autunno} le foglie cadono.|In autumn the leaves fall.|
+nm|l'inverno|winter|⛄|D'{inverno} nevica in montagna.|In winter it snows in the mountains.|
+nm|il tempo|weather; time|🌤️|Che {tempo} fa oggi?|What's the weather like today?|One word for both weather and time.
+nm|il sole|sun|☀️|Oggi c'è il {sole}.|It's sunny today.|
+nf|la pioggia|rain|🌧️|Non mi piace la {pioggia}.|I don't like the rain.|
+nf|la neve|snow|❄️|I bambini giocano nella {neve}.|The children are playing in the snow.|
+nm|il vento|wind|💨|Oggi c'è molto {vento}.|It's very windy today.|
+nf|la nuvola|cloud|☁️|Non c'è una {nuvola} in cielo.|There isn't a cloud in the sky.|
+nm|il temporale|thunderstorm|⛈️|Stasera arriva un {temporale}.|A thunderstorm is coming tonight.|
+v|piovere|to rain|☔|Oggi {piove}.|It's raining today.|Used only in the third person: piove.
+nm|il compleanno|birthday|🎂|Oggi è il mio {compleanno}.|Today is my birthday.|
+nf|la festa|party; holiday|🎉|Sabato c'è una {festa} a casa mia.|On Saturday there's a party at my place.|
+
+## corpo|Body and health|Il corpo e la salute
+nm|il corpo|body||Lo sport fa bene al {corpo}.|Sport is good for the body.|
+nf|la testa|head||Ho mal di {testa}.|I have a headache.|
+nmp|i capelli|hair|💇|Ha i {capelli} lunghi.|She has long hair.|Plural in Italian. Easy to confuse with il cappello, hat.
+nf|la faccia|face|😀|Mi lavo la {faccia}.|I wash my face.|
+nm|l'occhio|eye|👁️|Ha gli {occhi} azzurri.|He has blue eyes.|Plural: gli occhi.
+nm|l'orecchio|ear|👂|Mi fa male un {orecchio}.|My ear hurts.|
+nm|il naso|nose|👃|Ho il {naso} freddo.|My nose is cold.|
+nf|la bocca|mouth|👄|Il bambino apre la {bocca}.|The child opens his mouth.|
+nm|il dente|tooth|🦷|Mi lavo i {denti}.|I brush my teeth.|
+nf|la mano|hand|✋|Mi lavo le {mani}.|I wash my hands.|Feminine although it ends in -o. Plural: le mani.
+nm|il braccio|arm|💪|Mi fa male il {braccio}.|My arm hurts.|Irregular plural, and it turns feminine: le braccia.
+nf|la gamba|leg|🦵|Ho le {gambe} stanche.|My legs are tired.|
+nm|il piede|foot|🦶|Vado a {piedi}.|I'm going on foot.|
+nm|il dito|finger|☝️|Ho un anello al {dito}.|I have a ring on my finger.|Irregular plural, and it turns feminine: le dita.
+nf|la schiena|back||Ho mal di {schiena}.|I have backache.|
+nm|lo stomaco|stomach||Ho mal di {stomaco}.|I have a stomach ache.|
+nm|il cuore|heart|❤️|Il {cuore} batte forte.|My heart is beating fast.|
+nf|la gola|throat||Ho mal di {gola}.|I have a sore throat.|
+nm|il medico|doctor|🩺|Devo andare dal {medico}.|I have to go to the doctor.|
+nf|la medicina|medicine|💊|Prendo la {medicina} dopo cena.|I take the medicine after dinner.|
+nm|il dolore|pain|🤕|Ho un {dolore} alla schiena.|I have a pain in my back.|
+nf|la febbre|fever; temperature|🤒|Ho la {febbre}.|I have a temperature.|
+nm|il raffreddore|cold (illness)|🤧|Ho il {raffreddore}.|I have a cold.|
+nf|la salute|health||La {salute} è importante.|Health is important.|
+a|malato|ill; sick|🤢|Mio figlio è {malato}.|My son is ill.|
+
+## sentimenti|Feelings and character|Sentimenti e carattere
+a|felice|happy|😊|Sono {felice} di vederti.|I'm happy to see you.|
+a|triste|sad|😢|Perché sei {triste}?|Why are you sad?|
+a|contento|pleased; glad|🙂|Sono {contenta} del mio lavoro.|I'm pleased with my job.|
+a|stanco|tired|😩|Stasera sono molto {stanco}.|I'm very tired tonight.|
+a|arrabbiato|angry|😠|Non sono {arrabbiata} con te.|I'm not angry with you.|
+a|preoccupato|worried|😟|Sono {preoccupata} per l'esame.|I'm worried about the exam.|
+a|tranquillo|calm; quiet|😌|È un paese {tranquillo}.|It's a quiet village.|
+a|nervoso|nervous; on edge|😬|Oggi il capo è {nervoso}.|The boss is on edge today.|
+a|gentile|kind||Lei è molto {gentile}.|You are very kind.|
+a|simpatico|nice; likeable||Il tuo amico è molto {simpatico}.|Your friend is very nice.|
+a|bravo|good (at something); clever|👏|Sei molto {brava} in cucina.|You're very good at cooking.|
+a|intelligente|intelligent|🧠|È una ragazza {intelligente}.|She's an intelligent girl.|
+a|divertente|fun; funny|😄|Il film è molto {divertente}.|The film is very funny.|
+a|noioso|boring|🥱|Questa lezione è {noiosa}.|This lesson is boring.|
+a|timido|shy|😳|Mio figlio è un po' {timido}.|My son is a bit shy.|
+a|serio|serious|😐|È un problema {serio}.|It's a serious problem.|
+a|ricco|rich|🤑|Non sono {ricco}, ma sono felice.|I'm not rich, but I'm happy.|
+a|povero|poor||È un paese {povero}.|It's a poor country.|
+a|sposato|married|💍|Sono {sposata} da dieci anni.|I've been married for ten years.|
+a|sicuro|sure; safe||Sei {sicuro}?|Are you sure?|
+a|fortunato|lucky|🍀|Sei molto {fortunata}!|You're very lucky!|
+a|pronto|ready||La cena è {pronta}.|Dinner is ready.|Pronto? is also how Italians answer the phone.
+a|libero|free (not busy)||Sei {libero} stasera?|Are you free tonight?|
+a|occupato|busy; taken||Questo posto è {occupato}?|Is this seat taken?|
+
+## quanto-spesso|How much and how often|Quanto e quanto spesso
+x|poco|little; not much||Dormo {poco}.|I don't sleep much.|
+x|troppo|too; too much||Questo vino costa {troppo}.|This wine costs too much.|
+x|abbastanza|enough; quite||Sto {abbastanza} bene.|I'm quite well.|
+x|più|more|➕|Mio fratello è {più} alto di me.|My brother is taller than me.|
+x|meno|less|➖|Lavoro {meno} il venerdì.|I work less on Fridays.|
+x|tutto|everything; all||{Tutto} bene?|Is everything all right?|
+x|niente|nothing||Non capisco {niente}.|I don't understand anything.|Italian needs both negatives: non ... niente.
+x|qualcosa|something||Vuoi {qualcosa} da bere?|Do you want something to drink?|
+x|qualcuno|someone||C'è {qualcuno} alla porta.|There's someone at the door.|
+x|nessuno|nobody||Non c'è {nessuno} in casa.|There's nobody at home.|
+x|ogni|every; each||Vado al mercato {ogni} sabato.|I go to the market every Saturday.|Always followed by a singular noun.
+x|sempre|always||Sei {sempre} in ritardo!|You're always late!|
+x|mai|never; ever||Non bevo {mai} caffè la sera.|I never drink coffee in the evening.|Used with non: non ... mai.
+x|spesso|often||Andiamo {spesso} al cinema.|We often go to the cinema.|
+x|a volte|sometimes||{A volte} lavoro da casa.|Sometimes I work from home.|
+x|di solito|usually||{Di solito} mi alzo alle sette.|I usually get up at seven.|
+x|già|already||Sono {già} le otto?|Is it eight o'clock already?|
+x|ancora|still; again; yet||Abiti {ancora} a Roma?|Do you still live in Rome?|
+x|subito|right away||Arrivo {subito}!|I'm coming right away!|
+x|forse|maybe; perhaps||{Forse} domani piove.|Maybe it'll rain tomorrow.|
+x|insieme|together||Mangiamo {insieme} stasera?|Shall we eat together tonight?|
+x|solo|only; alone||Ho {solo} dieci euro.|I only have ten euros.|
+x|quasi|almost||Sono {quasi} pronta.|I'm almost ready.|
+x|così|so; like this||Perché sei {così} stanco?|Why are you so tired?|
