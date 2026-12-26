@@ -14,13 +14,27 @@ A study tool for beginner Italian and Croatian that builds into one self-contain
 - `src/ui.js`: the screens, the study runner and the language selector.
 - `src/styles.css`, `src/template.html`: styling and the page shell.
 - `build.py`: checks the vocabulary (field counts, duplicate ids, Italian articles, Croatian noun endings), then writes `dist/index.html`.
-- `tests/`: Playwright scripts used during development. They expect Chrome at `/usr/bin/google-chrome` and the built page at `/home/claude/italiano/dist/index.html`, so adjust the paths before running them.
+- `tests/`: browser tests of the built page, described under Test.
+- `review/`: the page on which a native speaker checks the Croatian. `node review/build.js` makes it from the current course and from the doubtful points in `flags.js`.
 - `.github/workflows/pages.yml`: builds the page and publishes it to GitHub Pages.
 
 ## Build
 
     python3 build.py           # validate and write dist/index.html
     python3 build.py --check   # validate only
+
+## Test
+
+The tests open `dist/index.html` in a browser, so build first. They need Node, [Playwright](https://playwright.dev/) and Chrome:
+
+    npm install --no-save playwright-core
+    node tests/run.js                  # everything, in both languages; takes a few minutes
+    node tests/tenses.js hr            # one test, one language
+    node tests/run.js webkit           # the same in Safari's engine
+
+- Chrome is looked for in `CHROMIUM`, in `CHROME_PATH` and at `/usr/bin/google-chrome`; otherwise Playwright's own copy is used (`npx playwright-core install chromium`). WebKit comes from `npx playwright-core install webkit`, or from the program named in `WEBKIT`. `PLAYWRIGHT` can name another copy of Playwright.
+- `SHOTS=some/folder` saves pictures of the screens there.
+- `tests/compare.js` compares every word, form and question with an earlier build, and `tests/print.js` prints verb forms and accepted word orders for proofreading.
 
 ## Deploy
 

@@ -1,0 +1,129 @@
+/* Shared by every test: serves the built page, opens a browser, answers questions, prints PASS and FAIL. */
+'use strict';
+const fs = require('fs'), http = require('http'), path = require('path');
+const DIST = path.join(__dirname, '..', 'dist', 'index.html');
+const DONE = {it: 'Fatto.', hr: 'Gotovo.'};            // the heading at the end of a session
+
+function playwright() {
+  for (const name of [process.env.PLAYWRIGHT, 'playwright', 'playwright-core']) {
+    try { if (name) return require(name); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
+  }
+  console.error('Playwright is missing. Run: npm install --no-save playwright-core'); process.exit(2);
+}
+function launch(kind) {
+  const chrome = [process.env.CHROMIUM, process.env.CHROME_PATH, '/usr/bin/google-chrome'].find(f => f && fs.existsSync(f));
+  const exe = kind === 'webkit' ? process.env.WEBKIT : chrome;
+  return playwright()[kind].launch(exe ? {executablePath: exe} : {});
+}
+/* Over http and not file://, where headless Chromium sometimes loses localStorage on reload. */
+function serve(files) {
+  const server = http.createServer((req, res) => {
+    const f = files[req.url.split('?')[0]];
+    res.writeHead(f ? 200 : 404, {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}); res.end(f ? fs.readFileSync(f) : '');
+  });
+  return new Promise(go => server.listen(0, '127.0.0.1', () => go({url: 'http://127.0.0.1:' + server.address().port + '/', close: () => server.close()})));
+}
+
+/* A device with an Italian and a Croatian voice. Everything spoken and every note of the chime goes into window.__log. */
+const VOICES = `window.__log = []; (() => {
+  const v = [{lang: 'it-IT', name: 'Test', voiceURI: 't'}, {lang: 'hr-HR', name: 'Test2', voiceURI: 't2'}];
+  Object.defineProperty(window, 'speechSynthesis', {value: {getVoices: () => v, speak: u => { window.__log.push(['say', u.text, Math.round(performance.now())]); setTimeout(() => u.onend && u.onend(), 10); }, cancel() {}, addEventListener() {}, speaking: false, pending: false}});
+  window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  const st = OscillatorNode.prototype.start; OscillatorNode.prototype.start = function (t) { window.__log.push(['note', Math.round(this.frequency.value), Math.round(performance.now())]); return st.call(this, t); };
+})();`;
+const NO_VOICE = "Object.defineProperty(window, 'speechSynthesis', {value: undefined}); delete window.SpeechSynthesisUtterance;";
+
+/* In the page: the right answer to the question on screen. An option's number, or the text to type. */
+const SOLVE = () => {
+  const $ = s => { const e = document.querySelector(s); return e && e.textContent; }, C = IPP.clean;
+  const opts = [...document.querySelectorAll('.optb .t')].map(e => e.textContent), typed = !!document.querySelector('#answer');
+  const give = list => { if (typed) return list[0]; for (const a of list) { const i = opts.findIndex(o => C(o) === C(a)); if (i >= 0) return i; } return -1; };
+  if ($('.vp')) {
+    const inf = $('.vp .hw'), who = $('.vp-who') || '', tn = Object.keys(IPP.tenses).find(k => IPP.tenses[k] === $('.instr'));
+    if (!tn) return give([IPP.conj(inf)[IPP.PRON.indexOf(who)]]);
+    return give(IPP.tense(inf, tn).slots.filter(s => (s.who + (s.by ? ' ' + s.by : '')) === who).map(s => s.form));
+  }
+  if ($('.gq')) return give(IPP.LESS.grammar.concat(IPP.LESS.verbs).flatMap(l => l.questions || []).filter(q => q.q === $('.gq')).map(q => q.a));
+  if ($('.cloze')) return give(IPP.ALL.filter(w => w.sIt && w.sEn === $('.ex-en') && C(w.sIt.replace(/\{[^}]*\}/, ' ')) === C($('.cloze'))).map(w => w.target));
+  if ($('.listen')) { const said = window.__log.filter(x => x[0] === 'say').pop()[1], ws = IPP.ALL.filter(w => C(w.it) === C(said)); return typed ? ws[0].it : give(ws.map(w => w.en)); }
+  if ($('.card .hw')) return give(IPP.ALL.filter(w => w.it === $('.card .hw')).map(w => w.en));
+  return give(IPP.ALL.filter(w => w.en === $('.en-prompt')).map(w => w.it));
+};
+/* In the page: the tiles of the sentence on screen, in order. */
+const TILES = () => {
+  const have = [...document.querySelectorAll('.bank .tile')].map(t => t.textContent), C = IPP.clean, en = document.querySelector('.en-prompt');
+  const said = window.__log.filter(x => x[0] === 'say').map(x => C(x[1])).slice(-1);
+  for (const w of IPP.ALL) {
+    const t = IPP.tilesOf(w);
+    if (!t || (en ? (w.sentence ? w.sEn : w.en) !== en.textContent : !said.includes(C(w.sentence || w.it)))) continue;
+    const pool = have.slice();
+    if (t.every(x => { const i = pool.indexOf(x); if (i < 0) return false; pool.splice(i, 1); return true; })) return t;
+  }
+  return null;
+};
+const has = async (p, sel) => (await p.locator(sel).count()) > 0;
+const text = async (p, sel) => (await has(p, sel)) ? (await p.locator(sel).first().textContent()).trim() : '';      // textContent: innerText would give the capitals of the styling
+const exactly = t => new RegExp('^' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$');
+
+/* Answers the question on screen, right or wrong, and says what it was. */
+async function answer(p, right = true) {
+  const instr = await text(p, '.instr'), gq = await text(p, '.gq'), stuck = async () => { throw Error('No answer found for: ' + await p.locator('.card').innerText()); };
+  const word = gq ? 'grammar' : await has(p, '.vp') ? 'verb' : 'word'; let kind = word;
+  if (await has(p, '.bank .tile')) {
+    kind = await has(p, '.en-prompt') ? 'sentence-en' : 'sentence-ear';
+    const sol = await p.evaluate(TILES) || await stuck();
+    for (const t of right ? sol : sol.slice().reverse()) await p.locator('.bank .tile').filter({hasText: exactly(t)}).first().click();
+    await p.click("button:has-text('Check')");
+  } else if (await has(p, '.optb')) {
+    const i = await p.evaluate(SOLVE); if (i < 0) await stuck();
+    await p.locator('.optb').nth(right ? i : (i + 1) % await p.locator('.optb').count()).click();
+  } else if (right) {
+    const a = await p.evaluate(SOLVE); if (typeof a !== 'string') await stuck();
+    await p.fill('#answer', a); await p.click(".typed button:has-text('Check')");
+  } else await p.click("button:has-text('Show me')");
+  const good = await has(p, '.fb.good');
+  return {kind, instr, gq, good, card: good === right ? '' : await p.locator('.card').innerText()};
+}
+const next = p => p.locator('.after .btn.primary').click();
+
+/* Runs a test for each language asked for. Words on the command line: it, hr, webkit; both languages and Chromium if left out. */
+async function run(name, test) {
+  const args = process.argv.slice(2), kind = args.includes('webkit') ? 'webkit' : 'chromium', langs = args.filter(a => DONE[a]);
+  let fails = 0;
+  for (const lang of langs.length ? langs : Object.keys(DONE)) {
+    console.log(`== ${name}: ${lang}, ${kind}`);
+    const server = await serve({'/': DIST}), browser = await launch(kind), errs = [];
+    const T = {
+      lang, kind, url: server.url,
+      ok(cond, what, more) { if (!cond) fails++; console.log(cond ? 'PASS' : 'FAIL', what, more === undefined || cond && Array.isArray(more) && !more.length ? '' : JSON.stringify(more)); },
+      /* o.width, o.script (runs before the page), o.saved (localStorage to start with), o.voice: false for a device without one, o.dark */
+      async page(o = {}) {
+        const width = o.width || 390, c = await browser.newContext({viewport: {width, height: 844}, isMobile: width < 700, hasTouch: width < 700, deviceScaleFactor: 2, colorScheme: o.dark ? 'dark' : 'light'});
+        await c.addInitScript(o.voice === false ? NO_VOICE : VOICES); if (o.script) await c.addInitScript(o.script);
+        const p = await c.newPage(); p.on('pageerror', e => errs.push(String(e)));
+        await p.goto(server.url); await p.evaluate(s => { for (const k in s) localStorage.setItem(k, s[k]); }, Object.assign({'mammalingo.lang': lang}, o.saved));
+        await p.reload(); await p.waitForTimeout(250); return p;
+      },
+      async go(p, hash) {                              // by way of another screen, so that the same address opens afresh
+        await p.evaluate(h => { location.hash = h; }, hash === '#words' ? '#grammar' : '#words'); await p.waitForTimeout(40);
+        await p.evaluate(h => { location.hash = h; }, hash); await p.waitForTimeout(80);
+      },
+      over: p => has(p, `h1:has-text('${DONE[lang]}')`),
+      async finish(p, right = () => true) {            // answers until the summary; right(n) says whether to get question n right
+        const seen = [];
+        while (!(await T.over(p))) {
+          if (seen.length > 200) throw Error('The session does not end');
+          seen.push(await answer(p, right(seen.length))); await next(p);
+        }
+        return seen;
+      },
+      wide: p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+      async shot(p, file) { if (process.env.SHOTS) await p.screenshot({path: path.join(process.env.SHOTS, `${kind}-${lang}-${file}.png`), fullPage: true}); }
+    };
+    try { await test(T); T.ok(!errs.length, 'no errors on the page', errs); }
+    catch (e) { fails++; console.log('FAIL the test stopped:', e.stack || e); }
+    await browser.close(); server.close();
+  }
+  console.log(fails ? `${name}: ${fails} FAILED` : `${name}: ALL PASSED`); process.exitCode = fails ? 1 : 0;
+}
+module.exports = {run, answer, next, has, text, launch, serve, DIST};

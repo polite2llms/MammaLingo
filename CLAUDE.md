@@ -9,16 +9,18 @@ MammaLingo is a study tool for beginner Italian and Croatian, built into one sel
     python3 build.py                              # validate the vocabulary and write dist/index.html
     python3 build.py --check                      # validate only
     node --check src/core.js                      # syntax check for one source file
+    npm install --no-save playwright-core         # once, for the tests
+    node tests/run.js                             # every test in both languages; build first
+    node tests/tenses.js hr                       # one test, one language; add webkit for Safari's engine
     python3 -m http.server 8765 --directory dist  # then open http://127.0.0.1:8765/
 
-There are no dependencies to install and no linter. `dist/index.html` is committed, so rebuild it and include it with every change to `src/` or `data/`.
+The page itself has no dependencies, and there is no linter. `dist/index.html` is committed, so rebuild it and include it with every change to `src/` or `data/`.
 
-There is no working test suite. The scripts in `tests/` date from before Croatian was added and have hardcoded paths to another machine. Check changes by driving the built page in a browser with Playwright:
+The tests drive the built page in a browser. `tests/helper.js` serves the page, starts the browser and can answer any question on screen; each test is a `run(name, async T => …)`. The README says where Chrome and WebKit are looked for.
 
-- Load it over http, not `file://`, where headless Chromium sometimes loses `localStorage` on reload.
 - The running course is the global `IPP`, so a page script can call `IPP.makeQ(word, type)`, `IPP.verbQ(inf, i, typed, tense)`, `IPP.tense(inf, tense)` and so on. `core.js` ends with the list of what is exported; calling anything else throws.
-- Check both languages, at phone widths (320 and 390 px), and in WebKit as well as Chromium. iPhones are the main target for Croatian.
-- After changing shared code, generate every question before and after the change and compare them. That is how to show that the other language did not move.
+- iPhones are the main target for Croatian, so run the tests in WebKit too when it is available, and say so when it was not.
+- After changing shared code, run `tests/compare.js` against the previous build. It shows whether the other language moved.
 
 ## Working here
 
@@ -43,7 +45,7 @@ People have progress in their browsers, and nothing migrates it. Do not change:
 - word ids, which `build.py` derives from the headword and part of speech;
 - lesson ids and the infinitives in verb results. Results are stored as `infinitive|person` for the present and `infinitive|slot|tense` for other tenses, so the order of the slots a tense returns (`WHO` in the language files) matters too.
 
-Add new lessons at the end of their list, and leave existing lessons and questions in order: review notes refer to them by position. In those notes `[W13.3]` is unit 13, word 3, `[Q:buducnost.2]` is the second question of that lesson, and `[T:buducnost]` is its text. All count from 1.
+Add new lessons at the end of their list, and leave existing lessons and questions in order: notes from the review page (`review/`) refer to them by position. In those notes `[W13.3]` is unit 13, word 3, `[Q:buducnost.2]` is the second question of that lesson, and `[T:buducnost]` is its text. All count from 1.
 
 ### Verbs
 
@@ -53,7 +55,7 @@ Nothing may ask about the past, future or conditional until the learner knows th
 
 ### Croatian word order
 
-Short words such as *sam*, *se* and *ću* must come second in the clause. `orders()` in `lang-hr.js` works out every order to accept from the slashes in the example sentence. After changing it or adding slashes, print the accepted orders and read them, because wrong ones are easy to let through.
+Short words such as *sam*, *se* and *ću* must come second in the clause. `orders()` in `lang-hr.js` works out every order to accept from the slashes in the example sentence. After changing it or adding slashes, run `node tests/print.js hr orders` and read them, because wrong ones are easy to let through.
 
 ### Learner-facing text
 

@@ -190,6 +190,7 @@ textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;overfl
 .entry-main{min-width:0}
 .entry-main>:first-child{margin-top:0}
 .plate{display:grid;place-items:center;width:92px;height:92px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:54px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+@media (max-width:359px){.plate{width:76px;height:76px;font-size:44px}}      /* leaves room for the longest translations */
 .plate.digits{font:700 2.3rem/1 var(--display);color:var(--link);font-variant-numeric:lining-nums}
 .entry-ex,.entry>.tip,.entry>.linkish,.entry-conj{grid-column:1 / -1}
 .entry>.linkish{justify-self:start}
@@ -259,7 +260,7 @@ textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;overfl
 .checklist{max-height:50vh;overflow:auto;margin:10px 0;padding:2px 12px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .check-h{margin:14px 0 4px;font:700 .76rem/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .checklist .tick b{margin-right:.45em;font:600 1.12rem/1.3 var(--display)}
-.filepick{font-size:.95rem;color:var(--ink-2)}
+.filepick{min-width:0;max-width:100%;font-size:.95rem;color:var(--ink-2)}
 .filepick input{max-width:100%;font-size:1rem}
 .import .fb{margin:10px 0}
 

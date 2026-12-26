@@ -1,0 +1,78 @@
+// What I am unsure about. w = word id or heading; now = what the course says; opts = alternatives to tap; ask = the doubt.
+module.exports = [
+{t: 'Sentences that may sound wrong', s: 'I am least sure of these. Is the current version natural, and if not, what would you say?', items: [
+ {id: 'ima', now: 'Ima li ovdje ljekarna?', en: 'Is there a pharmacy here?', ask: 'After ima, should a single thing stay as it is, or take the genitive? The course also says "Ovdje ima dobar kafić."', opts: ['Ima li ovdje ljekarne?']},
+ {id: 'evo', now: 'Evo računa.', en: 'Here is the bill.', ask: 'I teach evo with the genitive. Would a waiter really say it this way?', opts: ['Evo račun.', 'Evo vam račun.', 'Izvolite račun.']},
+ {id: 'susretati', now: 'U gradu susrećem prijatelje.', en: 'I meet friends in town.', ask: 'Meant as an arranged meeting, not bumping into them.', opts: ['U gradu se nalazim s prijateljima.', 'U gradu se družim s prijateljima.']},
+ {id: 'bol', now: 'Imam jaku bol u leđima.', en: 'I have a bad pain in my back.', ask: 'Singular or plural?', opts: ['Imam jake bolove u leđima.']},
+ {id: 'prehlada', now: 'Imam jaku prehladu.', en: 'I have a bad cold.', ask: 'Correct, but do people say it?', opts: ['Jako sam prehlađen.']},
+ {id: 'potvrda', now: 'Trebate li potvrdu?', en: 'Do you need a receipt?', ask: 'Is potvrda right in a shop, or is it always račun?', opts: ['Trebate li račun?', 'Želite li račun?']},
+ {id: 'ostatak', now: 'Zadržite ostatak.', en: 'Keep the change.', ask: 'Which word do you use for the money you get back?', opts: ['Zadržite sitniš.', 'U redu je.']},
+ {id: 'hodati', now: 'Puno hodam po gradu.', en: 'I walk a lot in the city.', ask: 'Hodati or šetati? The course also says "Hodam po parku."', opts: ['Puno šećem po gradu.', 'Puno hodam gradom.']},
+ {id: 'devetnaest', now: 'Autobus devetnaest vozi u centar.', en: 'The number nineteen bus goes to the centre.', ask: 'How do you name a bus by its number? The course also says "Idem autobusom broj deset."', opts: ['Autobus broj devetnaest vozi u centar.', 'Devetnaestica vozi u centar.']},
+ {id: 'peron', now: 'Vlak polazi s perona tri.', en: 'The train leaves from platform three.', ask: 'Number after the word, or before it?', opts: ['Vlak polazi s trećeg perona.']},
+ {id: 'zračna luka', now: 'Idemo taksijem u zračnu luku.', en: 'We\'re going to the airport by taxi.', ask: 'U or na with zračna luka?', opts: ['Idemo taksijem na zračnu luku.', 'Idemo taksijem na aerodrom.']},
+ {id: 'planina', now: 'Zimu provodimo u planinama.', en: 'We spend the winter in the mountains.', ask: '', opts: ['Zimu provodimo na planini.', 'Zimu provodimo u planini.']},
+ {id: 'liječnik', now: 'Moram ići liječniku.', en: 'I have to go to the doctor.', ask: '', opts: ['Moram ići kod liječnika.', 'Moram ići kod doktora.', 'Moram ići doktoru.']},
+ {id: 'oženjen', now: 'Oženjen sam deset godina.', en: 'I\'ve been married for ten years.', ask: 'Does it need već?', opts: ['Oženjen sam već deset godina.', 'U braku sam deset godina.']},
+ {id: 'sretan', now: 'Sretna sam što te vidim.', en: 'I\'m happy to see you.', ask: 'I used it to teach sretan. Is it too literal?', opts: ['Drago mi je što te vidim.']},
+ {id: 'rukavice', now: 'Hladno je, stavljam rukavice.', en: 'It\'s cold, I\'m putting on gloves.', ask: 'Which verb goes with gloves?', opts: ['Hladno je, oblačim rukavice.', 'Hladno je, navlačim rukavice.']},
+ {id: 'lak', now: 'Hrvatski nije lak, ali je lijep.', en: 'Croatian isn\'t easy, but it\'s beautiful.', ask: 'Lak or lagan?', opts: ['Hrvatski nije lagan, ali je lijep.']},
+ {id: 'nositi', now: 'Nosim bocu vina.', en: 'I\'m bringing a bottle of wine.', ask: 'Said by a guest on the way to dinner.', opts: ['Donosim bocu vina.']},
+ {id: 'dug', now: 'To je dug put.', en: 'It\'s a long journey.', ask: '', opts: ['To je dugo putovanje.', 'To je dalek put.']},
+ {id: 'sedamdeset', now: 'Soba košta sedamdeset eura po noći.', en: 'The room costs seventy euros a night.', ask: '', opts: ['Soba košta sedamdeset eura za noć.', 'Soba košta sedamdeset eura noć.']},
+ {id: 'tuš', now: 'Ujutro idem pod tuš.', en: 'I have a shower in the morning.', ask: '', opts: ['Ujutro se tuširam.']},
+ {id: 'zemlja', now: 'Zemlja je ovdje dobra.', en: 'The soil here is good.', ask: 'Would it be understood as soil?', opts: ['Tlo je ovdje dobro.']},
+ {id: 'pisati', now: 'Pišem mail Mariji.', en: 'I\'m writing an email to Marija.', ask: 'How should the word be written? The course also says "Dobivam puno mailova."', opts: ['Pišem e-mail Mariji.', 'Pišem mejl Mariji.', 'Pišem e-poštu Mariji.']},
+ {id: 'trebati', now: 'Trebam kemijsku olovku.', en: 'I need a pen.', ask: 'Both seem to exist. Which should a beginner learn first?', opts: ['Treba mi kemijska olovka.']},
+ {id: 'zabava', now: 'U subotu je zabava kod mene.', en: 'On Saturday there\'s a party at my place.', ask: 'Do people say zabava for a party at home?', opts: ['U subotu je tulum kod mene.', 'U subotu je party kod mene.']}
+]},
+{t: 'Everyday word or dictionary word?', s: 'The course teaches the first word and mentions the other in a note, if at all. Tap the one a beginner should learn first.', items: [
+ {id: 'stolac', now: 'stolac', en: 'chair', ask: '', opts: ['stolica']},
+ {id: 'hladnjak', now: 'hladnjak', en: 'fridge', ask: '', opts: ['frižider']},
+ {id: 'rajčica', now: 'rajčica', en: 'tomato', ask: '', opts: ['paradajz', 'pomidor']},
+ {id: 'kovčeg', now: 'kovčeg', en: 'suitcase', ask: '', opts: ['kofer']},
+ {id: 'supruga', now: 'supruga', en: 'wife', ask: '', opts: ['žena']},
+ {id: 'trgovina', now: 'trgovina', en: 'shop', ask: '', opts: ['dućan']},
+ {id: 'računalo', now: 'računalo', en: 'computer', ask: '', opts: ['kompjuter']},
+ {id: 'vrlo', now: 'vrlo', en: 'very', ask: 'Vrlo appears in about 20 example sentences. Does it sound stiff?', opts: ['jako']},
+ {id: 'plan grada', now: 'plan grada', en: 'city map', ask: '', opts: ['karta grada']},
+ {id: 'momčad', now: 'momčad', en: 'team', ask: '', opts: ['ekipa', 'tim']},
+ {id: 'pogreška', now: 'pogreška', en: 'mistake', ask: '', opts: ['greška']},
+ {id: 'učitelj', now: 'učitelj', en: 'teacher', ask: 'For someone teaching adults a language.', opts: ['nastavnik', 'profesor']},
+ {id: 'kazati', now: 'kazati', en: 'to say', ask: 'The course drills kažem, kažeš and so on under kazati.', opts: ['reći', 'govoriti']},
+ {id: 'komad', now: 'komad torte', en: 'a piece of cake', ask: '', opts: ['komadić torte', 'kriška torte']}
+]},
+{t: 'Things I claim in the lessons', s: 'Short statements that a learner will take as fact. Are they true in the Croatian you know?', items: [
+ {id: 'L:glasovi', now: 'Many Croatians hardly separate č and ć when they speak.', en: 'Letters and sounds', ask: '', opts: ['Not true', 'True only in some regions']},
+ {id: 'L:glasovi-2', now: 'The stress is never on the last syllable, and in words of two syllables it is always on the first.', en: 'Letters and sounds', ask: '', opts: ['Too strict', 'Not true']},
+ {id: 'L:slaganje', now: 'In everyday speech people say "novi auto" both for "a new car" and for "the new car".', en: 'Adjectives that agree', ask: '', opts: ['Not true', 'Depends on the region']},
+ {id: 'L:pitanje', now: '"Da li govorite engleski?" is understood everywhere, but careful Croatian prefers "Govorite li engleski?"', en: 'Asking questions', ask: '', opts: ['Too strict', 'Leave it out']},
+ {id: 'L:pitanje-2', now: 'In everyday speech, gdje often covers kamo as well: "Gdje ideš?"', en: 'Asking questions', ask: '', opts: ['Not true', 'Depends on the region']},
+ {id: 'L:nepravilni', now: 'Hoću is direct. Želim is softer, and htio bih or htjela bih is the polite way to order.', en: 'To be, to want, can', ask: '', opts: ['Not quite']},
+ {id: 'L:genitiv', now: 'After 2, 3 and 4: dva grada, dvije kuće, tri sela. From 5 up: pet gradova, pet kuća, pet sela.', en: 'Counting', ask: '', opts: ['One of these is wrong']},
+ {id: 'L:kako-rade', now: 'Kupovati is to be buying, and kupiti is to buy once. For what is happening now you need kupovati.', en: 'How Croatian verbs work', ask: 'My one-paragraph summary of verb pairs.', opts: ['Misleading']},
+ {id: 'bok', now: 'Bok is for friends and family, and works for both hello and goodbye.', en: 'Greetings', ask: 'I have not mentioned ćao, adio or bog.', opts: ['Mention ćao', 'Mention others too']},
+ {id: 'ujak', now: 'Ujak is only your mother\'s brother. Your father\'s brother is stric.', en: 'Family', ask: 'Is this still kept apart in practice? And tetak for an aunt\'s husband?', opts: ['Also mention tetak', 'People mix them']},
+ {id: 'siječanj', now: 'In speech, many people just number the months: prvi mjesec, the first month.', en: 'Months', ask: '', opts: ['Not true']}
+]},
+{t: 'Word orders the course accepts', s: 'In "Build the sentence", a learner may put the parts in another order and still be marked right. These are the oddest ones I accept. Unusual is fine. Tap "Wrong" only if nobody would say it.', items: [
+ ['Ovdje dobar kafić ima.', 'Ovdje ima dobar kafić.'], ['Vlak u devet polazi.', 'Vlak polazi u devet.'], ['Kruha nema danas.', 'Danas nema kruha.'], ['Pada u jesen lišće.', 'U jesen lišće pada.'], ['Nula je stupnjeva danas.', 'Danas je nula stupnjeva.'],
+ ['Dobra je ovdje zemlja.', 'Zemlja je ovdje dobra.'], ['Tri se puta tjedno bavim sportom.', 'Bavim se sportom tri puta tjedno.'], ['Praznike na moru provodimo.', 'Provodimo praznike na moru.'], ['Večeras kod kuće ostajem.', 'Večeras ostajem kod kuće.'], ['Zatvara se u osam trgovina.', 'Trgovina se zatvara u osam.'],
+ ['Kući se u šest vraćam.', 'Vraćam se kući u šest.'], ['Ljubazni su ovdje ljudi.', 'Ljudi su ovdje ljubazni.'], ['Lijevo me stopalo boli.', 'Boli me lijevo stopalo.'], ['Ne pijem kavu nikad navečer.', 'Navečer nikad ne pijem kavu.'], ['Vrlo sam umoran večeras.', 'Večeras sam vrlo umoran.']
+].map((x, i) => ({id: 'O:' + (i + 1), now: x[0], en: 'The course teaches: ' + x[1], ask: '', opts: ['Wrong']}))},
+{t: 'New: past, future and “would”', s: 'These lessons were added later. The first few matter most.', items: [
+ {id: 'L:buducnost', now: 'Hoću vidjeti Zagreb.', en: 'The course says: this means “I want to see Zagreb”, and never “I will see Zagreb”. For the future it teaches “Vidjet ću Zagreb.”', ask: 'Can hoću with a verb ever simply mean the future to you, outside questions such as “Hoćeš li doći?”', opts: ['It can also mean the future', 'It sounds too blunt']},
+ {id: 'L:buducnost-2', now: 'Ako pada kiša, ostat ću kod kuće.', en: 'If it rains, I will stay at home.', ask: 'I teach the present after ako. Is that fine for one future occasion?', opts: ['Ako bude padala kiša, ostat ću kod kuće.', 'Ako padne kiša, ostat ću kod kuće.']},
+ {id: 'L:buducnost-3', now: 'You do not hear the t: it sounds like “radiću”.', en: 'About how “radit ću” is said', ask: '', opts: ['Not true', 'Depends on the region']},
+ {id: 'L:proslost', now: 'Marko se odmarao.', en: 'Marko rested. The course says that je drops out next to se.', ask: 'Would you ever say “Marko se je odmarao”?', opts: ['Both are fine', 'Marko se je odmarao.']},
+ {id: 'L:proslost-2', now: 'Jeste li dobro spavali?', en: 'Did you sleep well? (polite, to one person)', ask: 'The course says the participle is plural even when you speak to one person politely.', opts: ['Not always']},
+ {id: 'L:parovi', now: 'Svaki dan sam kupovala kruh.', en: 'I bought bread every day.', ask: 'Is kupovala right with svaki dan, and is kupila wrong?', opts: ['Svaki dan sam kupila kruh.', 'Both are fine']},
+ {id: 'L:parovi-2', now: 'Zaboravljao would mean that he kept forgetting them.', en: 'Compared with “Marko je zaboravio ključeve.”', ask: '', opts: ['Not true']},
+ {id: 'L:parovi-3', now: 'Popila sam kavu.', en: 'I drank it all.', ask: 'I say that popiti means finishing the coffee, and piti leaves it open.', opts: ['Too strict']},
+ {id: 'L:kondicional', now: 'Kad bih imala novca, kupila bih kuću.', en: 'If I had money, I would buy a house.', ask: 'Kad or da, and novca or novac?', opts: ['Da imam novca, kupila bih kuću.', 'Kad bih imala novac, kupila bih kuću.']},
+ {id: 'L:kondicional-2', now: 'Biste li mi mogli pomoći?', en: 'Could you help me?', ask: 'Is this the natural polite way to ask?', opts: ['Možete li mi pomoći?', 'Možete li mi, molim vas, pomoći?']},
+ {id: 'L:kondicional-3', now: 'In everyday speech many people say bi for everyone: “ja bi”, “mi bi”.', en: 'The course tells learners to write bih, bismo and biste.', ask: '', opts: ['Not true', 'Depends on the region']},
+ {id: 'L:kondicional-4', now: 'Želim da dođeš.', en: 'I want you to come.', ask: 'The course says that Croatian uses da with the ordinary present here.', opts: ['Volio bih da dođeš.', 'Htio bih da dođeš.']}
+]}
+];
