@@ -27,8 +27,8 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:13px 
 #out{max-width:724px;margin:10px auto 0;height:30vh}[hidden]{display:none!important}
 </style></head><body>
 <header><h1>Does this Croatian sound right?</h1>
-<p>This is a beginner course for English speakers. Claude, an AI, wrote the Croatian, and no native speaker has checked it yet.</p>
-<p>Start with the first five lists: those are the points it is unsure about. Tap an answer, or write your own. After that comes everything else, in case something jumps out. When you are done, or want a break, tap Copy my answers and send them on.</p></header>
+<p>This is a beginner course for English speakers. Claude, an AI, wrote the Croatian. The doubtful points of the first round have been answered and corrected.</p>
+<p>Start with the first list: those are the points it is unsure about. Tap an answer, or write your own. After that comes everything else, in case something jumps out. When you are done, or want a break, tap Copy my answers and send them on.</p></header>
 <main><div id="flags"></div>
 <h2>Every word and sentence</h2><p class="soft">Open a unit and skim it. Marked words were asked about above. Tap Fix where something is wrong.</p><div id="units"></div>
 <h2>Every lesson</h2><p class="soft">The explanations are in English, with Croatian examples and the practice questions.</p><div id="lessons"></div></main>
@@ -37,7 +37,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:13px 
 {
 const FLAGS = /*FLAGS*/;
 const D = /*DATA*/;
-const KEY = 'croatian-review.v1', $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const KEY = 'croatian-review.v2', $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 let A = {};   // answers: id -> {p: tapped answer, t: written note}
 const label = {}, asked = new Set();
 const pick = (id, v, text) => `<button data-id="${esc(id)}" data-p="${esc(v)}" aria-pressed="false">${esc(text || v)}</button>`;

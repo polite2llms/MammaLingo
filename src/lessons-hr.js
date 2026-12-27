@@ -19,7 +19,7 @@ grammar: [
 <tr><td>nj</td><td>ny in "canyon"</td><td><i>knjiga</i></td></tr>
 <tr><td>h</td><td>a clear h, stronger than in English</td><td><i>hvala</i></td></tr>
 </tbody></table></div>
-<p>Many Croatians hardly separate č and ć when they speak, so do not worry if you cannot hear the difference. In writing it matters.</p>
+<p>In some regions people hardly separate č and ć when they speak, so do not worry if you cannot hear the difference. In writing it matters.</p>
 <h3>R can stand in for a vowel</h3>
 <p>Some words seem to have no vowel at all. The r carries the syllable, lightly rolled: <i>vrt</i>, <i>trg</i>, <i>crkva</i>.</p>
 <h3>Where the stress goes</h3>
@@ -275,7 +275,6 @@ grammar: [
 <li><i>Govorite li engleski?</i> Do you speak English?</li>
 </ul>
 <p>With "to be", the question starts with <i>je li</i> or the long forms <i>jesi, jesmo, jeste, jesu</i>: <i>Je li muzej otvoren?</i> <i>Jeste li umorni?</i></p>
-<p>In conversation you will also hear <i>Da li govorite engleski?</i> It is understood everywhere, but careful Croatian prefers the first way.</p>
 <h3>Question words</h3>
 <div class="tablewrap"><table class="gt"><tbody>
 <tr><td><i>tko</i></td><td>who</td><td><i>Tko je to?</i></td></tr>
@@ -510,7 +509,7 @@ verbs: [
 <p>Start with the long form and <i>li</i>: <i>Jesi li vidio Anu?</i> <i>Je li Marko došao?</i> The short answers are <i>Jesam</i> and <i>Nisam</i>.</p>
 <p>When you are polite to one person, everything is plural: <i>Jeste li dobro spavali?</i></p>
 <h3>Verbs with se</h3>
-<p><i>Se</i> follows the short word: <i>Odmarala sam se.</i> After he and she, <i>je</i> drops out: <i>Marko se odmarao.</i> <i>Ana se odmarala.</i></p>
+<p><i>Se</i> follows the short word: <i>Odmarala sam se.</i> After he and she, <i>je</i> drops out: <i>Marko se odmarao.</i> <i>Ana se odmarala.</i> You may also hear it kept: <i>Marko se je odmarao.</i></p>
 <div data-conj="buditi se" data-tense="past"></div>
 <h3>To be</h3>
 <div data-conj="biti" data-tense="past"></div>
@@ -578,7 +577,7 @@ verbs: [
 <div data-conj="vidjeti" data-tense="fut"></div>
 <h3>Two orders</h3>
 <p>The short word comes second, as always. With something in front of it, the verb keeps its whole dictionary form: <i>Ja ću raditi.</i> <i>Sutra ću raditi.</i></p>
-<p>When the verb itself comes first, <i>-ti</i> loses its <b>i</b>: <i>Radit ću sutra.</i> You do not hear the t: it sounds like “radiću”.</p>
+<p>When the verb itself comes first, <i>-ti</i> loses its <b>i</b>: <i>Radit ću sutra.</i> In standard speech you do not hear the t: it sounds like “radiću”. In some regions you will.</p>
 <p>Verbs in <i>-ći</i> never lose anything: <i>Doći ću sutra.</i></p>
 <h3>Ću or hoću?</h3>
 <p>They come from the same verb but say different things.</p>
@@ -586,6 +585,7 @@ verbs: [
 <li><i>Vidjet ću Zagreb.</i> I will see Zagreb.</li>
 <li><i>Hoću vidjeti Zagreb.</i> I want to see Zagreb.</li>
 </ul>
+<p>With a verb, <i>hoću</i> sounds blunt. To say what you want, <i>želim</i> is the better choice: <i>Želim vidjeti Zagreb.</i></p>
 <p>The long form does come back in questions and short answers about the future: <i>Hoćeš li doći? Hoću.</i> Will you come? I will.</p>
 <h3>Not</h3>
 <p><i>Neću doći.</i> I won't come.</p>
@@ -599,7 +599,7 @@ verbs: [
     {q: '___ ću u šest. (doći)', a: 'Doći', opts: ['Doći', 'Doć', 'Došao'], why: 'Verbs in -ći stay whole.'},
     {q: 'We will buy a car.', a: 'Kupit ćemo auto.', opts: ['Kupit ćemo auto.', 'Kupiti ćemo auto.', 'Kupit ćete auto.'], why: 'We is ćemo, and kupiti loses its i in front of it.'},
     {q: 'I won\'t come.', a: 'Neću doći.', opts: ['Neću doći.', 'Doći neću ću.', 'Nisam doći.'], why: 'Not and ću join up: neću.'},
-    {q: 'I want to see Zagreb.', a: 'Hoću vidjeti Zagreb.', opts: ['Hoću vidjeti Zagreb.', 'Vidjet ću Zagreb.', 'Vidio sam Zagreb.'], why: 'Hoću says that you want to. Vidjet ću says that you will.'},
+    {q: '“Hoću vidjeti Zagreb.” What does it mean?', a: 'I want to see Zagreb.', opts: ['I want to see Zagreb.', 'I will see Zagreb.', 'I saw Zagreb.'], why: 'Hoću with a verb says that you want to, rather bluntly. Vidjet ću says that you will.'},
     {q: 'Will you come? (to a friend)', a: 'Hoćeš li doći?', opts: ['Hoćeš li doći?', 'Ćeš li doći?', 'Li ćeš doći?'], why: 'A question needs the long form: hoćeš li.'},
     {q: 'Vratit ___ u pet. (I\'ll be back at five.)', a: 'ću se', opts: ['ću se', 'se ću', 'sam se'], why: 'Se comes after ću.'}
   ]
@@ -611,7 +611,7 @@ verbs: [
 <p>For what you <b>would</b> do, use the participle with <b>bih, bi, bi, bismo, biste, bi</b>. You already know one: <i>htio bih</i>, I would like.</p>
 <div data-conj="kupiti" data-tense="cond"></div>
 <p>The short word comes second: <i>Kupila bih auto.</i> <i>Ja bih kupila auto.</i></p>
-<p>In everyday speech many people say <i>bi</i> for everyone: “ja bi”, “mi bi”. In writing, keep <i>bih, bismo</i> and <i>biste</i>.</p>
+<p>In some regions people say <i>bi</i> for everyone: “ja bi”, “mi bi”. The correct forms are <i>bih, bismo</i> and <i>biste</i>.</p>
 <h3>Being polite</h3>
 <ul>
 <li><i>Htjela bih kavu.</i> I would like a coffee.</li>

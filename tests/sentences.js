@@ -34,6 +34,8 @@ run('sentences', async T => {
   });
   ok(!r.bad.length, 'every sentence question judged correctly', r);
 
+  if (T.lang === 'hr') ok(!(await p.evaluate(() => IPP.makeQ(IPP.WORDS['ima.x'], 'build').check('ovdje dobar kafić ima'.split(' ')).ok)), '"there is" is not accepted at the end');
+
   const before = await levels();
   for (const [button, name] of [['Build from English', 'from English'], ['Build what you hear', 'by ear']]) {
     await T.go(p, '#sentences'); await log(); await p.click(`button:has-text('${button}')`);

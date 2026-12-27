@@ -1,5 +1,5 @@
 ## pozdravi|Greetings and courtesies|Pozdravi
-p|bok|hi; bye|👋|{Bok}, Marko! Kako si?|Hi, Marko! How are you?|Informal, for friends and family. It works for both hello and goodbye.
+p|bok|hi; bye|👋|{Bok}, Marko! Kako si?|Hi, Marko! How are you?|Informal, for friends and family. It works for both hello and goodbye. You will also hear bog and ćao, and adio for goodbye.
 p|dobro jutro|good morning|🌅|{Dobro jutro}, Ana!|Good morning, Ana!|Until about ten or eleven o'clock.
 p|dobar dan|good day; hello (polite)|🌅|{Dobar dan}, gospođo Horvat.|Good day, Mrs Horvat.|The safe, polite greeting for most of the day.
 p|dobra večer|good evening|🌆|{Dobra večer}, stol za dvoje, molim.|Good evening, a table for two, please.|
@@ -46,7 +46,7 @@ x|ovdje|here||Živim {ovdje}.|I live here.|
 x|tamo|there||Kolodvor/je/{tamo}.|The station is there.|
 x|ima|there is; there are||Ovdje/{ima}/dobar kafić.|There is a good café here.|
 x|nema|there isn't; there aren't||Danas/{nema}/kruha.|There is no bread today.|What is missing goes in the genitive: kruh, but nema kruha.
-x|evo|here is; here are||{Evo} računa.|Here is the bill.|Followed by the genitive: račun, but evo računa.
+x|evo|here is; here are||{Evo} računa.|Here is the bill.|Followed by the genitive: račun, but evo računa. In speech you will also hear evo račun.
 x|moj|my||{Moj} pas je mali.|My dog is small.|It agrees with the thing owned: moj pas, moja kuća, moje ime.
 x|tvoj|your (informal)||Gdje je {tvoj} auto?|Where is your car?|
 x|njegov|his||{Njegovo} ime je Ivan.|His name is Ivan.|Her is njezin: njezino ime.

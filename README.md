@@ -1,6 +1,6 @@
 # MammaLingo
 
-A study tool for beginner Italian and Croatian that builds into one self-contained HTML page. The language is chosen at the top of the page, and each one keeps its own progress. Croatian is marked beta until a native speaker has reviewed it.
+A study tool for beginner Italian and Croatian that builds into one self-contained HTML page. The language is chosen at the top of the page, and each one keeps its own progress. A native speaker has checked the doubtful points of the Croatian.
 
 ## Layout
 

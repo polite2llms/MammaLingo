@@ -11,9 +11,11 @@ const {launch, serve, DIST} = require('../tests/helper.js'), fs = require('fs'),
   await b.close(); server.close(); const all = new Set(d.units.flatMap(u => u.words.map(w => w[0]))); const sents = new Map(d.units.flatMap(u => u.words.map(w => [w[2], w[0]])));
   // every flag must point at something real, and quote what the course really says
   const low = s => s.toLowerCase().replace(/[.?!,]/g, ''), orders = new Set(d.orders.map(low)); delete d.orders; let bad = 0; const say = m => { bad++; console.log('BAD', m); };
-  F.forEach((g, gi) => g.items.forEach(x => { if (/^O:/.test(x.id)) { if (!orders.has(low(x.now))) say('not accepted: ' + x.now); if (!sents.has(x.en.replace('The course teaches: ', ''))) say('no such sentence ' + x.en); }
-    else if (/^L:/.test(x.id)) { if (!d.lessons.some(l => l.id === x.id.slice(2).replace(/-[234]$/, ''))) say(x.id); } else { if (!all.has(x.id)) say('no word ' + x.id); if (gi === 0 && !sents.has(x.now)) say('no sentence ' + x.now); } }));
-  const plain = h => h.replace(/<[^>]+>/g, ''); F[4].items.forEach(x => { const l = d.lessons.find(l => l.id === x.id.slice(2).replace(/-[234]$/, '')), all = plain(l.h) + ' ' + l.q.flat().join(' '); if (!all.includes(x.now) && !(x.id === 'L:parovi-3' && /Popila \/ Pila|Popila.*to the last drop/.test(all))) say('not in the lesson: ' + x.now); });
-  for (const s of ['Ovdje ima dobar kafić.', 'Hodam po parku.', 'Idem autobusom broj deset.', 'Dobivam puno mailova.']) if (!sents.has(s)) say('quoted but absent: ' + s);
-  console.log('vrlo sentences', [...sents.keys()].filter(s => /\bvrlo\b/i.test(s)).length, 'words', all.size, 'units', d.units.length, d.units[0].t, 'lessons', d.lessons.length, 'questions', d.lessons.reduce((a, l) => a + l.q.length, 0), 'flags', F.map(g => g.items.length)); if (bad) process.exit(1);
+  const plain = h => h.replace(/<[^>]+>/g, ''), said = new Set([...sents.keys(), ...all]);
+  F.forEach(g => g.items.forEach(x => {
+    if (/^O:/.test(x.id)) { if (!orders.has(low(x.now))) say('order not accepted: ' + x.now); }
+    else if (/^L:/.test(x.id)) { const l = d.lessons.find(l => l.id === x.id.slice(2).replace(/-\d$/, '')); if (!l) say('no lesson ' + x.id); else if (!(plain(l.h) + ' ' + l.q.flat().join(' ')).includes(x.now)) say('not in the lesson: ' + x.now); }
+    else if (!all.has(x.id)) say('no word ' + x.id); else if (!said.has(x.now)) say('not in the word list: ' + x.now);
+  }));
+  console.log('words', all.size, 'units', d.units.length, d.units[0].t, 'lessons', d.lessons.length, 'questions', d.lessons.reduce((a, l) => a + l.q.length, 0), 'flags', F.map(g => g.items.length)); if (bad) process.exit(1);
   const js = o => JSON.stringify(o).replace(/</g, '\\u003c'); const out = fs.readFileSync(__dirname + '/page.html', 'utf8').replace('/*FLAGS*/', () => js(F)).replace('/*DATA*/', () => js(d).replace(/\{"n":/g, '\n{"n":').replace(/\{"id":/g, '\n{"id":')); fs.writeFileSync(__dirname + '/index.html', out); console.log('wrote review/index.html', (out.length / 1024).toFixed(0) + ' KB'); })().catch(e => { console.error(e); process.exit(1); });

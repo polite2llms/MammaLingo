@@ -79,7 +79,7 @@ function tense(inf, tn) {
   /* In the past, je disappears next to se: Ana se odmarala. */
   const join = (p, i) => refl && tn === 'past' && i === 2 ? p + ' se' : p + ' ' + aux[i] + (refl ? ' se' : '');
   const tail = (p, i) => (refl && tn === 'past' && i === 2 ? 'se ' : aux[i] + (refl ? ' se ' : ' ')) + p;
-  const slot = (who, by, i, p) => ({who, by, cell: i, form: join(short || p, i), alts: [who + ' ' + tail(long || p, i), tail(long || p, i)], near: long && long !== short ? [join(long, i)] : []});
+  const slot = (who, by, i, p) => ({who, by, cell: i, form: join(short || p, i), alts: [who + ' ' + tail(long || p, i), tail(long || p, i)], near: long && long !== short ? [join(long, i)] : refl && tn === 'past' && i === 2 ? [p + ' se je', who + ' se je ' + p, 'se je ' + p] : []});
   const slots = tn === 'fut' ? PRON.map((w, i) => slot(w.split(' ')[0], '', i, '')) : WHO.map(([who, by, i, k]) => slot(who, by, i, P[k]));
   const both = i => short || (i < 3 ? m + ' / ' + f : P[3]), gone = i => refl && tn === 'past' && i === 2;
   const cells = PRON.map((w, i) => ({who: w, parts: [both(i) + ' ', gone(i) ? '' : aux[i], refl ? (gone(i) ? 'se' : ' se') : ''], say: join(short || (i < 3 ? m : P[3]), i)}));
@@ -117,7 +117,9 @@ function orders(w, tiles) {
   if (w.parts) {
     const parts = w.parts.map(clean), free = parts.filter(p => !isSecond(p)), second = parts.filter(isSecond).join(' ');
     const lead = /\?$/.test(src) ? free.splice(0, 1) : [];
-    shuffles(free).forEach(o => { const all = lead.concat(o); put(all[0], second, all.slice(1)); });
+    shuffles(free).forEach(o => {
+      if (o[o.length - 1] === 'ima') return;                          // "there is" does not come last: not Ovdje dobar kafić ima
+      const all = lead.concat(o); put(all[0], second, all.slice(1)); });
   } else if (tiles.length > 3 && !/[,.!?;]\s/.test(src)) {
     const t = tiles.map(clean); let k = 2; while (k < t.length && SECOND.has(t[k])) k++;
     if (k > 2 && !SECOND.has(t[1]) && t[0] !== 'ne' && t[1] !== 'da') put(t.slice(0, 2).join(' '), t.slice(2, k).join(' '), t.slice(k));
@@ -134,7 +136,8 @@ const ALSO = {
   'trgovina.n': ['dućan'], 'avion.n': ['zrakoplov'], 'zracna-luka.n': ['aerodrom'], 'lijecnik.n': ['doktor'], 'rajcica.n': ['paradajz', 'pomidor'], 'racunalo.n': ['kompjuter', 'kompjutor'],
   'supruga.n': ['žena'], 'muz.n': ['suprug'], 'kci.n': ['kćer', 'kćerka'], 'kemijska-olovka.n': ['kemijska'], 'kostati.v': ['stajati'], 'zivjeti.v': ['stanovati'], 'kilogram.n': ['kila', 'kilo'],
   'ljekarna.n': ['apoteka'], 'pogreska.n': ['greška'], 'tisucu.num': ['tisuća'], 'dva.num': ['dvije'], 'lampa.n': ['svjetiljka'], 'ogledalo.n': ['zrcalo'], 'stepenice.n': ['stube'],
-  'momcad.n': ['ekipa', 'tim'], 'poklon.n': ['dar'], 'fotografija.n': ['slika', 'foto'], 'zivjeli.p': ['na zdravlje'], 'zdravo.p': ['bok']
+  'momcad.n': ['ekipa', 'tim'], 'poklon.n': ['dar'], 'fotografija.n': ['slika', 'foto'], 'zivjeli.p': ['na zdravlje'], 'zdravo.p': ['bok'],
+  'bok.p': ['bog', 'ćao'], 'kovceg.n': ['kofer'], 'plan-grada.n': ['karta grada'], 'ucitelj.n': ['nastavnik']
 };
 /* The simplest changes of ending, enough to recognise a word in a pasted list. */
 function nounForms(w) {
@@ -144,7 +147,7 @@ function nounForms(w) {
 }
 
 return {
-  code: 'hr', name: 'Croatian', bcp: 'hr-HR', key: 'mammalingo.hr.v1', sync: 'hr-', beta: true, lessons: LESSONS.hr,
+  code: 'hr', name: 'Croatian', bcp: 'hr-HR', key: 'mammalingo.hr.v1', sync: 'hr-', lessons: LESSONS.hr,
   arts: [], artRule: () => '', indefinite: () => '',
   done: 'Gotovo.', right: 'Točno!', greet: hr => hr < 11 ? 'Dobro jutro' : hr < 18 ? 'Dobar dan' : 'Dobra večer', test: 'Dobar dan! Kako ste?',
   voiceTip: 'iPhones and iPads have one built in. On a computer, try opening this page in Microsoft Edge.',
@@ -155,7 +158,7 @@ return {
   tense, tenses: {part: 'Participle', past: 'Past', fut: 'Future', cond: 'Conditional (would)'}, tenseVerbs: DONE,
   basics: ['am', 'im', 'em', 'irr'], later: new Set(['jucer.x', 'mozda.x']),
   tenseGroups: {part: ['part', () => true], past: ['past', () => true], fut: ['fut', () => true], cond: ['cond', () => true]},
-  altNote: form => 'That is the order after the pronoun. On its own it is ' + I(form) + '.', nearNote: form => 'It is said that way, but written ' + I(form) + ': the i drops in front of the short word.',
+  altNote: form => 'That is the order after the pronoun. On its own it is ' + I(form) + '.', nearNote: (form, tn) => tn === 'past' ? 'You will hear that too. The textbook form leaves out je: ' + I(form) + '.' : 'It is said that way, but written ' + I(form) + ': the i drops in front of the short word.',
   nounForms, notProof: new Set(),
   proper: new Set(['Marko', 'Ana', 'Anin', 'Luka', 'Zagreb', 'Dubrovnik', 'Varaždin', 'Hvar', 'Plitvička', 'Božić']),
   orders, noExtra: new Set('ja ti on ona ono mi vi oni one tko što koji koje to ovo'.split(' ')), also: ALSO

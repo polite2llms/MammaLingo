@@ -26,7 +26,7 @@ nf|torba|bag; handbag|👜|Moja {torba} je crna.|My bag is black.|
 nfp|naočale|glasses|👓|Gdje su moje {naočale}?|Where are my glasses?|
 nm|kišobran|umbrella|☂️|Pada kiša! Imaš li {kišobran}?|It's raining! Do you have an umbrella?|
 nm|šal|scarf|🧣|Ovaj {šal} je od vune.|This scarf is made of wool.|
-nfp|rukavice|gloves|🧤|Hladno je, stavljam {rukavice}.|It's cold, I'm putting on gloves.|
+nfp|rukavice|gloves|🧤|Hladno je, navlačim {rukavice}.|It's cold, I'm putting on gloves.|
 
 ## mjeseci|Months, seasons and weather|Mjeseci, godišnja doba i vrijeme
 nm|siječanj|January||U {siječnju}/je/hladno.|It's cold in January.|Croatian has its own month names. In speech many people just number them: prvi mjesec, the first month.
@@ -76,11 +76,11 @@ nnp|leđa|back||Bole/me/{leđa}.|I have backache.|Always plural in Croatian, so 
 nm|želudac|stomach||Boli/me/{želudac}.|I have a stomach ache.|
 nn|srce|heart|❤️|{Srce} mi brzo kuca.|My heart is beating fast.|
 nn|grlo|throat||Boli/me/{grlo}.|I have a sore throat.|
-nm|liječnik|doctor|🩺|Moram ići {liječniku}.|I have to go to the doctor.|Feminine: liječnica. In speech, also doktor and doktorica.
+nm|liječnik|doctor|🩺|Moram ići {liječniku}.|I have to go to the doctor.|Feminine: liječnica. In speech, also doktor and doktorica, and Idem kod doktora.
 nm|lijek|medicine|💊|Uzimam {lijek}/nakon večere.|I take the medicine after dinner.|
 nf|bol|pain|🤕|Imam jaku {bol} u leđima.|I have a bad pain in my back.|
 nf|temperatura|fever; temperature|🤒|Imam {temperaturu}.|I have a temperature.|
-nf|prehlada|cold (illness)|🤧|Imam jaku {prehladu}.|I have a bad cold.|
+nf|prehlada|cold (illness)|🤧|Imam jaku {prehladu}.|I have a bad cold.|People often say it with the adjective: Jako sam prehlađen. A woman says prehlađena.
 nn|zdravlje|health||{Zdravlje} je važno.|Health is important.|
 a|bolestan|ill; sick|🤢|Moj sin je {bolestan}.|My son is ill.|The t drops out: bolestan, but bolesna.
 
@@ -103,7 +103,7 @@ a|sramežljiv|shy|😳|Moj sin je malo {sramežljiv}.|My son is a bit shy.|
 a|ozbiljan|serious|😐|To je {ozbiljan} problem.|It's a serious problem.|
 a|bogat|rich|🤑|Nisam {bogat}, ali sam sretan.|I'm not rich, but I'm happy.|
 a|siromašan|poor||To je {siromašna} zemlja.|It's a poor country.|
-a|oženjen|married (of a man)|💍|{Oženjen} sam deset godina.|I've been married for ten years.|Only for a man. A married woman is udana.
+a|oženjen|married (of a man)|💍|Moj brat je {oženjen}.|My brother is married.|Only for a man. A married woman is udana. To say for how long: U braku sam deset godina.
 a|siguran|sure; safe||Jesi li {siguran}?|Are you sure?|
 a|hrabar|brave||Ti si vrlo {hrabra}!|You are very brave!|
 a|spreman|ready||Jesi li {spremna}?|Are you ready?|For food that is ready, use gotov: Ručak je gotov.

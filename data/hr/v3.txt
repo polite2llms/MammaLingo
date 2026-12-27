@@ -98,13 +98,13 @@ nm|brod|ship; boat|🚢|{Brod} stiže u luku.|The ship is coming into port.|
 nm|taksi|taxi|🚕|Zovem {taksi}.|I'm calling a taxi.|
 nm|tramvaj|tram|🚊|Po gradu/idem/{tramvajem}.|I get around the city by tram.|Zagreb's blue trams are the easiest way to get around.
 nm|kolodvor|station|🚉|Gdje je {kolodvor}?|Where is the station?|
-nf|zračna luka|airport|🛫|Idemo taksijem u {zračnu luku}.|We're going to the airport by taxi.|In everyday speech: aerodrom.
+nf|zračna luka|airport|🛫|Idemo taksijem u {zračnu luku}.|We're going to the airport by taxi.|In everyday speech: aerodrom, with na: Idemo na aerodrom.
 nf|stanica|stop (bus, tram)|🚏|{Stanica}/je/tamo.|The stop is over there.|
 nf|karta|ticket|🎫|{Kartu} za Split, molim.|A ticket to Split, please.|Also a map or a playing card.
 nf|putovnica|passport|🛂|Evo moje {putovnice}.|Here is my passport.|
-nm|kovčeg|suitcase|🧳|{Kovčeg} je težak.|The suitcase is heavy.|
+nm|kovčeg|suitcase|🧳|{Kovčeg} je težak.|The suitcase is heavy.|In speech, also kofer.
 nm|ruksak|backpack|🎒|Nosim mali {ruksak}.|I'm carrying a small backpack.|
-nm|plan grada|city map|🗺️|Imate li {plan grada}?|Do you have a map of the city?|
+nm|plan grada|city map|🗺️|Imate li {plan grada}?|Do you have a map of the city?|Also karta grada.
 nm|peron|platform; track|🛤️|Vlak polazi s {perona} tri.|The train leaves from platform three.|
 nm|polazak|departure||{Polazak} je u devet.|Departure is at nine.|
 nm|dolazak|arrival||{Dolazak} je u deset.|Arrival is at ten.|

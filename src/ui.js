@@ -715,7 +715,7 @@ function useLanguage(code) {
   if (to !== here) history.replaceState(null, '', '#' + to);
   session = null; document.body.classList.remove('in-session'); route(); window.scrollTo(0, 0);
 }
-Object.values(LANGS).forEach(L => picker.append(h('option', {value: L.code}, L.name + (L.beta ? ' (beta)' : ''))));
+Object.values(LANGS).forEach(L => picker.append(h('option', {value: L.code}, L.name)));
 picker.addEventListener('change', () => useLanguage(picker.value));
 let first = null;
 try { first = localStorage.getItem(LANG_KEY); } catch (e) { /* storage unavailable */ }

@@ -493,7 +493,7 @@ function tenseQ(inf, i, typed, tn) {
       const c = clean(g || ''), has = a => (a || []).some(x => clean(x) === c);
       if (same(g || '')) return {ok: true};
       if (has(s.alts)) return {ok: true, soft: L.altNote(ans)};
-      if (has(s.near)) return {ok: true, soft: L.nearNote(ans)};
+      if (has(s.near)) return {ok: true, soft: L.nearNote(ans, tn)};
       if (c && !t.slots.some(x => clean(x.form) === c) && [ans].concat(s.alts).some(x => loose(g) === loose(x))) return {ok: true, soft: 'Right. ' + L.mindShort + ': ' + I(ans) + '.'};
       return {ok: false, why: whyFor(g)};
     };

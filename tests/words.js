@@ -5,7 +5,7 @@ const {run, answer, next, has} = require('./helper.js');
 const TYPED = {
   it: {'il-cane.n': '+il cane|~cane|-la cane|~un cane|-il canne|-il gatto|-il cano|-hund', 'la-citta.n': "+la città|~la citta|~citta'", 'l-acqua.n': "+l'acqua|~l acqua|~lacqua|-la acqua|~acqua", 'lo-zio.n': '+lo zio|-il zio|~zio',
     'tra.x': '+tra|~fra', 'la-via.n': '~la strada', 'il-problema.n': '+il problema|-la problema', 'gli-occhiali.n': '+gli occhiali|-i occhiali', 'il-nonno.n': '-nono|~nonno'},
-  hr: {'kuca.n': '+kuća|~kuca|-kuče|-kuhinja|-pas', 'caj.n': '+čaj|~caj|~ćaj', 'zivjeti.v': '+živjeti|~zivjeti|-živiti', 'rijec.n': '+riječ|~rijec|-riječi|-rječ'}
+  hr: {'kuca.n': '+kuća|~kuca|-kuče|-kuhinja|-pas', 'caj.n': '+čaj|~caj|~ćaj', 'zivjeti.v': '+živjeti|~zivjeti|-živiti', 'rijec.n': '+riječ|~rijec|-riječi|-rječ', 'kovceg.n': '+kovčeg|~kofer', 'momcad.n': '+momčad|~tim'}
 };
 const VERBS = {
   it: {'andare|0': '+vado|-va|-ando', 'alzarsi|0': '+mi alzo|-alzo', 'potere|2': '+può|~puo', 'cercare|1': '+cerchi|-cerci', 'mangiare|3': '+mangiamo|-mangiiamo', 'capire|0': '+capisco|-capo', 'vestirsi|5': '+si vestono'},

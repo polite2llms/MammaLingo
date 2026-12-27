@@ -26,7 +26,7 @@ The tests drive the built page in a browser. `tests/helper.js` serves the page, 
 
 - Work directly on `main`; feature branches are not needed. A cloud session that was given its own branch should stay on it. Anything that reaches `main` deploys the live site, so ask before pushing or merging there.
 - The repository is public. Commit with the owner's GitHub no-reply address, as the existing commits do, and never put a personal or work email address in a commit or a file.
-- Croatian stays marked "beta" (`beta: true` in `src/lang-hr.js`) until a native speaker has reviewed it. Say so when you are unsure of any Croatian you write, and ask the owner before removing the label.
+- A native speaker has checked the points of the Croatian that were in doubt, not every sentence. When you are unsure of any Croatian you write, say so, and add it to `review/flags.js` so that it can be checked too.
 
 ## Architecture
 
@@ -58,5 +58,7 @@ Nothing may ask about the past, future or conditional until the learner knows th
 Short words such as *sam*, *se* and *ću* must come second in the clause. `orders()` in `lang-hr.js` works out every order to accept from the slashes in the example sentence. After changing it or adding slashes, run `node tests/print.js hr orders` and read them, because wrong ones are easy to let through.
 
 ### Learner-facing text
+
+Where textbook grammar and everyday speech differ, teach the textbook form, and make it the expected answer. This also goes for a native speaker's review notes that suggest a colloquial form.
 
 On word cards the translation must stay clearly larger than the example text, just below the size of the word itself. Long translations shrink to fit beside the picture (`--n` and `--fit` in `styles.css`).

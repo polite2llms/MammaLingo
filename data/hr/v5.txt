@@ -1,7 +1,7 @@
 ## priroda|Nature and animals|Priroda i životinje
 nn|more|sea|🌊|Ljeti/idemo/na {more}.|In summer we go to the seaside.|
 nf|plaža|beach|🏖️|{Plaža} je puna ljudi.|The beach is full of people.|
-nf|planina|mountain|⛰️|Zimu/provodimo/u {planinama}.|We spend the winter in the mountains.|
+nf|planina|mountain|⛰️|Zimu/provodimo/u {planini}.|We spend the winter in the mountains.|
 nn|jezero|lake||Plitvička {jezera} su prekrasna.|The Plitvice Lakes are very beautiful.|
 nf|rijeka|river||{Rijeka} teče kroz grad.|The river runs through the city.|Also the name of a city on the coast.
 nm|otok|island|🏝️|Hvar je {otok}.|Hvar is an island.|
@@ -36,7 +36,7 @@ nm|ured|office||Radim u {uredu} do šest.|I work at the office until six.|
 nf|škola|school|🏫|Djeca su u {školi}.|The children are at school.|
 nn|sveučilište|university|🎓|Moja kći studira na {sveučilištu}.|My daughter is at university.|
 nf|lekcija|lesson (in a book)||{Lekcija} je kratka.|The lesson is short.|In a textbook. A lesson you attend is sat.
-nm|učitelj|teacher|🧑‍🏫|{Učitelj} govori polako.|The teacher speaks slowly.|Feminine: učiteljica.
+nm|učitelj|teacher|🧑‍🏫|{Učitelj} govori polako.|The teacher speaks slowly.|Feminine: učiteljica. For older pupils and adults, also nastavnik and nastavnica.
 nm|student|student (at university)|🧑‍🎓|{Student} postavlja pitanje.|The student asks a question.|Only at university. A school pupil is učenik. Feminine: studentica.
 nf|knjiga|book|📘|Čitam {knjigu} na hrvatskom.|I'm reading a book in Croatian.|
 nf|bilježnica|notebook; exercise book|📓|Pišem nove riječi u {bilježnicu}.|I write the new words in my notebook.|
@@ -67,8 +67,8 @@ nf|cijena|price|🏷️|Koja je {cijena}?|What is the price?|
 nm|popust|discount||Imate li {popust}?|Do you have a discount?|
 nf|kreditna kartica|credit card|💳|Mogu li platiti {kreditnom karticom}?|Can I pay by credit card?|
 nf|gotovina|cash|💵|Plaćam {gotovinom}.|I'm paying in cash.|
-nm|ostatak|change (money back)||Zadržite {ostatak}.|Keep the change.|Also the rest or remainder of anything.
-nf|potvrda|receipt; confirmation|🧾|Trebate li {potvrdu}?|Do you need a receipt?|The slip from the till is račun, the same word as the bill.
+nm|ostatak|change (money back)||Zadržite {ostatak}.|Keep the change.|Also the rest or remainder of anything. In a café you can simply say U redu je.
+nf|potvrda|confirmation; receipt||Trebam {potvrdu} rezervacije.|I need a confirmation of the booking.|The slip from the till is račun, the same word as the bill: Želite li račun?
 nm|novčanik|wallet|👛|Ne mogu naći {novčanik}.|I can't find my wallet.|
 nf|veličina|size||Koju {veličinu} nosite?|What size do you take?|
 nm|poklon|present; gift|🎁|Tražim {poklon} za suprugu.|I'm looking for a present for my wife.|
@@ -90,7 +90,7 @@ v|oblačiti se|to get dressed||Djeca se sama {oblače}.|The children get dressed
 v|odmarati se|to rest||Nedjeljom/se/{odmaram}.|On Sundays I rest.|
 v|zabavljati se|to have fun; to enjoy oneself|🥳|Dobro se {zabavljamo}.|We're having a good time.|
 v|osjećati se|to feel (well, ill)||Ne {osjećam} se dobro.|I don't feel well.|
-v|susretati|to meet||U gradu/{susrećem}/prijatelje.|I meet friends in town.|
+v|susretati|to meet; to run into||Često/{susrećem}/susjede.|I often run into the neighbours.|By chance. When you have arranged it, use nalaziti se: U gradu se nalazim s prijateljima.
 v|sjećati se|to remember||Ne {sjećam} se njegovog imena.|I don't remember his name.|
 v|zaboravljati|to forget||Uvijek/{zaboravljam}/kišobran.|I always forget my umbrella.|
 v|putovati|to travel|🧳|Često/{putujem}/poslom.|I often travel for work.|
@@ -110,7 +110,7 @@ v|provoditi|to spend (time)||{Provodimo}/praznike/na moru.|We spend our holidays
 nm|sport|sport|🏅|Bavim/se/{sportom}/tri puta tjedno.|I do sport three times a week.|
 nm|nogomet|football; soccer|⚽|Subotom/igram/{nogomet}.|I play football on Saturdays.|
 nf|utakmica|match; game|🏟️|Večeras/gledam/{utakmicu}.|I'm watching the match tonight.|
-nf|momčad|team||Moja {momčad} uvijek pobjeđuje.|My team always wins.|Feminine, although it ends in a consonant.
+nf|momčad|team||Moja {momčad} uvijek pobjeđuje.|My team always wins.|Feminine, although it ends in a consonant. In speech, also tim.
 nf|lopta|ball|🏐|Pas se igra {loptom}.|The dog plays with the ball.|
 nf|glazba|music|🎵|Slušam klasičnu {glazbu}.|I listen to classical music.|
 nf|pjesma|song|🎶|Znaš li ovu {pjesmu}?|Do you know this song?|Also a poem.
