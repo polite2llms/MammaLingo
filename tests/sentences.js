@@ -1,8 +1,8 @@
 /* Building sentences, the chime and the grab bag. */
 'use strict';
-const {run, answer, next, has} = require('./helper.js');
+const {run, answer, next, has, drawn, TILES} = require('./helper.js');
 run('sentences', async T => {
-  const p = await T.page(), ok = T.ok, log = () => p.evaluate(() => window.__log.splice(0)), levels = () => p.evaluate(() => JSON.stringify(IPP.S().items));
+  const p = await T.page(), ok = T.ok, log = () => p.evaluate(() => window.__log.splice(0)), levels = (x = p) => x.evaluate(() => JSON.stringify(IPP.S().items));
 
   // the few example sentences in the past or future wait until the present is known
   const early = await p.evaluate(() => IPP.ALL.filter(w => IPP.tilesOf(w) && IPP.makeQ(w, 'build').type !== 'build').map(w => w.id).sort());
@@ -41,7 +41,32 @@ run('sentences', async T => {
     await T.go(p, '#sentences'); await log(); await p.click(`button:has-text('${button}')`);
     const s = await T.finish(p, n => n !== 2), wrong = s.filter(x => !x.good).length;
     ok(s.length === 11 && wrong === 1, name + ': ten sentences, and the one missed on purpose comes back once', {questions: s.length, wrong});
+    ok(s.every(x => x.still), name + ': no word moves while a sentence is built');
   }
+
+  // tapping fast: see where the words are once, then tap those spots without looking again
+  await Promise.all([320, 390].map(async width => {
+    const f = await T.page({width}), missed = []; await T.go(f, '#sentences'); await f.click("button:has-text('Build from English')");
+    const line = () => f.evaluate(() => [...document.querySelectorAll('.line .tile')].map(t => t.textContent).join(' '));
+    for (let n = 0; n < 10; n++) {
+      await f.evaluate(() => document.querySelector('.bank').scrollIntoView({block: 'center'})); await drawn(f);
+      const sol = await f.evaluate(TILES), spots = await f.evaluate(sol => {
+        const tiles = [...document.querySelectorAll('.bank .tile')];
+        return sol.map(w => { const r = tiles.splice(tiles.findIndex(t => t.textContent === w), 1)[0].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      }, sol);
+      for (const [x, y] of spots) await f.touchscreen.tap(x, y);
+      if (await line() !== sol.join(' ')) missed.push([sol.join(' '), await line()]);
+      if (!n) {
+        await f.touchscreen.tap(...spots[0]); ok(await line() === sol.join(' '), width + ' px: tapping an empty place does nothing');
+        await f.locator('.line .tile').first().click(); const back = await line();
+        await f.touchscreen.tap(...spots[0]); ok(back === sol.slice(1).join(' ') && await line() === sol.slice(1).concat(sol[0]).join(' '), width + ' px: a word taken back returns to its own place');
+        await f.locator('.line .tile').first().click(); ok(await f.locator('.bank .tile:not(.used)').count() === 3, width + ' px: and only that word');
+      }
+      await f.click("button:has-text('Check')"); await next(f);
+      if (n === 9) ok(!missed.length, width + ' px: ten sentences tapped quickly, every tap on the right word', missed);
+    }
+    await f.close();
+  }));
 
   // the chime comes first, then the voice
   await T.go(p, '#sentences'); await p.click("button:has-text('Build from English')"); await log(); await answer(p); await p.waitForTimeout(800);
@@ -56,11 +81,16 @@ run('sentences', async T => {
   await p.reload(); ok(await p.evaluate("IPP.opt('chime')") === false, 'and it stays off after a reload'); await p.evaluate("IPP.setOpt('chime', true)");
 
   const mix = {}, bad = [];
-  for (let k = 0; k < 25; k++) {
-    await T.go(p, '#today'); await log(); await p.click("button:has-text('Grab bag')"); const s = await T.finish(p);
-    s.forEach((x, i) => { mix[x.kind] = (mix[x.kind] || 0) + 1; if (!x.good) bad.push(x.card); if (i && x.kind.split('-')[0] === s[i - 1].kind.split('-')[0]) bad.push('same area twice running: ' + x.kind); });
-    if (s.length !== 12) bad.push(s.length + ' questions');
-  }
+  await Promise.all([1, 2, 3, 4, 5].map(async () => {           // five learners at once, five grab bags each
+    const g = await T.page(), had = await levels(g);
+    for (let k = 0; k < 5; k++) {
+      await T.go(g, '#today'); await g.evaluate(() => window.__log.splice(0)); await g.click("button:has-text('Grab bag')"); const s = await T.finish(g);
+      s.forEach((x, i) => { mix[x.kind] = (mix[x.kind] || 0) + 1; if (!x.good) bad.push(x.card); if (!x.still) bad.push('words moved'); if (i && x.kind.split('-')[0] === s[i - 1].kind.split('-')[0]) bad.push('same area twice running: ' + x.kind); });
+      if (s.length !== 12) bad.push(s.length + ' questions');
+    }
+    if (had !== await levels(g)) bad.push('the review schedule changed');
+    await g.close();
+  }));
   ok(!bad.length, '25 grab bags: 12 questions, never the same area twice running, every right answer accepted', bad.length ? bad.slice(0, 3) : mix);
   ok(before === await levels(), 'sentences and grab bags leave the review schedule alone');
 

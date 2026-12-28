@@ -65,14 +65,21 @@ const has = async (p, sel) => (await p.locator(sel).count()) > 0;
 const text = async (p, sel) => (await has(p, sel)) ? (await p.locator(sel).first().textContent()).trim() : '';      // textContent: innerText would give the capitals of the styling
 const exactly = t => new RegExp('^' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$');
 
-/* Answers the question on screen, right or wrong, and says what it was. */
+/* Waits until the page has been drawn. Only then does a sentence have its full height, and the words their places. */
+const drawn = p => p.evaluate(async () => { for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame); });
+/* Where the words to choose from are on the page. */
+const places = async p => { await drawn(p); return p.evaluate(() => [...document.querySelectorAll('.bank .tile')].map(t => { const r = t.getBoundingClientRect(); return Math.round(r.left + scrollX) + ',' + Math.round(r.top + scrollY); }).join(' ')); };
+
+/* Answers the question on screen, right or wrong, and says what it was. still: no word moved while a sentence was built. */
 async function answer(p, right = true) {
   const instr = await text(p, '.instr'), gq = await text(p, '.gq'), stuck = async () => { throw Error('No answer found for: ' + await p.locator('.card').innerText()); };
-  const word = gq ? 'grammar' : await has(p, '.vp') ? 'verb' : 'word'; let kind = word;
+  const word = gq ? 'grammar' : await has(p, '.vp') ? 'verb' : 'word'; let kind = word, still = true;
   if (await has(p, '.bank .tile')) {
     kind = await has(p, '.en-prompt') ? 'sentence-en' : 'sentence-ear';
     const sol = await p.evaluate(TILES) || await stuck();
-    for (const t of right ? sol : sol.slice().reverse()) await p.locator('.bank .tile').filter({hasText: exactly(t)}).first().click();
+    const before = await places(p);
+    for (const t of right ? sol : sol.slice().reverse()) await p.locator('.bank .tile:not(.used)').filter({hasText: exactly(t)}).first().click();
+    still = before === await places(p);
     await p.click("button:has-text('Check')");
   } else if (await has(p, '.optb')) {
     const i = await p.evaluate(SOLVE); if (i < 0) await stuck();
@@ -82,7 +89,7 @@ async function answer(p, right = true) {
     await p.fill('#answer', a); await p.click(".typed button:has-text('Check')");
   } else await p.click("button:has-text('Show me')");
   const good = await has(p, '.fb.good');
-  return {kind, instr, gq, good, card: good === right ? '' : await p.locator('.card').innerText()};
+  return {kind, instr, gq, good, still, card: good === right ? '' : await p.locator('.card').innerText()};
 }
 const next = p => p.locator('.after .btn.primary').click();
 
@@ -126,4 +133,4 @@ async function run(name, test) {
   }
   console.log(fails ? `${name}: ${fails} FAILED` : `${name}: ALL PASSED`); process.exitCode = fails ? 1 : 0;
 }
-module.exports = {run, answer, next, has, text, launch, serve, DIST};
+module.exports = {run, answer, next, has, text, drawn, TILES, launch, serve, DIST};

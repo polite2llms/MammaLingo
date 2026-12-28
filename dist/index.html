@@ -173,6 +173,7 @@ textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;overfl
 .bank{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
 .tile{min-height:46px;padding:11px 14px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:9px;background:var(--surface);font:600 1.2rem/1 var(--display);cursor:pointer}
 .tile:disabled{color:var(--ink);opacity:.85;cursor:default}
+.tile.used{border-style:dashed;background:none;color:transparent;cursor:default}
 .after{display:grid;gap:14px;margin-top:18px}
 .after:empty{display:none}
 .fb{padding:10px 14px;border-left:5px solid;border-radius:0 10px 10px 0;animation:rise .22s ease-out}
@@ -2986,13 +2987,21 @@ function renderQ(step) {
       card.querySelectorAll('.tile').forEach(t => t.disabled = true); check.disabled = true;
       const r = q.check(seq); line.classList.add(r.ok ? 'right' : 'wrong'); finish(r);
     };
+    // Nothing in the bank may move while the sentence is built, so that words can be tapped quickly: a used word leaves its
+    // place empty, and the line is as tall as the bank from the start, so that a second row of words does not push it down.
     A.shuffle(q.solution.concat(q.extras)).forEach(word => {
-      const t = h('button', {class: 'tile', type: 'button', onclick: () => {
-        if (answered) return;
-        (t.parentNode === bank ? line : bank).append(t); check.disabled = q.extras.length ? !line.children.length : bank.children.length > 0;
+      const place = h('button', {class: 'tile', type: 'button', onclick: () => {
+        if (answered || place.classList.contains('used')) return;
+        const t = h('button', {class: 'tile', type: 'button', onclick: () => { if (!answered) { t.remove(); used(false); } }}, word);
+        line.append(t); used(true);
       }}, word);
-      bank.append(t);
+      const used = on => {
+        place.classList.toggle('used', on); place.setAttribute('aria-disabled', String(on));
+        check.disabled = line.children.length < (q.extras.length ? 1 : q.solution.length);
+      };
+      bank.append(place);
     });
+    new ResizeObserver(() => { line.style.minHeight = bank.offsetHeight + 20 + 'px'; }).observe(bank);      // 20: the line's padding and border
     zone.append(line, bank, h('div', {class: 'row'}, check, h('button', {class: 'btn quiet', type: 'button', onclick: () => done(true)}, 'Show me')));
   }
   return card;
