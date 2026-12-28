@@ -55,7 +55,7 @@ Nothing may ask about the past, future or conditional until the learner knows th
 
 ### Speaking
 
-`listen.js` works around what iPhones were seen to do; its opening comment has the details. On iPhones and iPads the page must speak before it listens, and must never call `stop()` or `abort()`: otherwise later turns can hear nothing. Never wait for the browser to say that the learner has finished, because it can take seconds or not happen at all. `judgeSpoken` in `core.js` marks what was heard, and recognition writes numbers as digits.
+`listen.js` works around what iPhones were seen to do; its opening comment has the details. On iPhones and iPads the page must speak just before it listens (almost silently, with a beep to hear instead), must not speak or start another turn until the browser has fired `end`, and must not call `stop()` or `abort()` except on a turn that never ends: otherwise later turns can hear nothing. `hearing.free(go)` waits for that, and `speech.say` uses it. Mark the answer without waiting, because `end` can take seconds or not come at all. *Copy microphone log* on the Sentences screen shows what the browser did; ask for it when a turn goes wrong. `judgeSpoken` in `core.js` marks what was heard, and recognition writes numbers as digits.
 
 `tests/speaking.js` only replays that behaviour with a stand-in. Changes to `listen.js` need a try on a real iPhone, so say so when that has not been done.
 

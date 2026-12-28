@@ -152,6 +152,7 @@ function viewToday() {
 }
 
 /* ---------- sentences ---------- */
+const MIC_NOTE = 'Your browser may send what you say to its maker, such as Apple, Google or Microsoft, to turn it into text. This page does not keep it.';
 function viewSentences() {
   const voice = A.speech.usable();
   return [h('a', {class: 'back', href: '#today'}, '← Today'), h('h1', null, 'Sentences'),
@@ -168,7 +169,11 @@ function viewSentences() {
         h('span', null, 'Say it in ' + A.name), h('small', null, 'read it in English, say it in ' + A.name)),
       h('button', {class: 'btn wide primary', type: 'button', onclick: () => startSentences('read', 'Reading aloud')},
         h('span', null, 'Read it aloud'), h('small', null, 'see the sentence in ' + A.name + ' and say it'))),
-    hearing.usable() ? h('p', {class: 'hint'}, 'Your browser may send what you say to its maker, such as Apple, Google or Microsoft, to turn it into text. This page does not keep it. It checks which words were understood, not your accent.') : null,
+    hearing.usable() ? h('p', {class: 'hint'}, MIC_NOTE + ' It checks which words were understood, not your accent.') : null,
+    hearing.report() ? h('button', {class: 'linkish', type: 'button', onclick: ev => {      // for as long as iPhones sometimes hear nothing
+      const b = ev.currentTarget, done = ok => { b.textContent = ok ? 'Copied. Paste it into a message.' : 'Could not copy the log'; };
+      try { navigator.clipboard.writeText(hearing.report()).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+    }}, 'Copy microphone log') : null,
     h('p', {class: 'hint'}, 'Ten sentences at a time, from words you have met. Until you have met enough, the rest come from the next units. This does not change your review schedule.')];
 }
 
@@ -551,7 +556,7 @@ function renderQ(step) {
         h('button', {class: 'btn quiet', type: 'button', onclick: () => { if (!answered) submit(''); }}, 'Show me')));
     zone.append(form);
     setTimeout(() => { try { input.focus({preventScroll: true}); } catch (e) { /* ignore */ } }, 30);
-  } else if (q.mode === 'speak') zone.append(...speakZone(q, card, finish));
+  } else if (q.mode === 'speak') zone.append(...speakZone(q, card, finish, step.swap && (() => { hearing.drop(); session.steps[session.i] = step.swap(); renderSession(); })));
   else {
     const line = h('div', {class: 'line', lang: A.lang, 'aria-label': 'Your sentence'}), bank = h('div', {class: 'bank', lang: A.lang});
     const check = h('button', {class: 'btn primary', type: 'button', disabled: true, onclick: () => done(false)}, 'Check');
@@ -581,7 +586,7 @@ function renderQ(step) {
   return card;
 }
 /* A sentence to say aloud. Nothing is marked wrong until the learner gives up: they can try as often as they like. Where the browser cannot
-   listen, they compare for themselves. */
+   listen, they compare for themselves. swap, in the grab bag: puts a question without speaking in its place. */
 const NOT_HEARD = {
   silent: 'Nothing was heard. Try again, a little louder.',
   denied: 'This page may not use the microphone. Allow it in the browser\u2019s settings; on an iPhone, also turn on Dictation under Settings, General, Keyboard. Until then, say it and compare for yourself.',
@@ -589,12 +594,13 @@ const NOT_HEARD = {
   unsupported: 'This browser cannot listen to this language. Say it and compare for yourself.',
   failed: 'The browser could not listen. Say it and compare for yourself.'
 };
-function speakZone(q, card, finish) {
+function speakZone(q, card, finish, swap) {
   const line = h('p', {class: 'spoken', lang: A.lang}), status = h('p', {class: 'heard', role: 'status'}), row = h('div', {class: 'row'}), model = q.read && A.speech.usable() ? sayBtn(q.full) : null;
+  const quietly = swap ? h('button', {class: 'linkish', type: 'button', onclick: swap}, 'Can\u2019t speak now') : null, hint = hearing.usable() && !A.opt('mic') ? h('p', {class: 'hint'}, MIC_NOTE) : null;
   const btn = (text, go, main) => h('button', {class: 'btn ' + (main ? 'primary' : 'quiet'), type: 'button', onclick: go}, text);
   const say = (html, on) => { status.innerHTML = html; status.classList.toggle('on', !!on); };
   const mark = (t, as) => h('span', {class: as || null}, t);
-  const end = res => { say(''); row.replaceChildren(); if (model) model.disabled = false; finish(res); };
+  const end = res => { say(''); [quietly, hint].forEach(x => x && x.remove()); row.replaceChildren(); if (model) model.disabled = false; finish(res); };
   let quiet = 0;
   /* Reading aloud, the words of the sentence light up; otherwise what was heard is shown. Missed words are marked once the turn is over. */
   const paint = (r, over) => {
@@ -611,9 +617,10 @@ function speakZone(q, card, finish) {
     }, true));
   };
   const start = () => {
+    A.setOpt('mic', true); if (hint) hint.remove();
     paint(null); say('Getting ready\u2026'); if (model) model.disabled = true;
     const turn = hearing.listen(A.L.bcp, {
-      ready: () => say('Listening\u2026', true),
+      beep: A.beep, ready: () => say('Listening\u2026', true),
       words: text => { const r = q.check(text); paint(r); if (r.all) turn.done(); },
       end: (how, text) => {
         if (!card.isConnected) return; if (model) model.disabled = false;
@@ -628,7 +635,7 @@ function speakZone(q, card, finish) {
   };
   paint(null);
   if (hearing.usable()) row.append(speakBtn('Speak'), showMe()); else alone('Say it aloud, then hear it.');
-  return model ? [h('div', {class: 'read-row'}, line, model), status, row] : [line, status, row];
+  return [model ? h('div', {class: 'read-row'}, line, model) : line, status, row, quietly, hint].filter(Boolean);
 }
 function renderSummary() {
   const s = session, out = [];
@@ -658,7 +665,8 @@ function wordStep(w, type, ctx) {
     else if (ctx.learn && !ok) A.slip(w.id);
   };
   step.again = () => ctx.extras ? wordStep(w, type, {retry: true, extras: ctx.extras}) : wordStep(w, A.easier(w), {retry: true});
-  if (ctx.spoken) step.again = ctx.retry ? null : () => wordStep(w, type, {retry: true, spoken: true});      // once more is enough
+  if (ctx.spoken) step.again = ctx.retry ? null : () => wordStep(w, type, {retry: true, spoken: true, swap: ctx.swap});      // once more is enough
+  if (ctx.swap) step.swap = () => wordStep(w, 'build', {practice: true, retry: ctx.retry, extras: 2});
   return step;
 }
 function startLearn(unit) {
@@ -684,8 +692,9 @@ function startPractice(words, title) {
   const set = A.shuffle(words.slice()).slice(0, 20);
   run({title: 'Practice · ' + title, kind: 'practice', steps: set.map(w => wordStep(w, A.chooseType(w, 1 + Math.floor(Math.random() * 4)), {practice: true}))});
 }
+const sentenceStep = (w, type, swap) => wordStep(w, type, type === 'say' || type === 'read' ? {practice: true, spoken: true, swap: swap} : {practice: true, extras: 2});
 function startSentences(type, title) {
-  run({title: title, kind: 'sentences', steps: A.sentenceWords(10).map(w => wordStep(w, type, type === 'say' || type === 'read' ? {practice: true, spoken: true} : {practice: true, extras: 2}))});
+  run({title: title, kind: 'sentences', steps: A.sentenceWords(10).map(w => sentenceStep(w, type))});
 }
 function verbStep(p, retry) {
   return {t: 'q', retry: retry, make: () => A.verbQ(p.inf, p.i, A.opt('typing') && !retry, p.tn),
@@ -699,12 +708,12 @@ function startDrill(group, title) {
 function startGrabBag() {
   const rounds = 3, sents = A.sentenceWords(rounds), steps = [];
   const wordType = w => { let t; do t = A.chooseType(w, 1 + Math.floor(Math.random() * 4)); while (/build/.test(t)); return t; };   // sentences have their own turn
-  const sentType = i => (i % 2 && A.speech.usable()) ? 'listen_build' : 'build';
+  const kinds = A.shuffle(['build', A.speech.usable() ? 'listen_build' : 'build', hearing.usable() ? pickOne(['say', 'read']) : 'build']);      // one to say aloud
   const verbs = A.drillItems('all', rounds), met = A.shuffle(A.metGroups());      // up to two of the three from tenses already practised
   met.slice(0, 2).forEach((g, k) => { verbs[k] = A.drillItems(g, 1)[0]; });
   const areas = [
     A.practiceWords(rounds, sents).map(w => wordStep(w, wordType(w), {practice: true})),
-    sents.map((w, i) => wordStep(w, sentType(i), {practice: true, extras: 2})),
+    sents.map((w, i) => sentenceStep(w, kinds[i], true)),
     verbs.map(p => verbStep(p, false)),
     A.shuffle([].concat(...A.LESS.grammar.concat(A.LESS.verbs).filter(l => !l.tense || A.S().gram[l.id]).map(l => l.questions || []))).slice(0, rounds).map(grammarStep)
   ];
@@ -739,7 +748,7 @@ function route() {
   app.replaceChildren(...view.filter(Boolean));
   tabs.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
-window.addEventListener('hashchange', () => { if (session) { session = null; document.body.classList.remove('in-session'); } route(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { hearing.drop(); if (session) { session = null; document.body.classList.remove('in-session'); } route(); window.scrollTo(0, 0); });
 document.addEventListener('keydown', ev => {
   if (!session || ev.metaKey || ev.ctrlKey || ev.altKey) return;
   const step = session.steps[session.i];
@@ -776,7 +785,7 @@ function useLanguage(code) {
   A = IPP = course(code); picker.value = code;
   if (!from) return;
   try { localStorage.setItem(LANG_KEY, code); } catch (e) { /* storage unavailable: the choice lasts for this visit */ }
-  try { window.speechSynthesis.cancel(); } catch (e) { /* no speech here */ }
+  hearing.drop(); try { window.speechSynthesis.cancel(); } catch (e) { /* no speech here */ }
   /* Stay in the same place: unit 5 leads to unit 5. Lessons differ, so those go back to their list. */
   const u = here.indexOf('unit-') === 0 ? from.UNIT_BY_ID[here.slice(5)] : null;
   const to = u && A.UNITS[u.n - 1] ? 'unit-' + A.UNITS[u.n - 1].id : here.indexOf('verbo-') === 0 ? 'verbs' : here.indexOf('regola-') === 0 ? 'grammar' : here;

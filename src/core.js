@@ -51,7 +51,7 @@ for (const g in L.tenseGroups) { const [tn, has] = L.tenseGroups[g]; TENSE_GROUP
 
 /* ---------- saved progress ---------- */
 const LS_KEY = L.key;          // every language keeps its own
-const DEFAULTS = {pics: true, typing: true, autoplay: true, chime: true, newPer: 6, revPer: 20, rate: 0.9, voice: '', engine: 'device'};
+const DEFAULTS = {pics: true, typing: true, autoplay: true, chime: true, newPer: 6, revPer: 20, rate: 0.9, voice: '', engine: 'device', mic: false};      // mic: has used the microphone, so has seen the note about it
 function fresh() { return {v: 1, items: {}, verbs: {}, gram: {}, resetAt: 0, opts: {}}; }
 let S = fresh();
 try {
@@ -283,6 +283,7 @@ const speech = {
       return true;
     }
     if (!this.synth || this.state === 'none') return false;
+    if (hearing.busy()) { hearing.free(() => this.say(text, slow, auto)); return true; }      // an iPhone that still listens must not hear a voice
     try {
       if (this.synth.speaking || this.synth.pending) this.synth.cancel();
       const u = new SpeechSynthesisUtterance(t);
@@ -301,24 +302,29 @@ const speech = {
 /* ---------- a short chime for a right answer, made on the spot so there is no sound file to load ---------- */
 const CHIMES = [[523.25, 659.25, 783.99], [587.33, 739.99, 880], [659.25, 783.99, 1046.5], [783.99, 1046.5]];
 let audio = null, lastChime = -1;
-/* Plays one of the chimes, never the same twice running. Returns how many milliseconds the voice should wait for it. */
-function chime() {
+function play(notes) {
   const AC = window.AudioContext || window.webkitAudioContext;
-  if (!opt('chime') || !AC) return 0;
+  if (!AC) return false;
   try {
     audio = audio || new AC();
     if (audio.state !== 'running') audio.resume().catch(() => { /* sound not allowed here */ });
-    let k; do k = Math.floor(Math.random() * CHIMES.length); while (k === lastChime);
-    lastChime = k;
-    CHIMES[k].forEach((freq, i) => {
+    notes.forEach((freq, i) => {
       const osc = audio.createOscillator(), vol = audio.createGain(), t = audio.currentTime + 0.02 + i * 0.09;
       osc.type = 'triangle'; osc.frequency.value = freq;
       vol.gain.setValueAtTime(0.0001, t); vol.gain.exponentialRampToValueAtTime(0.18, t + 0.015); vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
       osc.connect(vol); vol.connect(audio.destination); osc.start(t); osc.stop(t + 0.42);
     });
-    return CHIMES[k].length * 90 + 250;
-  } catch (e) { return 0; }
+    return true;
+  } catch (e) { return false; }
 }
+/* Plays one of the chimes, never the same twice running. Returns how many milliseconds the voice should wait for it. */
+function chime() {
+  if (!opt('chime')) return 0;
+  let k; do k = Math.floor(Math.random() * CHIMES.length); while (k === lastChime);
+  lastChime = k; return play(CHIMES[k]) ? CHIMES[k].length * 90 + 250 : 0;
+}
+/* Speak now: one note, lower than any chime. */
+function beep() { play([440]); }
 
 /* ---------- questions ---------- */
 function distractors(w, n, extra) {
@@ -602,7 +608,7 @@ function grammarQ(item) {
 }
 
 return {L, lang: L.code, name: L.name, LESS, UNITS, UNIT_BY_ID, WORDS, ALL, VERBS, VERB_GROUPS, VERB_WORD, TENSE_VERBS, TENSE_GROUPS, tenses: L.tenses, tense: L.tense, PRON, GAPS, DAY, HOUR,
-  S: () => S, opt, setOpt, storageOK: () => storageOK, sync, speech, chime,
+  S: () => S, opt, setOpt, storageOK: () => storageOK, sync, speech, chime, beep,
   esc, cap, shuffle, clean, posLabel, adjForms, conj, formParts, verbInfo,
   level, recOf, learn, know, knowSpread, findKnown, forget, gradeRight, gradeWrong, slip, counts, dueWords, isDue,
   verbMark, gramMark, resetAll, exportCode, importCode,

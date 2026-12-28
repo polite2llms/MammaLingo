@@ -317,55 +317,76 @@ const dot = s => /[?!.]$/.test(s) ? ' ' : '. ';
 
 /* MammaLingo: listening to the learner, with the speech recognition that comes with the browser. It knows no language.
    Tried on an iPhone (iOS 27.2) and in Edge in December 2026:
-   - An iPhone can start to listen and then hear nothing (https://bugs.webkit.org/show_bug.cgi?id=321436). Right after the page had spoken
-     it always heard, so on iPhones and iPads the page says "Your turn" first. Cutting a turn short is said to leave all later ones deaf,
-     so there it is never done: the old turn runs out by itself, and nobody listens to it any more.
-   - Browsers notice late, or never, that someone has finished. So the page decides that itself. */
+   - An iPhone can start to listen and then hear nothing (https://bugs.webkit.org/show_bug.cgi?id=321436). Three things are said to help,
+     and the page does them on iPhones and iPads. It speaks just before it listens: almost silently and under a beep, or "Your turn"
+     aloud after a turn in which nothing was heard. It says nothing while the browser still listens, which goes on for seconds after the
+     learner has finished. And it lets each turn run out by itself before the next one starts. Only a turn that does not end is cut short.
+   - Browsers notice late, or never, that someone has finished. So the page decides that itself, and marks the answer without waiting. */
 const hearing = (() => {
   const Recognizer = window.SpeechRecognition || window.webkitSpeechRecognition, synth = window.speechSynthesis, ua = navigator.userAgent;
   const apple = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);      // every browser there is Safari underneath
   const PAUSE = 3000, SILENCE = 9000, ASKING = 30000;      // after the last word; when nothing is heard; while the browser asks for the microphone
+  const LATE = 7000, DEAF = 12000;                         // on iPhones, how long a turn may take to end: after its last word, or from its start when it heard nothing
   const TROUBLE = {'not-allowed': 'denied', 'service-not-allowed': 'denied', 'audio-capture': 'denied', network: 'offline', 'language-not-supported': 'unsupported', 'no-speech': 'silent'};
-  let live = null, turn = null;                            // what the browser is still busy with, and the turn we care about
+  const log = [];                                          // what happened in the last turns, for finding out why one went wrong
+  let live = null, turn = null, aloud = false, held = 0;   // what the browser is still busy with, the turn we care about, whether to speak up before the next, and what waits for the browser
 
-  function drop() { if (turn) turn.leave(); }              // forget the turn, for example because the learner went on
-  /* Listens for one sentence. on.ready(): speak now. on.words(text): all that was heard so far. on.end(how, text): 'pause' or 'done' after
+  /* Does something once the browser has stopped listening. Only the last thing asked for is kept. */
+  function free(go) {
+    clearTimeout(held);
+    if (!live) return go();
+    if (Date.now() > live.limit) {
+      if (live.cut) { live = null; return go(); }
+      live.cut = true; live.limit = Date.now() + 1000; live.note('cut short'); try { live.rec.abort(); } catch (e) { /* had ended */ }
+    }
+    held = setTimeout(free, 50, go);
+  }
+  function drop() { clearTimeout(held); if (turn) turn.leave(); }      // forget the turn, for example because the learner went on
+  /* Listens for one sentence. on.beep(): make the sound that comes before listening, on iPhones. on.ready(): speak now. on.words(text): all that was heard so far. on.end(how, text): 'pause' or 'done' after
      words, otherwise 'silent', 'denied', 'offline', 'unsupported' or 'failed'. Returns the turn; done() ends it. */
   function listen(lang, on) {
     drop(); if (synth && (synth.speaking || synth.pending)) synth.cancel();
+    const asked = Date.now(), events = [], note = what => { events.push((Date.now() - asked) + ' ' + what); };
+    log.push({at: new Date().toTimeString().slice(0, 8), lang, events}); if (log.length > 40) log.shift();
     let over = false, timer = 0, heard = '', rec = null, again = true;
-    const leave = () => { over = true; clearTimeout(timer); if (turn === me) turn = null; if (rec && !apple) try { rec.abort(); } catch (e) { /* had ended */ } };
-    const end = how => { if (!over) { leave(); on.end(how, heard); } };
+    const leave = () => { over = true; clearTimeout(timer); if (turn === me) turn = null; if (rec && !apple) { if (live && live.rec === rec) live.limit = Date.now() + 1500; try { rec.abort(); } catch (e) { /* had ended */ } } };
+    const end = how => { if (!over) { note('page: ' + how); leave(); aloud = !heard; on.end(how, heard); } };
     const wait = (ms, how) => { clearTimeout(timer); timer = setTimeout(end, ms, how); };
     const begin = () => {
       if (over) return;
-      const r = rec = live = new Recognizer();
+      const r = rec = new Recognizer(), mine = live = {rec: r, note, limit: Date.now() + ASKING, cut: false}, last = ms => { if (!mine.cut) mine.limit = Date.now() + ms; };
       r.lang = lang; r.interimResults = true; r.maxAlternatives = 1; r.continuous = !apple;      // otherwise Edge stops at a comma
-      r.onstart = () => { if (!over && !heard) { on.ready(); wait(SILENCE, 'silent'); } };
+      ['audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch'].forEach(k => { r['on' + k] = () => note(k); });
+      r.onstart = () => { note('start'); last(DEAF); if (!over && !heard) { on.ready(); wait(SILENCE, 'silent'); } };
       r.onresult = e => {
         const t = Array.from(e.results, x => x[0].transcript).join(' ').replace(/\s+/g, ' ').trim();
-        if (!over && t && t !== heard) { heard = t; wait(PAUSE, 'pause'); on.words(t); }
+        note('"' + t + '"');
+        if (!over && t && t !== heard) { heard = t; last(LATE); wait(PAUSE, 'pause'); on.words(t); }
       };
       r.onerror = e => {
-        if (over || r !== rec) return;
-        if (e.error === 'aborted' && again && !heard) { again = false; rec = null; setTimeout(cue, 400); return; }      // the turn before was in the way
+        note('error ' + e.error); if (over || r !== rec) return;
+        if (e.error === 'aborted' && again && !heard) { again = false; rec = null; setTimeout(() => { if (!over) free(() => cue(true)); }, 400); return; }
         end(TROUBLE[e.error] || (heard ? 'pause' : 'failed'));
       };
-      r.onend = () => { if (live === r) live = null; if (r === rec) end(heard ? 'pause' : 'silent'); };
+      r.onend = () => { note('end'); if (live === mine) live = null; if (r === rec) end(heard ? 'pause' : 'silent'); };
       wait(ASKING, 'silent');
-      try { r.start(); } catch (e) { live = null; end('failed'); }
+      try { r.start(); } catch (e) { note('refused'); live = null; end('failed'); }
     };
-    const cue = () => {
+    /* told: the learner has already been told to speak, so do not say it twice. */
+    const cue = told => {
       if (over) return; if (!apple || !synth) return begin();
-      let said = false; const go = () => { if (!said) { said = true; begin(); } };
-      const u = me.voice = new SpeechSynthesisUtterance('Your turn.');      // held, so the browser cannot drop it
-      u.lang = 'en-US'; u.onend = u.onerror = go; setTimeout(go, 2500); synth.speak(u);
+      const loud = aloud && !told; let said = false; const go = how => { if (!said) { said = true; note('voice ' + how); begin(); } };
+      const u = me.voice = new SpeechSynthesisUtterance(loud ? 'Your turn.' : 'OK');      // held, so the browser cannot drop it
+      if (!loud) u.volume = 0.02; if (!loud && !told) on.beep();
+      note(loud ? 'says your turn' : told ? 'faint voice' : 'beep and faint voice');
+      u.lang = 'en-US'; u.onend = () => go('ended'); u.onerror = () => go('failed'); setTimeout(go, 2500, 'too slow'); synth.speak(u);
     };
-    const queue = n => { if (live && n && !over) setTimeout(queue, 250, n - 1); else cue(); };      // give the turn before up to 1.5 s to run out
     const me = turn = {leave, done: () => end('done')};
-    queue(6); return me;
+    if (live) note('waits for the turn before');
+    free(() => cue(false)); return me;
   }
-  return {usable: () => !!Recognizer, listen, drop};
+  const report = () => log.length ? ['MammaLingo microphone log', ua].concat(log.map((x, i) => (i + 1) + '. ' + x.at + ' ' + x.lang + ': ' + x.events.join(' | '))).join('\n') : '';
+  return {usable: () => !!Recognizer, listen, drop, free, report, busy: () => apple && !!live};
 })();
 
 /* Grammar and verb lessons. Italian examples sit in <i> tags: the page makes them tappable to hear. */
@@ -1975,7 +1996,7 @@ for (const g in L.tenseGroups) { const [tn, has] = L.tenseGroups[g]; TENSE_GROUP
 
 /* ---------- saved progress ---------- */
 const LS_KEY = L.key;          // every language keeps its own
-const DEFAULTS = {pics: true, typing: true, autoplay: true, chime: true, newPer: 6, revPer: 20, rate: 0.9, voice: '', engine: 'device'};
+const DEFAULTS = {pics: true, typing: true, autoplay: true, chime: true, newPer: 6, revPer: 20, rate: 0.9, voice: '', engine: 'device', mic: false};      // mic: has used the microphone, so has seen the note about it
 function fresh() { return {v: 1, items: {}, verbs: {}, gram: {}, resetAt: 0, opts: {}}; }
 let S = fresh();
 try {
@@ -2207,6 +2228,7 @@ const speech = {
       return true;
     }
     if (!this.synth || this.state === 'none') return false;
+    if (hearing.busy()) { hearing.free(() => this.say(text, slow, auto)); return true; }      // an iPhone that still listens must not hear a voice
     try {
       if (this.synth.speaking || this.synth.pending) this.synth.cancel();
       const u = new SpeechSynthesisUtterance(t);
@@ -2225,24 +2247,29 @@ const speech = {
 /* ---------- a short chime for a right answer, made on the spot so there is no sound file to load ---------- */
 const CHIMES = [[523.25, 659.25, 783.99], [587.33, 739.99, 880], [659.25, 783.99, 1046.5], [783.99, 1046.5]];
 let audio = null, lastChime = -1;
-/* Plays one of the chimes, never the same twice running. Returns how many milliseconds the voice should wait for it. */
-function chime() {
+function play(notes) {
   const AC = window.AudioContext || window.webkitAudioContext;
-  if (!opt('chime') || !AC) return 0;
+  if (!AC) return false;
   try {
     audio = audio || new AC();
     if (audio.state !== 'running') audio.resume().catch(() => { /* sound not allowed here */ });
-    let k; do k = Math.floor(Math.random() * CHIMES.length); while (k === lastChime);
-    lastChime = k;
-    CHIMES[k].forEach((freq, i) => {
+    notes.forEach((freq, i) => {
       const osc = audio.createOscillator(), vol = audio.createGain(), t = audio.currentTime + 0.02 + i * 0.09;
       osc.type = 'triangle'; osc.frequency.value = freq;
       vol.gain.setValueAtTime(0.0001, t); vol.gain.exponentialRampToValueAtTime(0.18, t + 0.015); vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
       osc.connect(vol); vol.connect(audio.destination); osc.start(t); osc.stop(t + 0.42);
     });
-    return CHIMES[k].length * 90 + 250;
-  } catch (e) { return 0; }
+    return true;
+  } catch (e) { return false; }
 }
+/* Plays one of the chimes, never the same twice running. Returns how many milliseconds the voice should wait for it. */
+function chime() {
+  if (!opt('chime')) return 0;
+  let k; do k = Math.floor(Math.random() * CHIMES.length); while (k === lastChime);
+  lastChime = k; return play(CHIMES[k]) ? CHIMES[k].length * 90 + 250 : 0;
+}
+/* Speak now: one note, lower than any chime. */
+function beep() { play([440]); }
 
 /* ---------- questions ---------- */
 function distractors(w, n, extra) {
@@ -2526,7 +2553,7 @@ function grammarQ(item) {
 }
 
 return {L, lang: L.code, name: L.name, LESS, UNITS, UNIT_BY_ID, WORDS, ALL, VERBS, VERB_GROUPS, VERB_WORD, TENSE_VERBS, TENSE_GROUPS, tenses: L.tenses, tense: L.tense, PRON, GAPS, DAY, HOUR,
-  S: () => S, opt, setOpt, storageOK: () => storageOK, sync, speech, chime,
+  S: () => S, opt, setOpt, storageOK: () => storageOK, sync, speech, chime, beep,
   esc, cap, shuffle, clean, posLabel, adjForms, conj, formParts, verbInfo,
   level, recOf, learn, know, knowSpread, findKnown, forget, gradeRight, gradeWrong, slip, counts, dueWords, isDue,
   verbMark, gramMark, resetAll, exportCode, importCode,
@@ -2687,6 +2714,7 @@ function viewToday() {
 }
 
 /* ---------- sentences ---------- */
+const MIC_NOTE = 'Your browser may send what you say to its maker, such as Apple, Google or Microsoft, to turn it into text. This page does not keep it.';
 function viewSentences() {
   const voice = A.speech.usable();
   return [h('a', {class: 'back', href: '#today'}, '← Today'), h('h1', null, 'Sentences'),
@@ -2703,7 +2731,11 @@ function viewSentences() {
         h('span', null, 'Say it in ' + A.name), h('small', null, 'read it in English, say it in ' + A.name)),
       h('button', {class: 'btn wide primary', type: 'button', onclick: () => startSentences('read', 'Reading aloud')},
         h('span', null, 'Read it aloud'), h('small', null, 'see the sentence in ' + A.name + ' and say it'))),
-    hearing.usable() ? h('p', {class: 'hint'}, 'Your browser may send what you say to its maker, such as Apple, Google or Microsoft, to turn it into text. This page does not keep it. It checks which words were understood, not your accent.') : null,
+    hearing.usable() ? h('p', {class: 'hint'}, MIC_NOTE + ' It checks which words were understood, not your accent.') : null,
+    hearing.report() ? h('button', {class: 'linkish', type: 'button', onclick: ev => {      // for as long as iPhones sometimes hear nothing
+      const b = ev.currentTarget, done = ok => { b.textContent = ok ? 'Copied. Paste it into a message.' : 'Could not copy the log'; };
+      try { navigator.clipboard.writeText(hearing.report()).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+    }}, 'Copy microphone log') : null,
     h('p', {class: 'hint'}, 'Ten sentences at a time, from words you have met. Until you have met enough, the rest come from the next units. This does not change your review schedule.')];
 }
 
@@ -3086,7 +3118,7 @@ function renderQ(step) {
         h('button', {class: 'btn quiet', type: 'button', onclick: () => { if (!answered) submit(''); }}, 'Show me')));
     zone.append(form);
     setTimeout(() => { try { input.focus({preventScroll: true}); } catch (e) { /* ignore */ } }, 30);
-  } else if (q.mode === 'speak') zone.append(...speakZone(q, card, finish));
+  } else if (q.mode === 'speak') zone.append(...speakZone(q, card, finish, step.swap && (() => { hearing.drop(); session.steps[session.i] = step.swap(); renderSession(); })));
   else {
     const line = h('div', {class: 'line', lang: A.lang, 'aria-label': 'Your sentence'}), bank = h('div', {class: 'bank', lang: A.lang});
     const check = h('button', {class: 'btn primary', type: 'button', disabled: true, onclick: () => done(false)}, 'Check');
@@ -3116,7 +3148,7 @@ function renderQ(step) {
   return card;
 }
 /* A sentence to say aloud. Nothing is marked wrong until the learner gives up: they can try as often as they like. Where the browser cannot
-   listen, they compare for themselves. */
+   listen, they compare for themselves. swap, in the grab bag: puts a question without speaking in its place. */
 const NOT_HEARD = {
   silent: 'Nothing was heard. Try again, a little louder.',
   denied: 'This page may not use the microphone. Allow it in the browser\u2019s settings; on an iPhone, also turn on Dictation under Settings, General, Keyboard. Until then, say it and compare for yourself.',
@@ -3124,12 +3156,13 @@ const NOT_HEARD = {
   unsupported: 'This browser cannot listen to this language. Say it and compare for yourself.',
   failed: 'The browser could not listen. Say it and compare for yourself.'
 };
-function speakZone(q, card, finish) {
+function speakZone(q, card, finish, swap) {
   const line = h('p', {class: 'spoken', lang: A.lang}), status = h('p', {class: 'heard', role: 'status'}), row = h('div', {class: 'row'}), model = q.read && A.speech.usable() ? sayBtn(q.full) : null;
+  const quietly = swap ? h('button', {class: 'linkish', type: 'button', onclick: swap}, 'Can\u2019t speak now') : null, hint = hearing.usable() && !A.opt('mic') ? h('p', {class: 'hint'}, MIC_NOTE) : null;
   const btn = (text, go, main) => h('button', {class: 'btn ' + (main ? 'primary' : 'quiet'), type: 'button', onclick: go}, text);
   const say = (html, on) => { status.innerHTML = html; status.classList.toggle('on', !!on); };
   const mark = (t, as) => h('span', {class: as || null}, t);
-  const end = res => { say(''); row.replaceChildren(); if (model) model.disabled = false; finish(res); };
+  const end = res => { say(''); [quietly, hint].forEach(x => x && x.remove()); row.replaceChildren(); if (model) model.disabled = false; finish(res); };
   let quiet = 0;
   /* Reading aloud, the words of the sentence light up; otherwise what was heard is shown. Missed words are marked once the turn is over. */
   const paint = (r, over) => {
@@ -3146,9 +3179,10 @@ function speakZone(q, card, finish) {
     }, true));
   };
   const start = () => {
+    A.setOpt('mic', true); if (hint) hint.remove();
     paint(null); say('Getting ready\u2026'); if (model) model.disabled = true;
     const turn = hearing.listen(A.L.bcp, {
-      ready: () => say('Listening\u2026', true),
+      beep: A.beep, ready: () => say('Listening\u2026', true),
       words: text => { const r = q.check(text); paint(r); if (r.all) turn.done(); },
       end: (how, text) => {
         if (!card.isConnected) return; if (model) model.disabled = false;
@@ -3163,7 +3197,7 @@ function speakZone(q, card, finish) {
   };
   paint(null);
   if (hearing.usable()) row.append(speakBtn('Speak'), showMe()); else alone('Say it aloud, then hear it.');
-  return model ? [h('div', {class: 'read-row'}, line, model), status, row] : [line, status, row];
+  return [model ? h('div', {class: 'read-row'}, line, model) : line, status, row, quietly, hint].filter(Boolean);
 }
 function renderSummary() {
   const s = session, out = [];
@@ -3193,7 +3227,8 @@ function wordStep(w, type, ctx) {
     else if (ctx.learn && !ok) A.slip(w.id);
   };
   step.again = () => ctx.extras ? wordStep(w, type, {retry: true, extras: ctx.extras}) : wordStep(w, A.easier(w), {retry: true});
-  if (ctx.spoken) step.again = ctx.retry ? null : () => wordStep(w, type, {retry: true, spoken: true});      // once more is enough
+  if (ctx.spoken) step.again = ctx.retry ? null : () => wordStep(w, type, {retry: true, spoken: true, swap: ctx.swap});      // once more is enough
+  if (ctx.swap) step.swap = () => wordStep(w, 'build', {practice: true, retry: ctx.retry, extras: 2});
   return step;
 }
 function startLearn(unit) {
@@ -3219,8 +3254,9 @@ function startPractice(words, title) {
   const set = A.shuffle(words.slice()).slice(0, 20);
   run({title: 'Practice · ' + title, kind: 'practice', steps: set.map(w => wordStep(w, A.chooseType(w, 1 + Math.floor(Math.random() * 4)), {practice: true}))});
 }
+const sentenceStep = (w, type, swap) => wordStep(w, type, type === 'say' || type === 'read' ? {practice: true, spoken: true, swap: swap} : {practice: true, extras: 2});
 function startSentences(type, title) {
-  run({title: title, kind: 'sentences', steps: A.sentenceWords(10).map(w => wordStep(w, type, type === 'say' || type === 'read' ? {practice: true, spoken: true} : {practice: true, extras: 2}))});
+  run({title: title, kind: 'sentences', steps: A.sentenceWords(10).map(w => sentenceStep(w, type))});
 }
 function verbStep(p, retry) {
   return {t: 'q', retry: retry, make: () => A.verbQ(p.inf, p.i, A.opt('typing') && !retry, p.tn),
@@ -3234,12 +3270,12 @@ function startDrill(group, title) {
 function startGrabBag() {
   const rounds = 3, sents = A.sentenceWords(rounds), steps = [];
   const wordType = w => { let t; do t = A.chooseType(w, 1 + Math.floor(Math.random() * 4)); while (/build/.test(t)); return t; };   // sentences have their own turn
-  const sentType = i => (i % 2 && A.speech.usable()) ? 'listen_build' : 'build';
+  const kinds = A.shuffle(['build', A.speech.usable() ? 'listen_build' : 'build', hearing.usable() ? pickOne(['say', 'read']) : 'build']);      // one to say aloud
   const verbs = A.drillItems('all', rounds), met = A.shuffle(A.metGroups());      // up to two of the three from tenses already practised
   met.slice(0, 2).forEach((g, k) => { verbs[k] = A.drillItems(g, 1)[0]; });
   const areas = [
     A.practiceWords(rounds, sents).map(w => wordStep(w, wordType(w), {practice: true})),
-    sents.map((w, i) => wordStep(w, sentType(i), {practice: true, extras: 2})),
+    sents.map((w, i) => sentenceStep(w, kinds[i], true)),
     verbs.map(p => verbStep(p, false)),
     A.shuffle([].concat(...A.LESS.grammar.concat(A.LESS.verbs).filter(l => !l.tense || A.S().gram[l.id]).map(l => l.questions || []))).slice(0, rounds).map(grammarStep)
   ];
@@ -3274,7 +3310,7 @@ function route() {
   app.replaceChildren(...view.filter(Boolean));
   tabs.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
-window.addEventListener('hashchange', () => { if (session) { session = null; document.body.classList.remove('in-session'); } route(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { hearing.drop(); if (session) { session = null; document.body.classList.remove('in-session'); } route(); window.scrollTo(0, 0); });
 document.addEventListener('keydown', ev => {
   if (!session || ev.metaKey || ev.ctrlKey || ev.altKey) return;
   const step = session.steps[session.i];
@@ -3311,7 +3347,7 @@ function useLanguage(code) {
   A = IPP = course(code); picker.value = code;
   if (!from) return;
   try { localStorage.setItem(LANG_KEY, code); } catch (e) { /* storage unavailable: the choice lasts for this visit */ }
-  try { window.speechSynthesis.cancel(); } catch (e) { /* no speech here */ }
+  hearing.drop(); try { window.speechSynthesis.cancel(); } catch (e) { /* no speech here */ }
   /* Stay in the same place: unit 5 leads to unit 5. Lessons differ, so those go back to their list. */
   const u = here.indexOf('unit-') === 0 ? from.UNIT_BY_ID[here.slice(5)] : null;
   const to = u && A.UNITS[u.n - 1] ? 'unit-' + A.UNITS[u.n - 1].id : here.indexOf('verbo-') === 0 ? 'verbs' : here.indexOf('regola-') === 0 ? 'grammar' : here;

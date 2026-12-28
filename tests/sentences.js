@@ -87,6 +87,7 @@ run('sentences', async T => {
       await T.go(g, '#today'); await g.evaluate(() => window.__log.splice(0)); await g.click("button:has-text('Grab bag')"); const s = await T.finish(g);
       s.forEach((x, i) => { mix[x.kind] = (mix[x.kind] || 0) + 1; if (!x.good) bad.push(x.card); if (!x.still) bad.push('words moved'); if (i && x.kind.split('-')[0] === s[i - 1].kind.split('-')[0]) bad.push('same area twice running: ' + x.kind); });
       if (s.length !== 12) bad.push(s.length + ' questions');
+      if (s.filter(x => /say|read/.test(x.kind)).length !== 1) bad.push('not one question to say aloud');
     }
     if (had !== await levels(g)) bad.push('the review schedule changed');
     await g.close();
@@ -97,4 +98,6 @@ run('sentences', async T => {
   const q = await T.page({voice: false}); await T.go(q, '#sentences'); const words = await q.locator('#app').innerText();
   ok(!/Build what you hear/.test(words) && /needs a voice that speaks (Italian|Croatian)/.test(words), 'without a voice: no exercise by ear, and it says why');
   await T.go(q, '#today'); await q.click("button:has-text('Grab bag')"); ok(await has(q, '.card'), 'without a voice: the grab bag still starts');
+  const d = await T.page({script: 'window.SpeechRecognition = window.webkitSpeechRecognition = undefined;'}); await T.go(d, '#today'); await d.click("button:has-text('Grab bag')");
+  const s = await T.finish(d); ok(s.length === 12 && s.every(x => x.good && !/say|read/.test(x.kind)), 'a browser that cannot listen: a grab bag without speaking', s.map(x => x.kind));
 });
