@@ -16,6 +16,7 @@ A study tool for beginner Italian and Croatian that builds into one self-contain
 - `build.py`: checks the vocabulary (field counts, duplicate ids, Italian articles, Croatian noun endings), then writes `dist/index.html`.
 - `tests/`: browser tests of the built page, described under Test.
 - `review/`: the page on which a native speaker checks the Croatian. `node review/build.js` makes it from the current course and from the doubtful points in `flags.js`.
+- `dist/mic-test.html`: a temporary page, written by hand, that tries out speech recognition on a phone. Nothing links to it, but it is published with the rest.
 - `.github/workflows/pages.yml`: builds the page and publishes it to GitHub Pages.
 
 ## Build
