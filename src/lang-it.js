@@ -205,6 +205,7 @@ return {
   tenseGroups: {part: ['part', () => true], past: ['past', inf => !usesEssere(inf)], pastE: ['past', usesEssere], fut: ['fut', () => true], cond: ['cond', () => true]},
   altNote: () => '', nearNote: () => '',
   nounForms: w => w.plural ? [] : plurals(clean(w.bare), w.gender), notProof: NOT_PROOF,
+  digits: {1: ['un', 'una']},                 // other words that speech recognition may write as a number
   proper: PROPER, orders, noExtra: NO_EXTRA, also: ALSO
 };
 })();

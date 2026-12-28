@@ -376,7 +376,7 @@ function canDo(w, type) {
     case 'type_it': return typing && !longPhrase;
     case 'cloze_mc': return !!w.target;
     case 'cloze_type': return typing && !!w.target && clean(w.target) === clean(w.bare);
-    case 'build': return !!tilesOf(w) && !tooSoon(w);
+    case 'build': case 'say': case 'read': return !!tilesOf(w) && !tooSoon(w);
     case 'listen_build': return voice && !!tilesOf(w) && !tooSoon(w);
     default: return true;
   }
@@ -422,6 +422,38 @@ function judgeTyped(given, w, expected) {
   return {ok: false, why: 'The answer is ' + I(expected) + '.'};
 }
 
+/* Compares what speech recognition heard with a sentence, word by word: hit, near (one letter off) or miss. anyOrder: the other orders that
+   are right count too. all: every word was heard. ok: every word was at least near. note: what to say when the learner is not there yet. */
+const DIGITS = {}; ALL.forEach(w => { if (w.pos === 'num' && /^\d+$/.test(w.pic)) DIGITS[w.pic] = [clean(w.it)].concat(L.digits[w.pic] || []); });
+function judgeSpoken(w, sol, full, heard, anyOrder) {
+  const split = s => clean(s).split(/[\s']+/).filter(Boolean);
+  const said = String(heard).replace(/(\d)\.(?=\d{3}\b)/g, '$1').replace(/€/g, ' € ').trim().split(/\s+/).filter(Boolean), got = said.flatMap((p, k) => split(p).map(x => ({x, k})));
+  const same = (a, b) => a === b || (DIGITS[b] || []).includes(a) || (b === '€' && /^eur/.test(a)) || (b === 'km' && /^(k|ch)ilom/.test(a));
+  const worth = (a, b) => same(a, b) ? 1 : a.length > 3 && lev(a, b) <= 1 ? 0.5 : 0;
+  const align = order => {                             // the longest run of matching words, in order
+    const want = order.flatMap((t, i) => split(t).map(x => ({x, i}))), T = [new Array(got.length + 1).fill(0)];
+    want.forEach((a, i) => { T.push([0]); got.forEach((b, j) => { const v = worth(a.x, b.x); T[i + 1].push(Math.max(T[i][j + 1], T[i + 1][j], v ? T[i][j] + v : 0)); }); });
+    const marks = order.map(() => 'hit'), words = said.map(() => ''), near = [];
+    for (let i = want.length, j = got.length; i > 0;) {
+      const v = j ? worth(want[i - 1].x, got[j - 1].x) : 0;
+      if (v && T[i][j] === T[i - 1][j - 1] + v) { i--; j--; words[got[j].k] = v === 1 ? 'hit' : 'near'; if (v < 1) { near.unshift([got[j].x, want[i].x]); if (marks[want[i].i] === 'hit') marks[want[i].i] = 'near'; } }
+      else if (j && T[i][j] === T[i][j - 1]) j--;
+      else marks[want[--i].i] = 'miss';
+    }
+    return {score: T[want.length][got.length], marks, words, near};
+  };
+  let best = align(sol), other = false;
+  if (anyOrder && best.marks.some(m => m !== 'hit')) L.orders(w, sol).forEach(o => { const b = align(o.split(' ')); if (b.score > best.score) { best = b; other = true; } });
+  const n = best.marks.filter(m => m !== 'miss').length, not = !sol.some(t => clean(t) === L.not) && got.some(g => g.x === L.not);      // "not" turns the meaning round
+  const ok = n === sol.length && !not, all = ok && !best.near.length;
+  const jumbled = !ok && !not && sol.every(t => split(t).every(a => got.some(b => same(a, b.x))));
+  const nearly = best.near.map(p => I(p[0]) + ' was heard for ' + I(p[1])).join(', ') + '.';
+  return {ok, all, marks: best.marks, said: said.map((t, k) => ({t, as: best.words[k]})),
+    note: not ? 'There is a ' + I(L.not) + ' too many.' : ok ? 'Almost: ' + nearly : jumbled ? 'All the words are there, but in an order that does not work.' : n + ' of ' + sol.length + ' words understood.',
+    soft: [best.near.length ? 'Almost: ' + nearly : '', other ? 'Yes, that order works too. The example here is ' + I(full) + dot(full) : ''].filter(Boolean).join(' '),
+    why: 'The sentence is ' + I(full) + dot(full) + (said.length ? 'What was heard: ' + I(said.join(' ')) + '.' : '')};
+}
+
 /* extras: how many words that do not belong to add to a sentence-building question. */
 function makeQ(w, type, extras) {
   if (!canDo(w, type)) type = 'mc_en_it';
@@ -455,6 +487,10 @@ function makeQ(w, type, extras) {
     if (type === 'listen_type') { q.instr = 'Write what you hear'; q.say = w.it; q.audioOnly = true; }
     else { q.instr = 'Write it in ' + L.name; q.en = w.en; }
     q.check = g => judgeTyped(g, w, w.it);
+  } else if (type === 'say' || type === 'read') {
+    q.mode = 'speak'; q.solution = tilesOf(w); q.full = w.sentence || w.it;
+    if (type === 'say') { q.instr = 'Say it in ' + L.name; q.en = w.sentence ? w.sEn : w.en; } else { q.instr = 'Read it aloud'; q.read = true; }
+    q.check = heard => judgeSpoken(w, q.solution, q.full, heard, type === 'say');
   } else if (type === 'build' || type === 'listen_build') {
     const heard = type === 'listen_build';
     q.mode = 'build'; q.solution = tilesOf(w); q.full = w.sentence || w.it;

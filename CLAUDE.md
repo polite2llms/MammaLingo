@@ -30,7 +30,7 @@ The tests drive the built page in a browser. `tests/helper.js` serves the page, 
 
 ## Architecture
 
-`build.py` joins the scripts into one scope, in the order of its `JS` list: `text.js`, the lessons, the language files, `core.js`, `ui.js`. There are no modules, so top-level names are shared by all files, and the text `</script` must not appear in any of them.
+`build.py` joins the scripts into one scope, in the order of its `JS` list: `text.js`, `listen.js`, the lessons, the language files, `core.js`, `ui.js`. There are no modules, so top-level names are shared by all files, and the text `</script` must not appear in any of them.
 
 - `lessons-*.js` and `lang-*.js` register themselves as `LESSONS.<code>` and `LANGS.<code>`.
 - `makeCourse(L)` in `core.js` turns one language object into a course with its own words, saved progress, schedule, speech and question builders. `core.js` knows no language: anything that differs between them belongs on the `L` object, and both language files must provide it.
@@ -52,6 +52,12 @@ Add new lessons at the end of their list, and leave existing lessons and questio
 The present tense comes from `conj` and the endings tables. The past, future and conditional come from `tense(inf, tense)`, which returns `cells` for the table and `slots` for the forms a drill asks about, or `null` when the verb has none. `alts` on a slot are other correct answers, such as *ja ću vidjeti* for *vidjet ću*.
 
 Nothing may ask about the past, future or conditional until the learner knows the basics of the present. `presentKnown()` decides that, and the grab bag, the sentence exercises and the lesson pages all respect it. If a new example sentence uses one of these tenses, add its word id to `later` in the language file.
+
+### Speaking
+
+`listen.js` works around what iPhones were seen to do; its opening comment has the details. On iPhones and iPads the page must speak before it listens, and must never call `stop()` or `abort()`: otherwise later turns can hear nothing. Never wait for the browser to say that the learner has finished, because it can take seconds or not happen at all. `judgeSpoken` in `core.js` marks what was heard, and recognition writes numbers as digits.
+
+`tests/speaking.js` only replays that behaviour with a stand-in. Changes to `listen.js` need a try on a real iPhone, so say so when that has not been done.
 
 ### Croatian word order
 

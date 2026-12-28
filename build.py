@@ -5,7 +5,7 @@ import json, re, sys, unicodedata, pathlib
 ROOT = pathlib.Path(__file__).parent
 LANGS = ["it", "hr"]
 POS = {"nm", "nf", "nn", "nmp", "nfp", "nnp", "v", "a", "ai", "x", "p", "num"}
-JS = ["text.js"] + [f"lessons-{x}.js" for x in LANGS] + [f"lang-{x}.js" for x in LANGS] + ["core.js", "ui.js"]
+JS = ["text.js", "listen.js"] + [f"lessons-{x}.js" for x in LANGS] + [f"lang-{x}.js" for x in LANGS] + ["core.js", "ui.js"]
 ARTS = ["il ", "lo ", "la ", "i ", "gli ", "le ", "l'"]
 
 

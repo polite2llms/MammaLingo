@@ -161,6 +161,7 @@ return {
   altNote: form => 'That is the order after the pronoun. On its own it is ' + I(form) + '.', nearNote: (form, tn) => tn === 'past' ? 'You will hear that too. The textbook form leaves out je: ' + I(form) + '.' : 'It is said that way, but written ' + I(form) + ': the i drops in front of the short word.',
   nounForms, notProof: new Set(),
   proper: new Set(['Marko', 'Ana', 'Anin', 'Luka', 'Zagreb', 'Dubrovnik', 'Varaždin', 'Hvar', 'Plitvička', 'Božić']),
+  digits: {1: ['jedna', 'jedno', 'jednu', 'jednog'], 2: ['dvije', 'dvoje'], 1000: ['tisuća']},      // other words that speech recognition may write as a number
   orders, noExtra: new Set('ja ti on ona ono mi vi oni one tko što koji koje to ovo'.split(' ')), also: ALSO
 };
 })();

@@ -10,6 +10,7 @@ A study tool for beginner Italian and Croatian that builds into one self-contain
 - `src/lessons-it.js`, `src/lessons-hr.js`: the grammar and verb lessons, with their practice questions.
 - `src/lang-it.js`, `src/lang-hr.js`: everything particular to one language: verb endings, the past, future and conditional, adjective forms, articles, word order, greetings, special letters, voice.
 - `src/text.js`: small text helpers.
+- `src/listen.js`: listening to the learner with the browser's own speech recognition.
 - `src/core.js`: a course in one language: data loading, saved progress, the review schedule, speech, and question builders.
 - `src/ui.js`: the screens, the study runner and the language selector.
 - `src/styles.css`, `src/template.html`: styling and the page shell.
@@ -54,4 +55,5 @@ The workflow builds its own copy, so the committed `dist/index.html` is not what
 - Browsers keep that storage separate for each site and each device. To move progress, including from the original Claude artifact, use "Copy a backup code" on the Progress tab and restore it in the other place.
 - Word ids come from the headword plus its part of speech (`il-cane.n`). Changing a headword changes its id and orphans its saved progress.
 - Inside Claude the page also uses `window.claude` for account syncing and Claude's voice, and `<claude-header>` for the top bar. On GitHub Pages those are simply absent: progress stays in the browser and does not sync between devices, and speech uses the device's own voice for the language. Without one, the listening exercises are switched off.
+- The speaking exercises use the browser's speech recognition, which usually sends the sound to the browser's maker. Chrome, Edge and Safari have it; Firefox does not, and there the learner compares for themselves. It needs a secure page, so it works on GitHub Pages and on `localhost`, but not inside Claude, where pages may not use the microphone. Spoken answers do not change the review schedule.
 - The fonts load from Google Fonts. For offline use they need to be bundled, and the page needs a service worker, a web app manifest and Home Screen icons. None of that exists yet.
