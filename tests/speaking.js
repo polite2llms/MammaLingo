@@ -3,7 +3,10 @@
 const {run, has, text, answer, EAR} = require('./helper.js');
 
 run('speaking', async T => {
-  const ok = T.ok, tap = (p, t) => p.locator('.zone button', {hasText: t}).click(), status = p => text(p, '.heard'), done = p => p.locator('.fb').waitFor({timeout: 20000}), next = p => p.locator('.after .btn.primary').click();
+  const ok = T.ok, tap = (p, t) => p.locator('.zone button', {hasText: t}).click(), status = p => text(p, '.heard'),
+    /* Milliseconds from the last word to the chime, by the page's own clock, so that a busy computer does not count. */
+    marked = async p => { await p.waitForFunction(() => window.__spoken); return p.evaluate(() => window.__log.find(x => x[0] === 'note' && x[1] !== 440)[2] - window.__spoken); },
+    done = p => p.locator('.fb').waitFor({timeout: 20000}), next = p => p.locator('.after .btn.primary').click();
   const open = async (button, o = {}) => { const p = await T.page(Object.assign({script: EAR(o.iphone)}, o)); await T.go(p, '#sentences'); await p.click(`button:has-text('${button}')`); await p.evaluate(plan => { window.__plan = plan; }, o.plan || []); return p; };
   const SAY = 'Say it in', READ = 'Read it aloud', turns = p => p.evaluate(() => window.__turns);
 
@@ -29,8 +32,7 @@ run('speaking', async T => {
     async () => {                                                      // ten sentences said well, to a browser that never notices the end
       const p = await open(SAY, {plan: ['well', 'pieces']}), before = await p.evaluate(() => JSON.stringify(IPP.S().items)); let right = 0, slow = 0;
       for (let i = 0; i < 10; i++) {
-        const words = (await p.evaluate(() => window.__sentence())).split(' ').length, t = Date.now(); await tap(p, 'Speak'); await done(p);
-        if (Date.now() - t > 1500 + words * 100) slow++; if (await has(p, '.fb.good')) right++; await next(p);
+        await tap(p, 'Speak'); await done(p); if (!(await marked(p) < 300)) slow++; if (await has(p, '.fb.good')) right++; await next(p);
       }
       ok(right === 10 && await T.over(p), 'ten sentences said well are all right', {right});
       ok(!slow, 'and marked at once, not when the browser says so', {slow});
@@ -52,7 +54,7 @@ run('speaking', async T => {
     async () => {                                                      // an iPhone that takes its time to finish, and a learner in a hurry
       const p = await open(READ, {iphone: true}); await p.evaluate(() => { window.__lag = 2500; }); let slow = 0;
       for (let i = 0; i < 4; i++) {
-        await tap(p, 'Speak'); await done(p); const late = await p.evaluate(() => window.__log.find(x => x[0] === 'note' && x[1] !== 440)[2] - window.__spoken); if (!(late < 300)) slow++;
+        await tap(p, 'Speak'); await done(p); if (!(await marked(p) < 300)) slow++;
         if (i === 3) { ok(!(await p.evaluate(() => window.__log.some(x => x[0] === 'say'))), 'iPhone: the sentence is not said while it still listens'); await p.waitForFunction(() => window.__log.some(x => x[0] === 'say' && x[1].length > 3), null, {timeout: 5000}).then(() => ok(true, 'iPhone: but as soon as it has stopped'), () => ok(false, 'iPhone: but as soon as it has stopped')); }
         else await next(p);
       }

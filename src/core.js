@@ -63,9 +63,21 @@ try {
   }
 } catch (e) { /* storage unavailable: progress lasts for this visit only */ }
 function opt(k) { return k in S.opts ? S.opts[k] : DEFAULTS[k]; }
-function setOpt(k, v) { S.opts[k] = v; saveLocal(); }
+function setOpt(k, v) { takeIn(); S.opts[k] = v; write(); }
 let storageOK = true;
-function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); storageOK = true; } catch (e) { storageOK = false; } }
+function write() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); storageOK = true; } catch (e) { storageOK = false; } }
+/* Another tab may have saved something since this one was opened. Of every word and result the newer record counts, so no tab undoes the work of another. */
+function takeIn() {
+  let p = null; try { p = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { /* storage unavailable */ }
+  if (!p || p.v !== 1 || !p.items) return false;
+  if (p.opts && storageOK) S.opts = p.opts;
+  return ['misc', 'verbs', 'items'].map(id => sync.absorb(id, p)).some(Boolean);
+}
+function saveLocal() { takeIn(); write(); }
+function catchUp() { if (takeIn() && sync.onChange) sync.onChange(true); }
+window.addEventListener('storage', ev => { if (ev.key === LS_KEY) catchUp(); });
+window.addEventListener('pageshow', catchUp);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) catchUp(); });
 function persist(docId) { saveLocal(); sync.mark(docId); }
 
 const DAY = 864e5, HOUR = 36e5;
@@ -123,6 +135,8 @@ function importCode(code) {
   if (!p || p.v !== 1 || typeof p.items !== 'object') return 'That does not look like a backup code from this page.';
   const from = LANGS[p.lang || 'it'];               // codes made before there was a second language are Italian
   if (from !== L) return 'That is a backup of your ' + (from ? from.name : 'other') + ' progress. Choose that language at the top of the page, then restore it there.';
+  /* Asked for by hand, so what was erased since the code was made comes back too. */
+  [p.items, p.verbs, p.gram].forEach(m => { for (const k in m) if (m[k] && !(m[k].t > S.resetAt)) m[k].t = S.resetAt + 1; });
   mergeMap(S.items, p.items || {}, S.resetAt); mergeMap(S.verbs, p.verbs || {}, S.resetAt); mergeMap(S.gram, p.gram || {}, S.resetAt);
   saveLocal(); UNITS.forEach(u => sync.mark('w-' + u.id)); sync.mark('verbs'); sync.mark('misc');
   return '';

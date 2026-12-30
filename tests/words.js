@@ -61,6 +61,6 @@ run('words', async T => {
 
   // backups
   const code = await p.evaluate(() => IPP.exportCode()), had = await met(); await T.go(p, '#progress'); await click('Erase all'); await click('Erase everything'); ok(await met() === 0, 'erasing progress');
-  await p.evaluate(() => { IPP.S().resetAt = 0; }); await T.go(p, '#progress'); await p.fill('#backup', code); await click('Restore from the box'); ok(await met() === had, 'restoring it from a backup code'); await p.waitForTimeout(400); await p.reload(); await p.waitForTimeout(250); ok(await met() === had, 'and it is still there after a reload');
+  await T.go(p, '#progress'); await p.fill('#backup', code); await click('Restore from the box'); ok(await met() === had, 'restoring it from a backup code'); await p.waitForTimeout(400); await p.reload(); await p.waitForTimeout(250); ok(await met() === had, 'and it is still there after a reload');
   const wide = await T.page({width: 1280, dark: true}); ok(!(await T.wide(wide)), 'fits a desktop screen'); await T.shot(wide, 'desktop-dark'); await T.shot(p, 'progress');
 });

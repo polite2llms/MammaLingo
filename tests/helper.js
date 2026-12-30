@@ -41,6 +41,7 @@ window.SpeechRecognition = window.webkitSpeechRecognition = class {
     if (window.__live) { const old = window.__live; window.__turns.push({clash: true}); setTimeout(() => { this.onerror && this.onerror({error: 'aborted'}); this.onend && this.onend(); old.over(); }, 20); return; }
     if (IPHONE) window.__live = this;
     const since = window.__log.splice(0), said = since.filter(x => x[0] === 'say').pop(), plan = window.__plan.shift() || 'well', me = this; let late = 40;
+    window.__spoken = 0; const spoken = () => setTimeout(() => { window.__spoken = performance.now(); }, late);      // when the last word was heard
     const finish = ms => setTimeout(() => me.over(), late += ms);
     window.__turns.push({plan, lang: this.lang, after: said && said[1], quiet: !!said && said[3] > 0 && said[3] < 0.1, beep: since.some(x => x[0] === 'note' && x[1] === 440), continuous: this.continuous});
     const at = (ms, f) => setTimeout(f, late += ms), on = (k, e) => at(15, () => me['on' + k] && me['on' + k](e || {}));
@@ -50,8 +51,8 @@ window.SpeechRecognition = window.webkitSpeechRecognition = class {
     on('start'); if (plan === 'aborted') { on('error', {error: 'aborted'}); return finish(15); }
     if (plan === 'deaf') return;                                       // iPhone: it starts, and that is all
     const words = window.__sentence().split(' ');
-    if (plan === 'well' || plan === 'endless') { words.forEach((w, i) => hear([words.slice(0, i + 1).join(' ')])); setTimeout(() => { window.__spoken = performance.now(); }, late); if (IPHONE && plan === 'well') finish(window.__lag); return; }      // endless, and any other browser: never says that it has finished
-    if (plan === 'pieces') return words.forEach((w, i) => hear(words.slice(0, i + 1)));                // one result for each word, as Edge does after a pause
+    if (plan === 'well' || plan === 'endless') { words.forEach((w, i) => hear([words.slice(0, i + 1).join(' ')])); spoken(); if (IPHONE && plan === 'well') finish(window.__lag); return; }      // endless, and any other browser: never says that it has finished
+    if (plan === 'pieces') { words.forEach((w, i) => hear(words.slice(0, i + 1))); return spoken(); }                // one result for each word, as Edge does after a pause
     if (plan === 'half') return hear([words.slice(0, -1).join(' ')]);
     if (plan === 'near') { const k = words.reduce((b, w, i) => w.length > words[b].length ? i : b, 0); words[k] = words[k].slice(0, -1) + (words[k].endsWith('i') ? 'e' : 'i'); hear([words.join(' ')]); return finish(15); }
   }

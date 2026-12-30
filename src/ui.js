@@ -360,7 +360,8 @@ function viewProgress() {
       h('div', null, h('b', null, c.strong), h('span', null, 'known well')),
       h('div', null, h('b', null, c.due), h('span', null, 'due now')),
       h('div', null, h('b', null, c.fresh), h('span', null, 'still new'))),
-    h('p', {class: 'lede'}, c.met ? 'Coming up: ' + tom + ' more due by this time tomorrow, ' + week + ' within a week.' : 'Nothing here yet. It fills in as you learn.'));
+    h('p', {class: 'lede'}, c.met ? 'Coming up: ' + tom + ' more due by this time tomorrow, ' + week + ' within a week.' : 'Nothing here yet. It fills in as you learn.'),
+    h('p', {class: 'hint'}, 'These numbers come from learning and reviewing words. Grab bags, sentences and extra practice do not change them.'));
   const hard = A.ALL.filter(w => A.level(w.id) > 0 && (items[w.id].l || 0) > 0).sort((a, b) => items[b.id].l - items[a.id].l).slice(0, 10);
   if (hard.length) out.push(h('h2', null, 'Words that keep slipping'),
     h('ul', {class: 'wlist'}, hard.map(w => wordRow(w, route))),

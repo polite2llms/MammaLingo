@@ -45,6 +45,8 @@ People have progress in their browsers, and nothing migrates it. Do not change:
 - word ids, which `build.py` derives from the headword and part of speech;
 - lesson ids and the infinitives in verb results. Results are stored as `infinitive|person` for the present and `infinitive|slot|tense` for other tenses, so the order of the slots a tense returns (`WHO` in the language files) matters too.
 
+The page is often open in several tabs, and each holds its own copy. `saveLocal()` therefore merges with what is stored before it writes, and of each record the one with the newer `t` wins. Anything new that is saved needs a `t` too, and settings go through `setOpt`.
+
 Add new lessons at the end of their list, and leave existing lessons and questions in order: notes from the review page (`review/`) refer to them by position. In those notes `[W13.3]` is unit 13, word 3, `[Q:buducnost.2]` is the second question of that lesson, and `[T:buducnost]` is its text. All count from 1.
 
 ### Verbs
